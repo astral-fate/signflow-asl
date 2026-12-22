@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Own Words: a job interview you answer in ASL</title><meta name="description" content="Answer a live job interview in ASL. You check and approve the English before the interviewer hears it.">
+<link rel="stylesheet" href="interview.css"><link rel="icon" href="icon.svg">
+<header class="top"><a class="brand" href="interview.html">Own Words</a><p id="step" role="status"></p></header>
+
+<main id="intro">
+  <div class="pitch"><h1>Answer the interview in ASL. Approve every word they hear.</h1>
+    <p class="lead">Sign your answer. Check the English. Only then does a voice read it to the interviewer.</p>
+    <figure class="example"><p>I led a team of <mark>5</mark> for <mark class="wrong">3 years</mark>.</p><figcaption>AI can misread a number and still sound certain. You see it first, so you can fix it.</figcaption></figure></div>
+  <form id="start">
+    <label for="job">Job you are interviewing for</label><input id="job" value="Software engineer" maxlength="80" autocomplete="off">
+    <label for="names">Names to watch for <span>(optional)</span></label><input id="names" placeholder="Acme, Kubernetes" maxlength="200" autocomplete="off">
+    <fieldset><legend>Voice that speaks for you</legend><label class="pick"><input type="radio" name="voice" value="default-female" checked> Higher</label><label class="pick"><input type="radio" name="voice" value="default-male"> Lower</label><label class="pick"><input type="radio" name="voice" value=""> Text only</label></fieldset>
+    <label class="agree"><input type="checkbox" id="agree"> <span>I agree that video of my signing goes to Sign-Speak to be translated, and the English text goes to a language model through OpenRouter to look for mistakes. Sign-Speak keeps results for up to 30 days. This site keeps nothing after you close the page.</span></label>
+    <p class="err" role="alert"></p>
+    <button class="main">Start with my camera</button><button type="button" id="sample">Try it with a sample signer</button>
+    <p class="small">Four questions, about five minutes. The interviewer is a demo with scripted questions. Nobody scores you.</p>
+  </form>
+</main>
+
+<main id="room" hidden>
+  <section class="tile them" aria-labelledby="themH"><h2 id="themH">Interviewer <span>demo, scripted</span></h2>
+    <video id="ask" muted playsinline aria-label="The question, signed by an avatar"></video>
+    <p id="question" class="caption" tabindex="-1"></p><div class="row"><button type="button" id="again">Repeat the question</button></div>
+    <p id="sees" role="status"></p></section>
+  <section class="tile you" aria-labelledby="youH"><h2 id="youH">You</h2><div id="stage"></div>
+    <div id="check" hidden><h3 id="checkH" tabindex="-1">Is this what you signed?</h3>
+      <p id="truth" hidden></p>
+      <p id="answer"></p>
+      <form id="edit" hidden><label for="words">Fix the words</label><textarea id="words" rows="4" maxlength="1200"></textarea><div class="row"><button class="main">Save</button><button type="button" id="undo">Back</button></div></form>
+      <ul id="odd"></ul>
+      <p id="left" role="status"></p><p class="small">Read every word. The highlights show where mistakes are common, but they miss some.</p>
+      <p class="err" role="alert"></p>
+      <div class="row" id="acts"><button type="button" class="main" id="approve">Approve and speak</button><button type="button" id="fix">Fix the words</button><button type="button" id="redo">Sign again</button><button type="button" id="see">Show it to me in ASL</button></div>
+      <div class="clips"><figure><video id="mine" controls muted playsinline></video><figcaption>Your signing</figcaption></figure><figure id="backFig" hidden><video id="back" controls muted playsinline></video><figcaption>What the English says, signed by an avatar. The avatar can make mistakes too.</figcaption></figure></div></div></section>
+  <section class="heard" aria-labelledby="heardH"><h2 id="heardH">What the interviewer has heard</h2><p id="none">Nothing yet. Your answers appear here after you approve them.</p><ol id="log"></ol></section>
+</main>
+
+<main id="end" hidden><h1 tabindex="-1" id="endH">Interview finished</h1><p class="lead" id="sum"></p><ol id="final"></ol><div class="row"><button class="main" id="save">Download the transcript</button><button id="restart">Start again</button></div><p class="small">Own Words is for times when no interpreter is available. It does not replace one, and employers still have to offer the accommodation you ask for.</p></main>
+<audio id="sound"></audio>
+<script type="module" src="interview.js"></script>

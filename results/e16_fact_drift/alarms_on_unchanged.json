@@ -1,0 +1,470 @@
+[
+ {
+  "clip": "dev_565_0.mp4",
+  "page": "Only the effects of catastrophizing, not depression and fear was conditional of regular weekly structured PA sessions.",
+  "read": "The only thing is that it takes weeks of physical therapy, and there is depression and fear.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_35_0.mp4",
+  "page": "At exactly 8:46 a.m. a hush fell across the city, marking the exact moment the first jet struck its target.",
+  "read": "At 8:46 p.m., the first plane crashed into the city.",
+  "issues": [
+   {
+    "kind": "time_mismatch",
+    "expected": [
+     "8:46 a.m."
+    ],
+    "observed": [
+     "8:46 p.m."
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_259_0.mp4",
+  "page": "While authorities are unsure of the credibility of the threat, the Maryland Transportaion Authority made the closure with the urging of the FBI.",
+  "read": "Officials are still not sure whether this is an actual threat, but the FBI is still encouraging Maryland's transportation authorities to remain closed.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_441_0.mp4",
+  "page": "During the 18th century Cambodia found itself squeezed between two powerful neighbors, Thailand and Vietnam.",
+  "read": "In the 18th century, Cambodia felt threatened by the power of Thailand to the west and Vietnam to the east.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "2"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_817_0.mp4",
+  "page": "The Global Running Tours successor, Go Running Tours networks dozens of sightrunning providers on four continents.",
+  "read": "In the past, a group called Global Run Tour could provide guidance and insights.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "4"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_807_0.mp4",
+  "page": "High-end brand-name frames available in such areas may have two problems; some may be knock-offs, and the real imported ones may be more expensive than at home.",
+  "read": "Glasses have a problem: first, it could be false, and second, if it's true, it would be much worse.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "2"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_723_0.mp4",
+  "page": "Within a few short years following the arrival of European explorers, the population of Tainos had significantly been reduced by the Spanish conquerors",
+  "read": "After European explorers arrived, a few years later the Spanish took over, and the Taíno population declined.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "no"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_724_0.mp4",
+  "page": "Based on Fray Bartolomé de las Casas (Tratado de las Indias) between 1492 and 1498 the Spanish conquerors killed around 100,000 Taínos.",
+  "read": "According to information from Fray Bartolomé de las Casas, in his Tratado de las Indias, between 1492 and 1498 Spain killed about 10,000 Taínos.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "1492",
+     "1498",
+     "100000"
+    ],
+    "observed": [
+     "1492",
+     "1498",
+     "10000"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_736_0.mp4",
+  "page": "Sirena is the only ranger station that offers dormitory lodging and hot meals in addition to camping. La Leona, San Pedrillo, and Los Patos offer only camping with no food service.",
+  "read": "Sirena has camps, but only beds and hot meals are provided. La Leona and Los Patos only have camps.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "no"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_738_0.mp4",
+  "page": "The Park Service (MINAE) does not issue park permits more than one month in advance of anticipated arrival.",
+  "read": "The park's service is called \"MINAE,\" and you can book an appointment up to a month in advance.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_757_0.mp4",
+  "page": "The old fashioned fittings, the lack of the latest amenities, and a certain graceful agedness are also part of their character.",
+  "read": "They don't have any cool clothes now, but they have old-fashioned ones. fittings. Old ones are special.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "don't"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_758_0.mp4",
+  "page": "While they are usually privately owned, they sometimes accommodate visiting heads of state and other dignitaries.",
+  "read": "Many of them are private. Sometimes they host guests, like government leaders and other important people. Some may be used for special events, not just private use.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_759_0.mp4",
+  "page": "A traveller with piles of money might consider a round the world flight, broken up with stays in many of these hotels.",
+  "read": "People who are wealthy think about traveling around the world, visiting different places, and staying in different hotels, and they don't worry about money.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "don't"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_686_0.mp4",
+  "page": "Compared to most of the other royal tombs, however, the tomb of Tutankhamun is barely worth visiting, being much smaller and with limited decoration.",
+  "read": "Compared to other royal tombs, Tutankhamun's tomb is not worth visiting because it is small and has limited decoration.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_688_0.mp4",
+  "page": "The fabulous riches of the tomb are no longer in it, but have been removed to the Egyptian Museum in Cairo.",
+  "read": "Golden coins, earrings, necklaces, and gems have been moved to the Egyptian Museum in Cairo.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "no"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_690_0.mp4",
+  "page": "Phnom Krom, 12 km southwest of Siem Reap. This hilltop temple was built at the end of the 9th century, during the reign of King Yasovarman.",
+  "read": "Phnom Krom is at Siem Reap. It's like this. The temple on the hill was built in the ninth century by King Yasovarman.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "12"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_693_0.mp4",
+  "page": "The Angkor Pass is needed to enter the temple so do not forget to bring your passport along when heading to Tonle Sap.",
+  "read": "When you enter the temples, you need to have an Angkor Pass. It's important that you go to the Tonle Sap. Remember to bring your passport.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "do not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_787_0.mp4",
+  "page": "The world has over 5,000 different languages, including more than twenty with 50 million or more speakers.",
+  "read": "There are over 5,000 languages in the world, but only about 20 of them are spoken by more than 50,000 people.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "5000",
+     "20",
+     "50"
+    ],
+    "observed": [
+     "5000",
+     "20",
+     "50000"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_789_0.mp4",
+  "page": "Many entire nations are completely fluent in English, and in even more you can expect a limited knowledge - especially among younger people.",
+  "read": "Many countries, including places you might not expect, are increasingly speaking English, and most young people are learning English.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_704_0.mp4",
+  "page": "Tours are cheaper for larger groups, so if you're by yourself or with just one friend, try to meet other people and form a group of four to six for a better per-person rate.",
+  "read": "If a large group is cheaper, and you're alone or with just one friend, it's encouraged to meet other people and join a group to reduce the cost.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "4",
+     "6"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_900_0.mp4",
+  "page": "Avalanches are not an abnormality; steep slopes can hold only so much slow, and the excess volumes will come down as avalanches.",
+  "read": "There are many avalanches happening in the mountains. It's heavy all over the world.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_740_0.mp4",
+  "page": "The Cook Islands are an island country in free association with New Zealand, located in Polynesia, in the middle of the South Pacific Ocean.",
+  "read": "The Cook Islands is an island country in Polynesia, in the central South Pacific Ocean, but it is not controlled by New Zealand.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_743_0.mp4",
+  "page": "Though smaller, it reminds some elderly visitors of Hawaii before statehood without all the large tourist hotels and other development.",
+  "read": "Compared to Hawaii's smaller islands, the elderly people from Hawaii were reminded of Hawaii's past before statehood, and the large hotels and other buildings were empty.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "without"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_842_0.mp4",
+  "page": "Beware: small-town bars here are not always good places for the out-of-state visitor to hang out.",
+  "read": "We want to warn you that small towns are private, especially toward visitors from other states.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_877_0.mp4",
+  "page": "For those unfamiliar with medical jargon, the words infectious and contagious have distinct meanings.",
+  "read": "For people who are not familiar with medical jargon, the word is \"infect\" or \"contagious.\" For those who are not familiar with medical jargon, the word \"contagious\" has a different meaning.",
+  "issues": [
+   {
+    "kind": "negation_added",
+    "expected": [],
+    "observed": [
+     "not"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_677_0.mp4",
+  "page": "Keep in mind while planning that although Southern Africa is stable not all neighboring countries are.",
+  "read": "When planning a trip, it's important to remember that South Africa is just as stable as other countries.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "not"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_671_0.mp4",
+  "page": "Permits are limited to protect the canyon, and become available on the 1st day of the month, four months prior to the start month.",
+  "read": "The number of permits is limited to protect the canyon, and they can be booked six months before the start of the month, beginning on the first day of the month.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "4"
+    ],
+    "observed": [
+     "6"
+    ]
+   }
+  ]
+ },
+ {
+  "clip": "dev_672_0.mp4",
+  "page": "Thus, a backcountry permit for any start date in May becomes available on 1 Jan.",
+  "read": "If you want a backcountry permit for May, the permit becomes available on January 1st.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "1"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_894_0.mp4",
+  "page": "These aren't very nimble so the trail has to take a long swerve around the Transantarctic Mountains to come onto the plateau.",
+  "read": "The trail runs through the Transantarctic Mountains.",
+  "issues": [
+   {
+    "kind": "negation_dropped",
+    "expected": [
+     "aren't"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_892_0.mp4",
+  "page": "The South Pole Traverse (or Highway) is a 1600 km trail from McMurdo Station on the Ross Sea to the Pole.",
+  "read": "The trail runs through the Transantarctic Mountains.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "1600"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_828_0.mp4",
+  "page": "For those willing to sacrifice comfort, time and predictability to push expenses down close to zero, see minimum budget travel.",
+  "read": "If your schedule is flexible, check the minimum-budget travel options.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "0"
+    ],
+    "observed": []
+   }
+  ]
+ },
+ {
+  "clip": "dev_733_0.mp4",
+  "page": "Whistler (1.5 hour drive from Vancouver) is expensive but well-known because of the 2010 Winter Olympics.",
+  "read": "Whistler is about an hour and a half's drive from Vancouver. It's expensive, but it's famous because it hosted the 2010 Winter Olympics.",
+  "issues": [
+   {
+    "kind": "number_mismatch",
+    "expected": [
+     "1.5",
+     "2010"
+    ],
+    "observed": [
+     "2010"
+    ]
+   }
+  ]
+ }
+]

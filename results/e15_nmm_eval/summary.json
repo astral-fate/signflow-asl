@@ -1,0 +1,143 @@
+{
+ "at": "2026-12-22T21:14:59.160Z",
+ "clips": 280,
+ "articles": 68,
+ "signers": {
+  "0": 280
+ },
+ "labels": {
+  "negation": 70,
+  "negation_gloss_only": 62,
+  "question": 68
+ },
+ "mean_face_seen": 0.996,
+ "headshake_vs_negation": {
+  "auc_all": 0.61,
+  "auc_all_95": [
+   0.537,
+   0.689
+  ],
+  "auc_test": 0.589,
+  "tune": {
+   "cut": 4.45,
+   "tp": 17,
+   "fp": 30,
+   "fn": 14,
+   "tn": 72,
+   "precision": 36.2,
+   "recall": 54.8,
+   "false_alarm_rate": 29.4,
+   "base_rate": 23.3
+  },
+  "test": {
+   "cut": 4.45,
+   "tp": 16,
+   "fp": 35,
+   "fn": 23,
+   "tn": 73,
+   "precision": 31.4,
+   "recall": 41,
+   "false_alarm_rate": 32.4,
+   "base_rate": 26.5
+  }
+ },
+ "headshake_vs_negation_in_gloss": {
+  "auc_all": 0.628,
+  "auc_all_95": [
+   0.55,
+   0.713
+  ],
+  "auc_test": 0.593,
+  "tune": {
+   "cut": 2.67,
+   "tp": 20,
+   "fp": 52,
+   "fn": 6,
+   "tn": 55,
+   "precision": 27.8,
+   "recall": 76.9,
+   "false_alarm_rate": 48.6,
+   "base_rate": 19.5
+  },
+  "test": {
+   "cut": 2.67,
+   "tp": 26,
+   "fp": 58,
+   "fn": 10,
+   "tn": 53,
+   "precision": 31,
+   "recall": 72.2,
+   "false_alarm_rate": 52.3,
+   "base_rate": 24.5
+  }
+ },
+ "brow_raise_vs_question": {
+  "auc_all": 0.545,
+  "auc_all_95": [
+   0.467,
+   0.622
+  ],
+  "auc_test": 0.505,
+  "tune": {
+   "cut": 0.268,
+   "tp": 23,
+   "fp": 53,
+   "fn": 10,
+   "tn": 47,
+   "precision": 30.3,
+   "recall": 69.7,
+   "false_alarm_rate": 53,
+   "base_rate": 24.8
+  },
+  "test": {
+   "cut": 0.268,
+   "tp": 24,
+   "fp": 70,
+   "fn": 11,
+   "tn": 42,
+   "precision": 25.5,
+   "recall": 68.6,
+   "false_alarm_rate": 62.5,
+   "base_rate": 23.8
+  }
+ },
+ "brow_furrow_vs_question": {
+  "auc_all": 0.581,
+  "auc_all_95": [
+   0.512,
+   0.648
+  ],
+  "auc_test": 0.619,
+  "tune": {
+   "cut": 0.352,
+   "tp": 25,
+   "fp": 59,
+   "fn": 8,
+   "tn": 41,
+   "precision": 29.8,
+   "recall": 75.8,
+   "false_alarm_rate": 59,
+   "base_rate": 24.8
+  },
+  "test": {
+   "cut": 0.352,
+   "tp": 27,
+   "fp": 72,
+   "fn": 8,
+   "tn": 40,
+   "precision": 27.3,
+   "recall": 77.1,
+   "false_alarm_rate": 64.3,
+   "base_rate": 23.8
+  }
+ },
+ "alert_on_saved_readings": {
+  "readings": 200,
+  "cut": 4.45,
+  "lost_not": 10,
+  "lost_not_flagged": 6,
+  "other": 190,
+  "other_flagged": 51,
+  "alerts_that_are_right_pct": 10.5
+ }
+}

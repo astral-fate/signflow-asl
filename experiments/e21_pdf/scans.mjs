@@ -1,0 +1,14 @@
+// E21, scans: pictures of pages whose words we know, read in Chrome by the Documents page's own code. 0 credits, nothing leaves this computer.
+import { chromium } from "playwright-core"; import { spawn, execFileSync } from "node:child_process"; import { readFileSync, readdirSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+const DIR = join(tmpdir(), "signflow-scans"); execFileSync("python", ["experiments/e21_pdf/make_scans.py", DIR], { stdio: "inherit" });
+const PORT = "7872", s = spawn(process.execPath, ["app/server.mjs"], { env: { ...process.env, SAMPLE_ONLY: "1", PORT } }); await new Promise((ok, no) => { s.stdout.on("data", d => String(d).includes("http://") && ok()); s.on("exit", () => no(new Error("server stopped"))); });
+const words = t => t.normalize("NFKC").toLowerCase().match(/[\p{L}\d]+/gu) || [], share = (a, b) => { const B = new Map(); for (const w of b) B.set(w, (B.get(w) || 0) + 1); let hit = 0; for (const w of a) if (B.get(w)) { hit++; B.set(w, B.get(w) - 1); } return a.length ? +(100 * hit / a.length).toFixed(1) : null; };
+const rows = [], b = await chromium.launch({ channel: "chrome" }), only = process.argv[2];
+try { const p = await b.newPage(), out = []; p.on("request", r => !r.url().startsWith("http://127.0.0.1:" + PORT) && !/^(blob|data):/.test(r.url()) && out.push(r.url())); await p.goto(`http://127.0.0.1:${PORT}/suite.html`);
+  for (const f of readdirSync(DIR).filter(f => f.endsWith(".pdf") && (!only || f.includes(only)))) {
+    const r = await p.evaluate(async b64 => { const { toMarkdown } = await import("/pdf.js"), t = performance.now(), r = await toMarkdown(Uint8Array.from(atob(b64), c => c.charCodeAt(0)), { onScan() {} }); return { ...r, s: (performance.now() - t) / 1000 }; }, readFileSync(join(DIR, f)).toString("base64"));
+    const [name, kind] = f.replace(".pdf", "").split("_"), ref = words(readFileSync(join(DIR, name + ".txt"), "utf8")), got = words(r.markdown.replace(/<!--.*?-->/g, "")), num = l => l.filter(w => /\d/.test(w)); if (only) console.log(r.markdown.slice(0, 5000));
+    rows.push({ name, kind, pages: r.pages, scanned: r.scanned.length, words: ref.length, words_found_pct: share(ref, got), wrong_or_extra_pct: +(100 - share(got, ref)).toFixed(1), numbers: num(ref).length, numbers_found_pct: share(num(ref), num(got)), headings: (r.markdown.match(/^#+ /gm) || []).length, tables: (r.markdown.match(/^\|( --- \|)+$/gm) || []).length, seconds: +r.s.toFixed(1) });
+  }
+  console.table(rows); console.log("outside requests:", out.length); if (!only) writeFileSync("results/e21_pdf/scans.json", JSON.stringify({ at: new Date().toISOString(), note: "Pages were turned into pictures by our own script. They are not photos from a real scanner.", outside_requests: out.length, rows }, null, 1));
+} finally { await b.close(); s.kill(); }

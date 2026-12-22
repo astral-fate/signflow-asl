@@ -1,0 +1,18 @@
+[
+ {
+  "text": "Thanks for joining me today. What is your name, and what do you do now?",
+  "sample": "My name is Sara. I am a software engineer in Boston."
+ },
+ {
+  "text": "Tell me about a project you led. How many people were on the team, and how long did it take?",
+  "sample": "I led a team of five people. The project took three years."
+ },
+ {
+  "text": "Tell me about a hard problem at work. What did you do?",
+  "sample": "The app was slow and I did not know why. I tested it for two weeks and found the problem."
+ },
+ {
+  "text": "When can you start? Is there anything you do not want in your next job?",
+  "sample": "I can start on March 3. I do not want to work at night."
+ }
+]

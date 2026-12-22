@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!app
+!app/**
+!extension
+!extension/**
+app/public/library/*.mp4

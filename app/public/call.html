@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice call · SignFlow</title><meta name="description" content="Try the SignFlow extension on a pretend call before you use it on a real one.">
+<link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="call.css"><link rel="icon" href="icon.svg">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="icon.svg" alt="" width="32" height="32">SignFlow</a><nav aria-label="Main"><a href="/">Home</a><a href="/#install">Get the extension</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <h1>Practice call</h1><p class="lead">A pretend call to try the extension on.</p>
+  <div class="tiles">
+    <figure><span class="who" aria-hidden="true">A</span><figcaption>Alex</figcaption><button class="main" id="talk"><svg class="i" aria-hidden="true"><use href="icons.svg#volume-2"/></svg>Let Alex speak</button></figure>
+    <figure class="you"><svg class="i face" aria-hidden="true"><use href="icons.svg#user"/></svg><figcaption>You</figcaption><button id="join"><svg class="i" aria-hidden="true"><use href="icons.svg#mic"/></svg>Join the call</button><p class="meter" id="hearing" hidden><label for="level">What Alex hears</label><meter id="level" min="0" max="0.25" value="0"></meter></p></figure>
+  </div>
+  <p id="note" role="status" aria-live="polite"></p>
+  <ol class="try"><li><b>Click the SignFlow icon</b><span>It sits at the top right of your browser.</span></li><li><b>Start translating this tab</b><span>Let Alex speak and watch the signer.</span></li><li><b>Join, then sign back</b><span>Press “Say it” and see the meter move.</span></li></ol>
+</main>
+<script type="module" src="call.js"></script>
+</html>

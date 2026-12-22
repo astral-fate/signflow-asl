@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 300,
+      "includeFiles": "{app/public,extension}/**",
+      "excludeFiles": "{node_modules/{@huggingface,onnxruntime-node,onnxruntime-web,onnxruntime-common,@img,sharp,playwright-core,@mediapipe,tesseract.js,tesseract.js-core,@tesseract.js-data,pdfjs-dist},app/public/{library,models},results,research,submission,motion}/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/signflow-extension.zip", "destination": "/api" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "no-referrer" }] },
+    { "source": "/(vendor|models|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}

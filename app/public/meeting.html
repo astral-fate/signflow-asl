@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignFlow meetings: who signed, who spoke, what to check</title><meta name="description" content="A meeting report that counts signing as well as speech, shows who was talked over, and lets the signer correct lines.">
+<link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="meeting.css"><link rel="icon" href="icon.svg">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="icon.svg" alt="" width="34" height="34">SignFlow</a><nav aria-label="Main"><a href="/">Home</a><a href="/meeting.html" aria-current="page">Meetings</a><a href="/suite.html">Documents</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="intro"><h1>See who really got heard</h1><p class="lead">A meeting report that counts signing as well as speech.</p>
+    <div class="row"><button class="main" id="sample"><svg class="i" aria-hidden="true"><use href="icons.svg#play"/></svg>Play the demo meeting</button><button id="open"><svg class="i" aria-hidden="true"><use href="icons.svg#video"/></svg>Start a live meeting</button><button id="clear" hidden>Clear everything</button></div><p id="status" role="status" aria-live="polite"></p></section>
+
+  <section id="setup" hidden aria-labelledby="setupH"><h2 id="setupH" tabindex="-1">Before the camera opens</h2>
+    <form id="begin"><div class="names"><p><label for="signerName">Who is signing?</label><input id="signerName" value="Sara" maxlength="40" required autocomplete="off"></p><p><label for="speakerName">Who is speaking?</label><input id="speakerName" value="Alex" maxlength="40" required autocomplete="off"></p></div>
+      <label class="agree"><input type="checkbox" id="agree" required><span>Everyone in the room agrees to this: video of the signing and recordings of the speech go to Sign-Speak to be turned into text. <b>Sign-Speak’s terms allow it to use uploads to improve its models.</b> The face check runs only in this browser. Our server keeps no video, sound or notes.</span></label>
+      <label class="agree"><input type="checkbox" id="shake"><span>Also flag headshakes that have no “not” in the English. This is experimental, and most flags are wrong.</span></label>
+      <p class="small">Both people share this computer and take turns. Please don’t use it for medical, legal or emergency conversations.</p><p class="err" role="alert"></p><div class="row"><button class="main">Open camera and microphone</button><button type="button" id="back">Cancel</button></div></form></section>
+
+  <section id="room" hidden aria-labelledby="roomH"><h2 id="roomH" tabindex="-1">Live meeting</h2><div class="live"><div><h3 id="who1"></h3><div id="stage"></div></div>
+    <div class="side"><h3 id="who2"></h3><button id="speak" class="main">Speak</button><p id="heard" role="status" aria-live="polite"></p><p class="meter"><span>Microphone</span><meter id="mic" min="0" max="0.2" value="0" aria-label="Microphone level"></meter></p>
+      <h3>Face movement, seen only by this browser</h3><div id="faceMeters"></div><p id="fps" class="small" role="status">Starts when signing starts.</p></div></div><p class="err" id="roomErr" role="alert"></p><button id="finish">End the meeting</button></section>
+
+  <section id="report" hidden aria-labelledby="reportH"><h2 id="reportH" tabindex="-1"></h2><p class="note" id="scripted"></p><div id="numbers" class="numbers"></div>
+    <div class="linehead"><h3>Who had the floor</h3><button id="play" type="button">Play the replay</button></div><div id="lanes" class="lanes"></div>
+    <div class="cols"><div><h3>What was said and signed</h3><ol id="turns"></ol></div><aside aria-labelledby="recapH"><h3 id="recapH">Recap</h3><div class="row" id="langs" role="group" aria-label="Recap language"></div><p id="recap"></p><p class="small" id="recapNote"></p><button type="button" id="save">Download the recap</button></aside></div></section>
+
+  <section class="real" aria-labelledby="realH"><h2 id="realH">Why signers check their lines</h2><div class="live"><div class="dots"><canvas id="signer" width="640" height="520" role="img" aria-label="A person signing, drawn as dots and lines from a real video"></canvas><button type="button" id="pause" hidden></button></div>
+    <div><dl><dt>What was signed, in English</dt><dd>“Only the effects of catastrophizing, <b class="ok">not depression and fear</b> was conditional of regular weekly structured PA sessions.”</dd><dt>What the AI wrote</dt><dd>“The only thing is that it takes weeks of physical therapy, and <b class="no">there is depression and fear</b>.”</dd></dl><p>The meaning flipped, and the AI was 91% sure. With SignFlow the signer can fix any line before the recap is shared.</p><p class="small">A real result from a recorded interpreter. The experimental headshake check found 6 of the 10 lost “nots” in our test, but 51 of its 57 flags were wrong.</p></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>SignFlow does not replace a qualified interpreter. It never guesses feelings and never scores a person.</p><p class="small">Signer drawn from <a href="https://huggingface.co/datasets/facebook/2M-Flores-ASL">2M-Flores-ASL</a>, clip dev_565, by Meta, CC BY-SA 4.0. We turned the video into dots.</p></div></footer>
+<script type="module" src="meeting.js"></script>
+</html>

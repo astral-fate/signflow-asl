@@ -1,0 +1,195 @@
+1
+00:00:00,300 --> 00:00:02,750
+Sara is Deaf. Her team just started a call,
+
+2
+00:00:02,760 --> 00:00:04,586
+and there's no interpreter.
+
+3
+00:00:04,596 --> 00:00:06,596
+Captions help her follow along.
+
+4
+00:00:06,605 --> 00:00:08,465
+They don't help her answer.
+
+5
+00:00:08,475 --> 00:00:10,137
+And the websites she needs?
+
+6
+00:00:10,147 --> 00:00:11,976
+They're not in her language.
+
+7
+00:00:12,466 --> 00:00:15,231
+This is SignFlow. You speak, it signs.
+
+8
+00:00:15,241 --> 00:00:16,775
+You sign, it speaks.
+
+9
+00:00:16,785 --> 00:00:18,289
+Right in your browser.
+
+10
+00:00:18,683 --> 00:00:20,113
+Start with a website.
+
+11
+00:00:20,123 --> 00:00:23,523
+One click, and a hand appears beside each paragraph.
+
+12
+00:00:23,533 --> 00:00:25,810
+Press one, and a signer signs it.
+
+13
+00:00:25,820 --> 00:00:28,334
+Each sentence lights up as it goes.
+
+14
+00:00:30,433 --> 00:00:33,934
+Got a question? Just ask, in ASL.
+
+15
+00:00:36,883 --> 00:00:39,241
+First, SignFlow shows what it understood,
+
+16
+00:00:39,251 --> 00:00:40,873
+so you can fix it.
+
+17
+00:00:40,883 --> 00:00:42,777
+Then it finds the answer on the page,
+
+18
+00:00:42,787 --> 00:00:45,912
+and signs it. Always the page's own words,
+
+19
+00:00:45,922 --> 00:00:47,263
+never made up.
+
+20
+00:00:48,233 --> 00:00:50,150
+It works on real websites, too.
+
+21
+00:00:50,160 --> 00:00:53,227
+This is USA.gov. We tried ten public sites,
+
+22
+00:00:53,237 --> 00:00:55,263
+and it worked on nine.
+
+23
+00:00:58,433 --> 00:01:01,887
+Got a PDF? Drop it in, and pick the part you need.
+
+24
+00:01:02,333 --> 00:01:04,366
+It comes back as ASL video.
+
+25
+00:01:04,376 --> 00:01:08,016
+Save it as one page, and it even plays offline.
+
+26
+00:01:08,683 --> 00:01:10,345
+Now, back to that call.
+
+27
+00:01:10,355 --> 00:01:13,823
+SignFlow listens to the tab, while Alex talks.
+
+28
+00:01:13,833 --> 00:01:17,083
+Alex: Thanks for joining me today. What is your name, and what do you do now?
+
+29
+00:01:17,783 --> 00:01:20,448
+Sara gets the words, and a signer.
+
+30
+00:01:25,133 --> 00:01:27,937
+Then she answers, in her own language.
+
+31
+00:01:35,433 --> 00:01:38,302
+But look closely. She signed:
+
+32
+00:01:38,312 --> 00:01:40,427
+I do not want to work at night.
+
+33
+00:01:40,437 --> 00:01:44,274
+The AI read: I don't finish working until tonight.
+
+34
+00:01:44,933 --> 00:01:46,397
+That mistake is real.
+
+35
+00:01:46,407 --> 00:01:48,557
+It happened in three of our four takes.
+
+36
+00:01:48,567 --> 00:01:52,423
+And in a bigger test, the AI lost the word "not" in ten of
+
+37
+00:01:52,433 --> 00:01:55,190
+thirty-one signed sentences.
+
+38
+00:01:55,200 --> 00:01:57,837
+So nothing is spoken until Sara says so.
+
+39
+00:01:57,847 --> 00:02:00,698
+She fixes the line, and presses Say it.
+
+40
+00:02:02,300 --> 00:02:05,550
+Sara’s approved words: I can start on March 3. I do not want to work at night.
+
+41
+00:02:07,200 --> 00:02:10,034
+Sign-Speak's IRIS 5 reads the signing,
+
+42
+00:02:10,044 --> 00:02:14,179
+live. Its avatar signs back, and its voice speaks.
+
+43
+00:02:14,188 --> 00:02:16,118
+We built everything in between:
+
+44
+00:02:16,128 --> 00:02:20,313
+the extension, the page reader, and that check.
+
+45
+00:02:20,800 --> 00:02:23,100
+SignFlow doesn't replace interpreters.
+
+46
+00:02:23,110 --> 00:02:26,200
+It's for the everyday moments when nobody is there.
+
+47
+00:02:26,210 --> 00:02:29,316
+Next, we want Deaf signers to test it.
+
+48
+00:02:29,800 --> 00:02:31,903
+SignFlow. You speak, it signs.
+
+49
+00:02:31,913 --> 00:02:33,487
+You sign, it speaks.

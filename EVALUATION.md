@@ -1,0 +1,134 @@
+# Evaluation
+
+What we tested, what came out, and what failed. Every number comes from `results/`. Checked on 22 and 23 December 2026.
+
+**The three things to know**
+1. The extension works from start to finish on our practice call. It has not been tried on real Meet, Zoom, Teams or YouTube pages.
+2. AI reading of signs goes wrong, sometimes badly. That is why nothing is spoken until the signer approves it.
+3. **No Deaf person has tested SignFlow.** Signers in the tests were recorded interpreters or avatars.
+
+## 1. Does the extension work?
+`npm run test:extension` (E19, `results/e19_extension/trials.jsonl`). It loads the extension in a real browser and uses it on our practice call.
+
+| Step | Chrome, stand-in API | Edge, stand-in API | Chrome, **real Sign-Speak** |
+|---|---|---|---|
+| Caption on screen, after the caller starts | 5.0 s | 5.0 s | **9.5 s** |
+| Signer on the page, after the caller starts | 5.7 s | 5.7 s | **19.8 s** |
+| Highlighted text is signed | Yes | Yes | Yes |
+| Signed line shown to check | 2.8 s | 2.8 s | **5.4 s** |
+| Approved voice reaches the call's microphone | Yes | Yes | Yes |
+| Voice requests before "Say it" | 0 | 0 | Not counted |
+| Page errors | 0 | 0 | 0 |
+
+Two things the test does not do: it opens the panel directly instead of clicking the browser icon, and it sends the highlighted text straight to the panel instead of using the right-click menu. Both still need a check by hand.
+
+The caller's sentence lasts 3.3 s, so with the real API the caption came about 6 s after it ended and the signer about 17 s after. This is **one run**, not an average. That delay is too long for fast talk.
+
+The real run read a recorded interpreter as "Physical therapy, depression, and fear is not a treatment that needs to continue every week." The reference is "Only the effects of catastrophizing, not depression and fear was conditional of regular weekly structured PA sessions." **The meaning is wrong.** The panel marked "not" to check, but the test script approved the line anyway. A person has to catch this.
+
+Earlier runs failed while we were building. They are kept in the same file.
+
+## 2. Do the pages work?
+`npm run test:browser` (E17, `results/e17_browser/summary.json`): **8 of 8 pass** in Chrome. Home, meeting and document pages on desktop and phone sizes, plus live meeting and live document flows with a stand-in for Sign-Speak. 0 console errors, 0 requests to other sites, 0 keys found in what the browser received.
+
+## 3. Do the rules work?
+`npm test`: **83 of 83 pass**. They cover every server route, the access code, spending limits, bad input, all 5 MCP tools, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
+
+## 4. Live check of the web tools
+E18, one run with the real API, 0.18 credits by our own meter.
+
+| Step | Result |
+|---|---|
+| Spoken line read | 7.5 s |
+| Signed line read | 1.4 s after pressing Done |
+| New avatar clip | 6.0 s |
+| Was the signed line right? | **No.** It read "The treatment for depression and fear is not the target of treatment, and it should continue every week." |
+
+## 5. How often is "not" lost?
+E16, 200 saved readings of recorded interpreters. **10 of 31** sentences with a "not" lost it.
+
+Our fact check compares a page with what its ASL video says:
+
+| Case | Flagged |
+|---|---|
+| Number changed on purpose | 21 of 21 |
+| "Not" removed on purpose | 21 of 21 |
+| Nothing changed, page has a number | **12 of 33 wrongly flagged** |
+| Nothing changed, "not" check | 19 of 200 wrongly flagged |
+| Nothing changed, any alarm | 32 of 200 wrongly flagged |
+
+## 6. Can we find what an ASL video leaves out?
+E7. We removed sentences and checked whether the tool noticed.
+
+| Setting | Missing sentences caught | Complete ones wrongly flagged |
+|---|---|---|
+| 0.7, test half | 84 of 88 | 11 of 88 |
+| 0.7, long pages, test half | 201 of 212 | 80 of 709 |
+| 0.6, test half | 53 of 88 | 2 of 88 |
+
+## 7. Can the face help?
+E15, 280 clips. In ASL a headshake can mean "not" and eyebrows can mark a question. We measured both and compared them with the English reference. 0.5 is a coin toss and 1.0 is perfect.
+
+| Signal, test half | Score (AUC) |
+|---|---|
+| Headshake and "not" | 0.589 |
+| Raised brows and a question | 0.505 |
+| Lowered brows and a question | 0.619 |
+
+- Headshake, test half: 31.4% of flags were right and 41% of "nots" were found.
+- On the 200 saved readings it flagged 6 of the 10 lost "nots", but **51 of its 57 flags were wrong**. Some of these clips were also used to choose the cut-off, so real use may be worse.
+
+**This does not work well enough to trust.** It is off in live meetings unless someone turns it on, and raised brows no longer raise an alert. The labels come from English text, not from people marking the face, which may hide some of the signal.
+
+## 8. Do highlights catch mistakes?
+E11: rules and a small model highlighted **8 of 16** past mistakes. The signer still has to read every word.
+
+## Not tested
+- A Deaf signer, or anyone signing live to a camera.
+- Whether the avatar's ASL is clear or correct.
+- Real calls on Meet, Zoom, Teams or YouTube, and noisy or overlapping speech.
+- Many people using it at once. Sign-Speak allows 2 live sessions by default.
+- The Docker image, on a real host.
+
+## Reading PDFs (E21)
+
+Script: `experiments/e21_pdf/run.mjs`. Results: `results/e21_pdf/`. The reading runs on the computer and costs nothing.
+
+- **21 PDFs, all read**: 18 research papers, two of our own documents and the sample page. The older version refused 14 of the first 20 because they were long.
+- **Words found**, compared with the tool `pdftotext`: 99.3% in the middle file, 93.6% in the worst.
+- **Neighbouring words kept in order**: 96.7% in the middle file, 90.4% in the worst.
+- **Structure**, on the one document whose original Markdown we have: 60 of 60 headings and 110 list items for 148 in the source. It has 18 tables and we wrote 26, mostly because a table that runs over a page is cut in two.
+- **Full path, once, with the real API**: an 18-page PDF, 3 sentences chosen from page 3, one ASL clip in 17.5 s. No signer has checked the clip.
+
+We tuned the rules on some of these same files, so other PDFs may do worse. Tables in research papers can still come out wrong. 
+**Scanned pages** (`experiments/e21_pdf/scans.mjs`): we turned 14 pages from 5 documents into pictures, once clean and once tilted, noisy and less sharp. The words are read in the browser by tesseract.js.
+
+- Plain documents: 99.2% to 100% of words and 97.6% to 100% of numbers found.
+- Research papers in columns: 85.2% to 98.0% of words, but only 53.3% to 93.8% of numbers.
+- Speed: about 2 to 3 seconds a page. No request left the computer.
+
+Our script made these pictures; they are not from a real scanner. English print only, no handwriting, up to 100 scanned pages in a file. The page tells people to check names and numbers before signing them.
+
+## Reading websites (E22)
+`experiments/e22_web_page/`. Results are in `results/e22_web_page/`.
+
+- **Practice page, Chrome and Edge, stand-in signing:** hands appear, the pressed paragraph is signed sentence by sentence with the right words highlighted, Stop works, and the page is exactly as before once the hands are removed. A page's own script cannot press a hand.
+- **Real services, once, in Chrome:** the first sign came 9.9 s after the press. A question got its answer in 3.4 s, and the signed answer started after 10.5 s. While filming, the wait for the first sign was 8 s on the practice page and 14 s on USA.gov.
+- **Ten public websites, stand-in signing:** 9 of 10 worked. On BBC News a full-page ad covered the hands. The test copy of the extension could open every site, because a script cannot click the toolbar icon.
+- **Asking in ASL, real services, twice:** an avatar signed "How much does the class cost?" and it was read correctly both times. That is easier than a real person signing.
+- **Answers** are sentence numbers picked by a language model, so the words are always the page's own. It can still pick the wrong sentence or miss one. We have not measured how often.
+- Not tested: pages in other languages, pages inside frames, a Deaf reader. Nobody fluent has checked the signing.
+
+## A PDF page into ASL video (E23)
+`experiments/e23_pdf_to_asl/run.mjs`, results in `results/e23_pdf_to_asl/`. Chrome with the real Sign-Speak API, one made-up course page, run twice. The second run is in the demo video.
+
+| | Run 1: 3 parts of the text | Run 2: the whole page |
+|---|---|---|
+| All clips made, after pressing the button | 14.7 s, 1 clip | 27.5 s, 2 clips |
+| Saved page plays with no internet | 1 of 1 clips | 2 of 2 clips |
+| Page errors | 0 | 0 |
+| Credits, with reading back | 0.31 | 0.59 |
+
+We then asked IRIS 5 to read the new clips back. In both runs "Tuesday at 3:30 p.m." survived, but **"Hall 204" came back as "Hall 4"** and the course name was lost. In run 2, "December 15 before 11:59 p.m." and "no fee to request an interpreter" also survived, and "lab or exam" became "labor test". We cannot tell whether the signing or the reading was wrong. A fluent signer has to check.
+
+Run 1 also showed that a heading ran into the next sentence. We fixed that before run 2.

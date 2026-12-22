@@ -1,0 +1,18 @@
+{"trial":"keyboard","ok":true,"seconds":3.394,"at":"2026-12-22T16:01:12.353Z"}
+{"trial":"phone","ok":true,"seconds":6.162,"at":"2026-12-22T16:01:15.124Z"}
+{"trial":"edit","ok":true,"seconds":7.246,"at":"2026-12-22T16:01:16.204Z"}
+{"trial":"live","ok":true,"turns":[{"text":"My name is Sarah, and I am a Deaf software engineer in Boston.","marks":3,"connect_s":0.027,"read_s":1.838,"recorded":false,"flag_s":0.8260000000000001},{"text":"I'm on the leadership team of your people's project. It took three years.","marks":2,"connect_s":3.376,"read_s":1.334,"recorded":false,"flag_s":1.4979999999999998},{"text":"The app is slow and I don't know why. I tested it for the university and found a problem.","marks":2,"connect_s":0.025,"read_s":1.848,"recorded":false,"flag_s":0.7939999999999998},{"text":"I can start on March 3. I'm not finished working at night.","marks":2,"connect_s":0.022,"read_s":1.848,"recorded":false,"flag_s":0.986}],"seconds":76.994,"at":"2026-12-22T16:02:25.945Z"}
+{"trial":"keyboard","ok":true,"seconds":2.888,"at":"2026-12-22T16:02:55.408Z"}
+{"trial":"phone","ok":true,"seconds":6.042,"at":"2026-12-22T16:02:58.618Z"}
+{"trial":"edit","ok":true,"seconds":7.187,"at":"2026-12-22T16:02:59.706Z"}
+{"trial":"expired","ok":true,"connect_s":2.395,"read_s":1.84,"text":"My name is Sarah and I am a Deaf person in Boston.","seconds":26.229,"at":"2026-12-22T16:03:18.746Z"}
+{"trial":"keyboard","ok":true,"seconds":3.361,"at":"2026-12-22T16:05:22.228Z"}
+{"trial":"study","ok":true,"seconds":5.78,"at":"2026-12-22T16:05:24.636Z"}
+{"trial":"phone","ok":true,"seconds":6.015,"at":"2026-12-22T16:05:24.884Z"}
+{"trial":"edit","ok":true,"seconds":7.088,"at":"2026-12-22T16:05:25.950Z"}
+{"trial":"live","ok":true,"turns":[{"text":"My name is Sara and I am a Deaf software engineer in Boston.","marks":3,"connect_s":0.032,"read_s":2.36,"recorded":false,"flag_s":1.786},{"text":"I'm part of the executive team of Your People's Project. It took three years.","marks":2,"connect_s":0.041,"read_s":1.336,"recorded":false,"flag_s":2.1049999999999995},{"text":"I went there for university and found a problem.","marks":0,"connect_s":0.019,"read_s":1.333,"recorded":false,"flag_s":1.3670000000000002},{"text":"I can start on March 3. I'm not able to work at night.","marks":2,"connect_s":0.043,"read_s":1.852,"recorded":false,"flag_s":1.313}],"seconds":72.508,"at":"2026-12-22T16:14:11.578Z"}
+{"trial":"keyboard","ok":true,"seconds":3.419,"at":"2026-12-22T16:15:26.558Z"}
+{"trial":"study","ok":true,"seconds":6.022,"at":"2026-12-22T16:15:29.157Z"}
+{"trial":"phone","ok":true,"seconds":6.095,"at":"2026-12-22T16:15:29.236Z"}
+{"trial":"edit","ok":true,"seconds":7.164,"at":"2026-12-22T16:15:30.302Z"}
+{"trial":"live","ok":true,"turns":[{"text":"My name is Sara, and I'm a Deaf software engineer in Boston.","marks":3,"connect_s":0.028,"read_s":1.339,"recorded":false,"flag_s":0.911},{"text":"I'm part of the team of your peers. The project took three years.","marks":1,"connect_s":0.028,"read_s":1.835,"recorded":false,"flag_s":1.004},{"text":"The app sent me a test from the university to find a problem.","marks":0,"connect_s":0.032,"read_s":1.334,"recorded":false,"flag_s":1.633},{"text":"I can start on March 3. I'm finished working tonight.","marks":2,"connect_s":0.043,"read_s":1.843,"recorded":false,"flag_s":1.1270000000000002}],"seconds":70.084,"at":"2026-12-22T16:16:33.210Z"}

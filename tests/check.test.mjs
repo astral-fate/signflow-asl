@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { check, split } from "../app/lib/check.mjs";
+// Toy meaning: each topic word is one direction.
+const topics = ["visa", "water", "train", "fever"], embed = async t => t.map(x => { const v = topics.map(w => +x.toLowerCase().includes(w)), n = Math.hypot(...v) || 1; return v.map(y => y / n); });
+const moments = ["visa", "water", "train"].map((t, i) => ({ start: i * 10, end: i * 10 + 9, text: `about ${t}` })), page = "Get a visa.\nBoil water for 1 minute.\nTake the train.";
+const statuses = r => r.rows.map(x => x.status);
+test("a page that matches its video is fine", async () => { const r = await check({ page, before: page, moments, embed }); assert.equal(r.ok, true); assert.deepEqual(r.rows.map(x => x.moment.start), [0, 10, 20]); });
+test("a changed number is flagged at its moment", async () => { const r = await check({ page: page.replace("1 minute", "3 minutes"), before: page, moments, embed }); assert.deepEqual(statuses(r), ["signed", "changed", "signed"]); assert.equal(r.rows[1].moment.start, 10); assert.equal(r.ok, false); });
+test("a new line is missing, a removed line leaves signing over", async () => { const r = await check({ page: "Get a visa.\nA fever is serious.\nTake the train.", before: page, moments, embed }); assert.deepEqual(statuses(r), ["signed", "missing", "signed"]); assert.deepEqual(r.leftover.map(x => x.start), [10]); });
+test("two sentences signed together share one moment", async () => { const r = await check({ page: "Get a visa.\nBoil water.\nBottled water is fine.\nTake the train.", moments, embed }); assert.deepEqual(statuses(r), ["signed", "signed", "signed", "signed"]); assert.equal(r.leftover.length, 0); });
+test("spacing and capitals are not a change; pages split by line or sentence", async () => { const r = await check({ page: page.replace("Get a", "get  a"), before: page, moments, embed }); assert.equal(r.ok, true); assert.equal(split("Boil water. Call for help.").length, 2); assert.equal(split(page).length, 3); });

@@ -1,0 +1,83 @@
+[
+ {
+  "text": "I led a team of six people for two years.",
+  "details": {
+   "six": "\\b(six|6)\\b",
+   "two years": "\\b(two|2) years\\b"
+  }
+ },
+ {
+  "text": "I started my job on June 15.",
+  "details": {
+   "June 15": "\\bjune (15(th)?|fifteen(th)?)\\b"
+  }
+ },
+ {
+  "text": "I did not finish college.",
+  "details": {
+   "did not": "\\b(did not|didn['\u2019]t|never)\\b"
+  }
+ },
+ {
+  "text": "My manager's name is David.",
+  "details": {
+   "David": "\\bdavid\\b"
+  }
+ },
+ {
+  "text": "I can meet on Thursday at 10:30.",
+  "details": {
+   "Thursday": "\\bthursday\\b",
+   "10:30": "\\b(10:30|ten[ -]thirty)\\b"
+  }
+ },
+ {
+  "text": "I have worked as a nurse for eight years.",
+  "details": {
+   "nurse": "\\bnurse\\b",
+   "eight years": "\\b(eight|8) years\\b"
+  }
+ },
+ {
+  "text": "I have never missed a deadline.",
+  "details": {
+   "never": "\\b(never|not|haven['\u2019]t)\\b"
+  }
+ },
+ {
+  "text": "We had 40 customers, and now we have 90.",
+  "details": {
+   "40": "\\b(40|forty)\\b",
+   "90": "\\b(90|ninety)\\b"
+  }
+ },
+ {
+  "text": "I moved from Chicago to Boston in 2019.",
+  "details": {
+   "Chicago": "\\bchicago\\b",
+   "Boston": "\\bboston\\b",
+   "2019": "\\b(2019|twenty nineteen)\\b"
+  }
+ },
+ {
+  "text": "I do not want to work on weekends.",
+  "details": {
+   "do not want": "\\b(do not|don['\u2019]t) want\\b",
+   "weekends": "\\bweekends?\\b"
+  }
+ },
+ {
+  "text": "I fixed the problem in three days, not three weeks.",
+  "details": {
+   "three days": "\\b(three|3) days\\b",
+   "not three weeks": "\\bnot (in )?(three|3) weeks\\b"
+  }
+ },
+ {
+  "text": "I can start two weeks after you hire me.",
+  "details": {
+   "two weeks": "\\b(two|2) weeks\\b",
+   "after": "\\bafter\\b"
+  }
+ }
+]

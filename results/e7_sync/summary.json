@@ -1,0 +1,1434 @@
+{
+ "at": "2026-12-22T15:01:09.300Z",
+ "articles": {
+  "tune": 21,
+  "test": 21
+ },
+ "floor_chosen_on_tune": 0.7,
+ "tune": {
+  "floor": 0.7,
+  "sentences": 88,
+  "locate_by_meaning_only": {
+   "hits": 88,
+   "of": 88,
+   "pct": 100
+  },
+  "locate_in_order": {
+   "hits": 83,
+   "of": 88,
+   "pct": 94.3
+  },
+  "false_flags_on_complete_videos": {
+   "hits": 5,
+   "of": 88,
+   "pct": 5.7
+  },
+  "removed_moment_caught": {
+   "hits": 84,
+   "of": 88,
+   "pct": 95.5
+  },
+  "only_that_one_flagged": {
+   "hits": 68,
+   "of": 88,
+   "pct": 77.3
+  }
+ },
+ "test": {
+  "floor": 0.7,
+  "sentences": 88,
+  "locate_by_meaning_only": {
+   "hits": 84,
+   "of": 88,
+   "pct": 95.5
+  },
+  "locate_in_order": {
+   "hits": 77,
+   "of": 88,
+   "pct": 87.5
+  },
+  "false_flags_on_complete_videos": {
+   "hits": 11,
+   "of": 88,
+   "pct": 12.5
+  },
+  "removed_moment_caught": {
+   "hits": 84,
+   "of": 88,
+   "pct": 95.5
+  },
+  "only_that_one_flagged": {
+   "hits": 56,
+   "of": 88,
+   "pct": 63.6
+  }
+ },
+ "numbers_all_articles": {
+  "false_alarms_page_unchanged": {
+   "hits": 10,
+   "of": 28,
+   "pct": 35.7
+  },
+  "changed_number_flagged": {
+   "hits": 28,
+   "of": 28,
+   "pct": 100
+  }
+ },
+ "long_pages": {
+  "floor_chosen_on_tune": 0.7,
+  "tune": {
+   "floor": 0.7,
+   "located": {
+    "hits": 716,
+    "of": 766,
+    "pct": 93.5
+   },
+   "located_by_meaning_only": {
+    "hits": 766,
+    "of": 766,
+    "pct": 100
+   },
+   "wrongly_flagged_missing": {
+    "hits": 50,
+    "of": 766,
+    "pct": 6.5
+   },
+   "sent_to_wrong_moment": {
+    "hits": 0,
+    "of": 766,
+    "pct": 0
+   },
+   "missing_caught": {
+    "hits": 171,
+    "of": 180,
+    "pct": 95
+   },
+   "leftover_signing_found": {
+    "hits": 164,
+    "of": 177,
+    "pct": 92.7
+   },
+   "flags_that_are_right": {
+    "hits": 171,
+    "of": 221,
+    "pct": 77.4
+   }
+  },
+  "test": {
+   "floor": 0.7,
+   "located": {
+    "hits": 629,
+    "of": 709,
+    "pct": 88.7
+   },
+   "located_by_meaning_only": {
+    "hits": 686,
+    "of": 709,
+    "pct": 96.8
+   },
+   "wrongly_flagged_missing": {
+    "hits": 80,
+    "of": 709,
+    "pct": 11.3
+   },
+   "sent_to_wrong_moment": {
+    "hits": 0,
+    "of": 709,
+    "pct": 0
+   },
+   "missing_caught": {
+    "hits": 201,
+    "of": 212,
+    "pct": 94.8
+   },
+   "leftover_signing_found": {
+    "hits": 201,
+    "of": 212,
+    "pct": 94.8
+   },
+   "flags_that_are_right": {
+    "hits": 201,
+    "of": 281,
+    "pct": 71.5
+   }
+  },
+  "sweep_on_tune": [
+   {
+    "floor": 0.3,
+    "located": {
+     "hits": 758,
+     "of": 766,
+     "pct": 99
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 8,
+     "of": 766,
+     "pct": 1
+    },
+    "missing_caught": {
+     "hits": 9,
+     "of": 180,
+     "pct": 5
+    },
+    "leftover_signing_found": {
+     "hits": 12,
+     "of": 177,
+     "pct": 6.8
+    },
+    "flags_that_are_right": {
+     "hits": 9,
+     "of": 9,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.325,
+    "located": {
+     "hits": 760,
+     "of": 766,
+     "pct": 99.2
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 6,
+     "of": 766,
+     "pct": 0.8
+    },
+    "missing_caught": {
+     "hits": 11,
+     "of": 180,
+     "pct": 6.1
+    },
+    "leftover_signing_found": {
+     "hits": 14,
+     "of": 177,
+     "pct": 7.9
+    },
+    "flags_that_are_right": {
+     "hits": 11,
+     "of": 11,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.35,
+    "located": {
+     "hits": 761,
+     "of": 766,
+     "pct": 99.3
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 5,
+     "of": 766,
+     "pct": 0.7
+    },
+    "missing_caught": {
+     "hits": 15,
+     "of": 180,
+     "pct": 8.3
+    },
+    "leftover_signing_found": {
+     "hits": 15,
+     "of": 177,
+     "pct": 8.5
+    },
+    "flags_that_are_right": {
+     "hits": 15,
+     "of": 15,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.375,
+    "located": {
+     "hits": 761,
+     "of": 766,
+     "pct": 99.3
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 5,
+     "of": 766,
+     "pct": 0.7
+    },
+    "missing_caught": {
+     "hits": 22,
+     "of": 180,
+     "pct": 12.2
+    },
+    "leftover_signing_found": {
+     "hits": 16,
+     "of": 177,
+     "pct": 9
+    },
+    "flags_that_are_right": {
+     "hits": 22,
+     "of": 22,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.4,
+    "located": {
+     "hits": 762,
+     "of": 766,
+     "pct": 99.5
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 4,
+     "of": 766,
+     "pct": 0.5
+    },
+    "missing_caught": {
+     "hits": 23,
+     "of": 180,
+     "pct": 12.8
+    },
+    "leftover_signing_found": {
+     "hits": 20,
+     "of": 177,
+     "pct": 11.3
+    },
+    "flags_that_are_right": {
+     "hits": 23,
+     "of": 23,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.425,
+    "located": {
+     "hits": 763,
+     "of": 766,
+     "pct": 99.6
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 3,
+     "of": 766,
+     "pct": 0.4
+    },
+    "missing_caught": {
+     "hits": 32,
+     "of": 180,
+     "pct": 17.8
+    },
+    "leftover_signing_found": {
+     "hits": 26,
+     "of": 177,
+     "pct": 14.7
+    },
+    "flags_that_are_right": {
+     "hits": 32,
+     "of": 32,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.45,
+    "located": {
+     "hits": 764,
+     "of": 766,
+     "pct": 99.7
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 2,
+     "of": 766,
+     "pct": 0.3
+    },
+    "missing_caught": {
+     "hits": 36,
+     "of": 180,
+     "pct": 20
+    },
+    "leftover_signing_found": {
+     "hits": 32,
+     "of": 177,
+     "pct": 18.1
+    },
+    "flags_that_are_right": {
+     "hits": 36,
+     "of": 36,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.475,
+    "located": {
+     "hits": 764,
+     "of": 766,
+     "pct": 99.7
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 2,
+     "of": 766,
+     "pct": 0.3
+    },
+    "missing_caught": {
+     "hits": 48,
+     "of": 180,
+     "pct": 26.7
+    },
+    "leftover_signing_found": {
+     "hits": 51,
+     "of": 177,
+     "pct": 28.8
+    },
+    "flags_that_are_right": {
+     "hits": 48,
+     "of": 48,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.5,
+    "located": {
+     "hits": 765,
+     "of": 766,
+     "pct": 99.9
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 1,
+     "of": 766,
+     "pct": 0.1
+    },
+    "missing_caught": {
+     "hits": 68,
+     "of": 180,
+     "pct": 37.8
+    },
+    "leftover_signing_found": {
+     "hits": 65,
+     "of": 177,
+     "pct": 36.7
+    },
+    "flags_that_are_right": {
+     "hits": 68,
+     "of": 68,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.525,
+    "located": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 92,
+     "of": 180,
+     "pct": 51.1
+    },
+    "leftover_signing_found": {
+     "hits": 80,
+     "of": 177,
+     "pct": 45.2
+    },
+    "flags_that_are_right": {
+     "hits": 92,
+     "of": 92,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.55,
+    "located": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 113,
+     "of": 180,
+     "pct": 62.8
+    },
+    "leftover_signing_found": {
+     "hits": 101,
+     "of": 177,
+     "pct": 57.1
+    },
+    "flags_that_are_right": {
+     "hits": 113,
+     "of": 113,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.575,
+    "located": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 137,
+     "of": 180,
+     "pct": 76.1
+    },
+    "leftover_signing_found": {
+     "hits": 117,
+     "of": 177,
+     "pct": 66.1
+    },
+    "flags_that_are_right": {
+     "hits": 137,
+     "of": 137,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.6,
+    "located": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 147,
+     "of": 180,
+     "pct": 81.7
+    },
+    "leftover_signing_found": {
+     "hits": 129,
+     "of": 177,
+     "pct": 72.9
+    },
+    "flags_that_are_right": {
+     "hits": 147,
+     "of": 147,
+     "pct": 100
+    }
+   },
+   {
+    "floor": 0.625,
+    "located": {
+     "hits": 752,
+     "of": 766,
+     "pct": 98.2
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 14,
+     "of": 766,
+     "pct": 1.8
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 157,
+     "of": 180,
+     "pct": 87.2
+    },
+    "leftover_signing_found": {
+     "hits": 141,
+     "of": 177,
+     "pct": 79.7
+    },
+    "flags_that_are_right": {
+     "hits": 157,
+     "of": 171,
+     "pct": 91.8
+    }
+   },
+   {
+    "floor": 0.65,
+    "located": {
+     "hits": 741,
+     "of": 766,
+     "pct": 96.7
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 25,
+     "of": 766,
+     "pct": 3.3
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 160,
+     "of": 180,
+     "pct": 88.9
+    },
+    "leftover_signing_found": {
+     "hits": 148,
+     "of": 177,
+     "pct": 83.6
+    },
+    "flags_that_are_right": {
+     "hits": 160,
+     "of": 185,
+     "pct": 86.5
+    }
+   },
+   {
+    "floor": 0.675,
+    "located": {
+     "hits": 734,
+     "of": 766,
+     "pct": 95.8
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 32,
+     "of": 766,
+     "pct": 4.2
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 165,
+     "of": 180,
+     "pct": 91.7
+    },
+    "leftover_signing_found": {
+     "hits": 160,
+     "of": 177,
+     "pct": 90.4
+    },
+    "flags_that_are_right": {
+     "hits": 165,
+     "of": 197,
+     "pct": 83.8
+    }
+   },
+   {
+    "floor": 0.7,
+    "located": {
+     "hits": 716,
+     "of": 766,
+     "pct": 93.5
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 50,
+     "of": 766,
+     "pct": 6.5
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 171,
+     "of": 180,
+     "pct": 95
+    },
+    "leftover_signing_found": {
+     "hits": 164,
+     "of": 177,
+     "pct": 92.7
+    },
+    "flags_that_are_right": {
+     "hits": 171,
+     "of": 221,
+     "pct": 77.4
+    }
+   },
+   {
+    "floor": 0.725,
+    "located": {
+     "hits": 674,
+     "of": 766,
+     "pct": 88
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 92,
+     "of": 766,
+     "pct": 12
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 176,
+     "of": 180,
+     "pct": 97.8
+    },
+    "leftover_signing_found": {
+     "hits": 174,
+     "of": 177,
+     "pct": 98.3
+    },
+    "flags_that_are_right": {
+     "hits": 176,
+     "of": 268,
+     "pct": 65.7
+    }
+   },
+   {
+    "floor": 0.75,
+    "located": {
+     "hits": 607,
+     "of": 766,
+     "pct": 79.2
+    },
+    "located_by_meaning_only": {
+     "hits": 766,
+     "of": 766,
+     "pct": 100
+    },
+    "wrongly_flagged_missing": {
+     "hits": 159,
+     "of": 766,
+     "pct": 20.8
+    },
+    "sent_to_wrong_moment": {
+     "hits": 0,
+     "of": 766,
+     "pct": 0
+    },
+    "missing_caught": {
+     "hits": 180,
+     "of": 180,
+     "pct": 100
+    },
+    "leftover_signing_found": {
+     "hits": 177,
+     "of": 177,
+     "pct": 100
+    },
+    "flags_that_are_right": {
+     "hits": 180,
+     "of": 339,
+     "pct": 53.1
+    }
+   }
+  ]
+ },
+ "sweep_on_tune": [
+  {
+   "floor": 0.3,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "only_that_one_flagged": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   }
+  },
+  {
+   "floor": 0.325,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 1,
+    "of": 88,
+    "pct": 1.1
+   },
+   "only_that_one_flagged": {
+    "hits": 1,
+    "of": 88,
+    "pct": 1.1
+   }
+  },
+  {
+   "floor": 0.35,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   },
+   "only_that_one_flagged": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   }
+  },
+  {
+   "floor": 0.375,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   },
+   "only_that_one_flagged": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   }
+  },
+  {
+   "floor": 0.4,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   },
+   "only_that_one_flagged": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   }
+  },
+  {
+   "floor": 0.425,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 6,
+    "of": 88,
+    "pct": 6.8
+   },
+   "only_that_one_flagged": {
+    "hits": 6,
+    "of": 88,
+    "pct": 6.8
+   }
+  },
+  {
+   "floor": 0.45,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 7,
+    "of": 88,
+    "pct": 8
+   },
+   "only_that_one_flagged": {
+    "hits": 7,
+    "of": 88,
+    "pct": 8
+   }
+  },
+  {
+   "floor": 0.475,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 11,
+    "of": 88,
+    "pct": 12.5
+   },
+   "only_that_one_flagged": {
+    "hits": 11,
+    "of": 88,
+    "pct": 12.5
+   }
+  },
+  {
+   "floor": 0.5,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 20,
+    "of": 88,
+    "pct": 22.7
+   },
+   "only_that_one_flagged": {
+    "hits": 20,
+    "of": 88,
+    "pct": 22.7
+   }
+  },
+  {
+   "floor": 0.525,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 34,
+    "of": 88,
+    "pct": 38.6
+   },
+   "only_that_one_flagged": {
+    "hits": 34,
+    "of": 88,
+    "pct": 38.6
+   }
+  },
+  {
+   "floor": 0.55,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 45,
+    "of": 88,
+    "pct": 51.1
+   },
+   "only_that_one_flagged": {
+    "hits": 45,
+    "of": 88,
+    "pct": 51.1
+   }
+  },
+  {
+   "floor": 0.575,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 58,
+    "of": 88,
+    "pct": 65.9
+   },
+   "only_that_one_flagged": {
+    "hits": 58,
+    "of": 88,
+    "pct": 65.9
+   }
+  },
+  {
+   "floor": 0.6,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 0,
+    "of": 88,
+    "pct": 0
+   },
+   "removed_moment_caught": {
+    "hits": 64,
+    "of": 88,
+    "pct": 72.7
+   },
+   "only_that_one_flagged": {
+    "hits": 64,
+    "of": 88,
+    "pct": 72.7
+   }
+  },
+  {
+   "floor": 0.625,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 87,
+    "of": 88,
+    "pct": 98.9
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 1,
+    "of": 88,
+    "pct": 1.1
+   },
+   "removed_moment_caught": {
+    "hits": 72,
+    "of": 88,
+    "pct": 81.8
+   },
+   "only_that_one_flagged": {
+    "hits": 69,
+    "of": 88,
+    "pct": 78.4
+   }
+  },
+  {
+   "floor": 0.65,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 86,
+    "of": 88,
+    "pct": 97.7
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 2,
+    "of": 88,
+    "pct": 2.3
+   },
+   "removed_moment_caught": {
+    "hits": 74,
+    "of": 88,
+    "pct": 84.1
+   },
+   "only_that_one_flagged": {
+    "hits": 70,
+    "of": 88,
+    "pct": 79.5
+   }
+  },
+  {
+   "floor": 0.675,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 85,
+    "of": 88,
+    "pct": 96.6
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 3,
+    "of": 88,
+    "pct": 3.4
+   },
+   "removed_moment_caught": {
+    "hits": 80,
+    "of": 88,
+    "pct": 90.9
+   },
+   "only_that_one_flagged": {
+    "hits": 72,
+    "of": 88,
+    "pct": 81.8
+   }
+  },
+  {
+   "floor": 0.7,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 83,
+    "of": 88,
+    "pct": 94.3
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 5,
+    "of": 88,
+    "pct": 5.7
+   },
+   "removed_moment_caught": {
+    "hits": 84,
+    "of": 88,
+    "pct": 95.5
+   },
+   "only_that_one_flagged": {
+    "hits": 68,
+    "of": 88,
+    "pct": 77.3
+   }
+  },
+  {
+   "floor": 0.725,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 78,
+    "of": 88,
+    "pct": 88.6
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 10,
+    "of": 88,
+    "pct": 11.4
+   },
+   "removed_moment_caught": {
+    "hits": 86,
+    "of": 88,
+    "pct": 97.7
+   },
+   "only_that_one_flagged": {
+    "hits": 56,
+    "of": 88,
+    "pct": 63.6
+   }
+  },
+  {
+   "floor": 0.75,
+   "sentences": 88,
+   "locate_by_meaning_only": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "locate_in_order": {
+    "hits": 72,
+    "of": 88,
+    "pct": 81.8
+   },
+   "false_flags_on_complete_videos": {
+    "hits": 16,
+    "of": 88,
+    "pct": 18.2
+   },
+   "removed_moment_caught": {
+    "hits": 88,
+    "of": 88,
+    "pct": 100
+   },
+   "only_that_one_flagged": {
+    "hits": 47,
+    "of": 88,
+    "pct": 53.4
+   }
+  }
+ ]
+}

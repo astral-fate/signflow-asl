@@ -1,0 +1,94 @@
+{
+ "at": "2026-12-22T22:44:30.896Z",
+ "note": "Signing was a stand-in clip. The test copy of the extension could open every site.",
+ "rows": [
+  {
+   "site": "https://en.wikipedia.org/wiki/American_Sign_Language",
+   "status": 200,
+   "hands": 270,
+   "marked": "American Sign Language (ASL) is a natural language[5] that serves as the predominant sign language of Deaf communities in the United States ",
+   "line": "American Sign Language (ASL) is a natural language that serves as the predominant sign language of Deaf communities in the United States and",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.usa.gov/passport",
+   "status": 200,
+   "hands": 10,
+   "marked": "Find out how to apply for or renew a passport and what to do if your passport is lost or stolen.",
+   "line": "Find out how to apply for or renew a passport and what to do if your passport is lost or stolen.",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.nps.gov/yell/planyourvisit/hours.htm",
+   "status": 200,
+   "hands": 183,
+   "marked": "Yellowstone National Park, in conjunction with its official concessionaires and park partner, offers a wide variety of facilities and servic",
+   "line": "Yellowstone National Park, in conjunction with its official concessionaires and park partner, offers a wide variety of facilities and servic",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.gov.uk/renew-adult-passport",
+   "status": 200,
+   "hands": 17,
+   "marked": "It costs £102 to renew or replace your passport if you apply online or £115.50 if you fill in a paper form.",
+   "line": "It costs £102 to renew or replace your passport if you apply online or £115.50 if you fill in a paper form.",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.bbc.com/news",
+   "status": 200,
+   "hands": 85,
+   "ok": false,
+   "why": "page.waitForFunction: Timeout 10000ms exceeded."
+  },
+  {
+   "site": "https://github.com/nodejs/node",
+   "status": 200,
+   "hands": 268,
+   "marked": "Node.js is an open-source, cross-platform JavaScript runtime environment.",
+   "line": "Node.js is an open-source, cross-platform JavaScript runtime environment.",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+   "status": 200,
+   "hands": 69,
+   "marked": "HTML (HyperText Markup Language) is the most basic building block of the Web.",
+   "line": "HTML (HyperText Markup Language) is the most basic building block of the Web.",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.nidcd.nih.gov/health/american-sign-language",
+   "status": 200,
+   "hands": 36,
+   "marked": "American Sign Language (ASL) is a complete, natural language that has the same linguistic properties as spoken languages, with grammar that ",
+   "line": "American Sign Language (ASL) is a complete, natural language that has the same linguistic properties as spoken languages, with grammar that ",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://react.dev/learn",
+   "status": 200,
+   "hands": 72,
+   "marked": "Welcome to the React documentation!",
+   "line": "Welcome to the React documentation!",
+   "signer": true,
+   "ok": true
+  },
+  {
+   "site": "https://www.ada.gov/resources/effective-communication/",
+   "status": 200,
+   "hands": 84,
+   "marked": "Last updated:\n            February 28, 2020",
+   "line": "Last updated: February 28, 2020",
+   "signer": true,
+   "ok": true
+  }
+ ]
+}

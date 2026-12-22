@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-22T20:54:56.941Z",
+ "floor": 0.6,
+ "tune": {
+  "missing_sentence_caught": {
+   "hits": 64,
+   "of": 88,
+   "pct": 72.7
+  },
+  "signed_sentence_wrongly_flagged": {
+   "hits": 0,
+   "of": 88,
+   "pct": 0
+  }
+ },
+ "test": {
+  "missing_sentence_caught": {
+   "hits": 53,
+   "of": 88,
+   "pct": 60.2
+  },
+  "signed_sentence_wrongly_flagged": {
+   "hits": 2,
+   "of": 88,
+   "pct": 2.3
+  }
+ }
+}

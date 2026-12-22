@@ -1,0 +1,13 @@
+.env*
+!.env.example
+docs
+experiments
+results
+tests
+mcp
+sdk
+submission
+motion
+research
+data
+lab

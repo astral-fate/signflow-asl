@@ -1,0 +1,136 @@
+{
+ "data": [
+  {
+   "api_key": null,
+   "credits": 0.002,
+   "end_time": 1797984000,
+   "input_seconds": 3.792,
+   "line": "asr",
+   "modality": "asr",
+   "model": "asr.1",
+   "requests": 2,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 12.377,
+   "end_time": 1797984000,
+   "input_seconds": 618.5949999999999,
+   "line": "slr",
+   "modality": "slr",
+   "model": "iris.5.gaze",
+   "requests": 47,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 22.085,
+   "end_time": 1797984000,
+   "input_seconds": 2620.1823333333323,
+   "line": "slr",
+   "modality": "slr",
+   "model": "iris.5.glance",
+   "requests": 175,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.022,
+   "end_time": 1797984000,
+   "input_seconds": 64.703315538,
+   "line": "sign_activity_detection",
+   "modality": null,
+   "model": "iris.5.glance",
+   "requests": 2,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.073,
+   "end_time": 1797984000,
+   "input_seconds": 21.933,
+   "line": "slr",
+   "modality": "slr",
+   "model": "iris.5.glimpse",
+   "requests": 9,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.292,
+   "end_time": 1797984000,
+   "input_seconds": 21.933,
+   "line": "slr",
+   "modality": "slr",
+   "model": "iris.5.view",
+   "requests": 9,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 3.548,
+   "end_time": 1797984000,
+   "input_seconds": 130.00000000000006,
+   "line": "slg",
+   "modality": "slg",
+   "model": "slg.3.md",
+   "requests": 41,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.104,
+   "end_time": 1797984000,
+   "input_seconds": 3.9,
+   "line": "slg",
+   "modality": "slg",
+   "model": "slg.3.sm",
+   "requests": 1,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.06,
+   "end_time": 1797984000,
+   "input_seconds": 2.25,
+   "line": "slg",
+   "modality": "slg",
+   "model": "slg.3.xs",
+   "requests": 1,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  },
+  {
+   "api_key": null,
+   "credits": 0.01,
+   "end_time": 1797984000,
+   "input_seconds": 4.704,
+   "line": "tts",
+   "modality": "tts",
+   "model": "tts.1",
+   "requests": 2,
+   "reviewed_seconds": 0.0,
+   "start_time": 1797897600
+  }
+ ],
+ "object": "usage_report",
+ "quota": {
+  "input_seconds": {
+   "limit_seconds": 36000.0,
+   "used_seconds": 3427.2893333333336
+  },
+  "period": "rolling_30d",
+  "reviewed_seconds": {
+   "limit_seconds": null,
+   "used_seconds": 0.0
+  }
+ }
+}

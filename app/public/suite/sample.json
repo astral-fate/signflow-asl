@@ -1,0 +1,46 @@
+{
+ "title": "Introduction to Computing: course page",
+ "note": "The course is made up. The clips are Sign-Speak avatar signing, and the timed text is what IRIS 5 read from them.",
+ "sections": [
+  {
+   "text": "Welcome to Introduction to Computing.",
+   "videoUrl": "/suite/welcome.mp4"
+  },
+  {
+   "text": "The midterm exam is on Tuesday at 3:30 p.m. in Hall 204.",
+   "videoUrl": "/suite/exam_new.mp4"
+  },
+  {
+   "text": "There is no fee to request an interpreter for any lab or exam.",
+   "videoUrl": "/suite/interpreter.mp4"
+  },
+  {
+   "text": "Submit your final project by December 15 before 11:59 p.m.",
+   "videoUrl": "/suite/project.mp4"
+  }
+ ],
+ "before": "Welcome to Introduction to Computing.\nThe midterm exam is on Saturday at 2:30 p.m. in Hall 204.\nThere is no fee to request an interpreter for any lab or exam.",
+ "video": "/suite/old.mp4",
+ "moments": [
+  {
+   "start": 0.3,
+   "end": 2.133,
+   "text": "Welcome to the church!"
+  },
+  {
+   "start": 3.3,
+   "end": 6.467,
+   "text": "My midterm test is on Saturday at 2:30."
+  },
+  {
+   "start": 6.633,
+   "end": 8.067,
+   "text": "I'll be in the hall, room 2004."
+  },
+  {
+   "start": 9.533,
+   "end": 14.3,
+   "text": "There is no fee request for an interpreter for any labor test."
+  }
+ ]
+}

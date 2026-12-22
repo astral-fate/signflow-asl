@@ -1,0 +1,17 @@
+// E21: how well PDFs become Markdown. 0 credits, nothing leaves this computer. Compares the words with pdftotext, and one document with the Markdown it was made from.
+import * as pdf from "pdfjs-dist/legacy/build/pdf.mjs"; import { toMarkdown, sentencesOf, pick } from "../../app/public/pdf.js"; import { execFileSync } from "node:child_process"; import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+const OUT = "results/e21_pdf/"; mkdirSync(OUT, { recursive: true }); const show = process.argv[2]; // a file name part prints that file's Markdown
+const words = t => t.normalize("NFKC").toLowerCase().match(/[\p{L}\d]+/gu) || [], bag = l => l.reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map());
+const share = (a, b) => { const A = bag(a), B = bag(b); let hit = 0; for (const [w, n] of A) hit += Math.min(n, B.get(w) || 0); return a.length ? +(100 * hit / a.length).toFixed(1) : 0; }, pairs = w => w.slice(1).map((x, i) => w[i] + " " + x);
+const list = [...readdirSync("research/papers").filter(f => f.endsWith(".pdf")).map(f => "research/papers/" + f), "docs/reference/HACKATHON_BRIEF.pdf", "submission/pitch/Own_Words_Pitch.pdf", "app/public/suite/course-page.pdf"], rows = [];
+for (const f of list) {
+  if (show && !f.includes(show)) continue; const t = Date.now(), r = await toMarkdown(new Uint8Array(readFileSync(f)), { pdf }), ms = Date.now() - t; if (show) { console.log(r.markdown); continue; }
+  const mine = words(r.markdown.replace(/<!--.*?-->/g, "")), ref = words(execFileSync("pdftotext", ["-enc", "UTF-8", f, "-"], { maxBuffer: 1e8 }).toString()), all = sentencesOf(r.markdown);
+  rows.push({ file: f.split("/").pop().slice(0, 40), pages: r.pages, words: mine.length, words_found_pct: share(ref, mine), extra_words_pct: +(100 - share(mine, ref)).toFixed(1), word_pairs_in_order_pct: share(pairs(ref), pairs(mine)), headings: (r.markdown.match(/^#+ /gm) || []).length, tables: (r.markdown.match(/^\|( --- \|)+$/gm) || []).length, longest_sentence: Math.max(...all.map(s => s.length)), first_three: pick(r.markdown).length, ms });
+}
+if (!show) {
+  const src = readFileSync("docs/reference/HACKATHON_BRIEF.md", "utf8").replaceAll("\r", ""), got = (await toMarkdown(new Uint8Array(readFileSync("docs/reference/HACKATHON_BRIEF.pdf")), { pdf })).markdown, clean = s => words(s.replace(/\]\([^)]*\)/g, "]")).join(" "), heads = m => (m.match(/^#+ .+$/gm) || []).map(clean).filter(Boolean), a = heads(src), b = heads(got), H = new Set(b), tabs = m => (m.match(/^\|[\s|:-]+\|$/gm) || []).length;
+  const truth = { headings_in_source: a.length, headings_found: a.filter(x => H.has(x)).length, headings_invented: b.filter(x => !a.includes(x)).length, tables_in_source: tabs(src), tables_found: tabs(got), list_items_in_source: (src.match(/^\s*(?:[-*]|\d+\.) /gm) || []).length, list_items_found: (got.match(/^(?:-|\d+[.)]) /gm) || []).length };
+  const mid = k => rows.map(r => r[k]).sort((x, y) => x - y)[Math.floor(rows.length / 2)], low = k => Math.min(...rows.map(r => r[k])); const sum = { at: new Date().toISOString(), files: rows.length, read: rows.filter(r => r.words > 20).length, words_found_pct: { middle: mid("words_found_pct"), worst: low("words_found_pct") }, word_pairs_in_order_pct: { middle: mid("word_pairs_in_order_pct"), worst: low("word_pairs_in_order_pct") }, compared_with_source: truth, rows };
+  writeFileSync(OUT + "summary.json", JSON.stringify(sum, null, 1)); console.table(rows); console.log(JSON.stringify({ ...sum, rows: undefined }, null, 1));
+}

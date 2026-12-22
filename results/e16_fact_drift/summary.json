@@ -1,0 +1,38 @@
+{
+ "at": "2026-12-22T23:39:01.850Z",
+ "pairs": 200,
+ "unchanged": {
+  "any_alarm": {
+   "hits": 32,
+   "of": 200,
+   "pct": 16
+  },
+  "number_alarm": {
+   "hits": 12,
+   "of": 33,
+   "pct": 36.4
+  },
+  "negation_alarm": {
+   "hits": 19,
+   "of": 200,
+   "pct": 9.5
+  }
+ },
+ "changed": {
+  "number_changed_and_flagged": {
+   "hits": 21,
+   "of": 21,
+   "pct": 100
+  },
+  "not_removed_and_flagged": {
+   "hits": 21,
+   "of": 21,
+   "pct": 100
+  }
+ },
+ "negation_lost_in_reading": {
+  "hits": 10,
+  "of": 31,
+  "pct": 32.3
+ }
+}
