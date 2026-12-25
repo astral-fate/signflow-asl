@@ -1,4 +1,4 @@
-// Entry point on Vercel. Pages and libraries are static files there (see src/deploy/build.mjs); this answers /api and the extension download.
+// Entry point on Vercel. Pages and libraries are static files there (see scripts/deploy/build.mjs); this answers /api and the extension download.
 import { waitUntil } from "@vercel/functions"; import { createApp } from "../app/server.mjs"; import { Budget } from "../app/lib/budget.mjs"; import { createFlag } from "../app/lib/flag.mjs"; import { createAsk } from "../app/lib/ask.mjs"; import { createEmbed } from "../app/lib/embed_remote.mjs"; import { createSeal } from "../app/lib/seal.mjs";
 const env = process.env, code = env.ACCESS_CODE || "", model = { key: env.OPENROUTER_API_KEY };
 const key = env.SAMPLE_ONLY || !code ? "" : env.SIGN_SPEAK_API_KEY; // a public site never spends credits without an access code

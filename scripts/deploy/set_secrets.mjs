@@ -1,4 +1,4 @@
-// Copies the settings the live site needs from a .env file to Vercel. Values are never shown. Run it yourself: node src/deploy/set_secrets.mjs [path to .env]
+// Copies the settings the live site needs from a .env file to Vercel. Values are never shown. Run it yourself: node scripts/deploy/set_secrets.mjs [path to .env]
 // SIGN_SPEAK_LIVE_KEY, if you have it, is used instead of SIGN_SPEAK_API_KEY. A separate key with its own credit limit is safer for a public site.
 import { appendFileSync, readFileSync } from "node:fs"; import { spawnSync } from "node:child_process"; import { randomBytes } from "node:crypto"; import { fileURLToPath } from "node:url";
 const file = process.argv[2] || ".env", env = Object.fromEntries(readFileSync(file, "utf8").split(/\r?\n/).map(l => l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/)).filter(Boolean).map(m => [m[1], m[2].replace(/^(["'])(.*)\1$/, "$2")]));

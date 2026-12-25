@@ -1,0 +1,24 @@
+// E24: can an AI assistant do a real job with the SignFlow tools? Claude Code connects as any user would and is given plain requests.
+//   node experiments/e24_mcp/run.mjs web        by web address, free (starts its own sample server)
+//   REAL=1 node experiments/e24_mcp/run.mjs computer   on this computer, with real Sign-Speak: about 0.3 credits, never more than 1
+// Needs the `claude` command. FROM=file saves an earlier stream-json recording instead of running again.
+import { spawn } from "node:child_process"; import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join, resolve } from "node:path";
+const way = process.argv[2] === "computer" ? "computer" : "web", dir = mkdtempSync(join(tmpdir(), "signflow-e24-")), root = resolve("."), OUT = "results/e24_mcp/"; mkdirSync(OUT, { recursive: true });
+const ASK = {
+  computer: "I am the course assistant. course-page.pdf in this folder is this term's page, and last-term-asl.mp4 is the ASL video we made last term. Use the SignFlow tools. 1) Check the old video against the page. Everyone in the video agrees that it goes to Sign-Speak, and you may spend up to 1 credit. 2) Make a new ASL clip only for the sentence about the midterm exam. 3) Make one page titled 'Midterm exam' with that sentence and its clip. Then tell me in a few short plain sentences what you found, where the files are and what a person must still check.",
+  web: "Use only the SignFlow tools. Our page now says: 'The midterm exam is on Tuesday at 3:30 p.m. in Hall 204. There is no fee to request an interpreter.' Our ASL video says, in English: 0 to 4 s 'The midterm is Saturday at 2:30', 4 to 9 s 'There is a fee to request an interpreter'. What has to be signed again? Then try to make a clip of 'Hello.' Answer in three short sentences.",
+};
+let raw, web; if (process.env.FROM) raw = readFileSync(process.env.FROM, "utf8");
+else {
+  if (way === "computer" && !process.env.REAL) throw new Error("This uses about 0.3 Sign-Speak credits. Set REAL=1 to run it.");
+  if (way === "web") { web = spawn(process.execPath, ["app/server.mjs"], { env: { ...process.env, SAMPLE_ONLY: "1", PORT: "7874" } }); await new Promise(r => web.stdout.on("data", d => String(d).includes("http://") && r())); }
+  copyFileSync("app/public/suite/old.mp4", join(dir, "last-term-asl.mp4")); copyFileSync("app/public/suite/course-page.pdf", join(dir, "course-page.pdf"));
+  writeFileSync(join(dir, "mcp.json"), JSON.stringify({ mcpServers: { signflow: way === "web" ? { type: "http", url: "http://localhost:7874/mcp" } : { command: "node", args: [`--env-file=${root}/.env`, `${root}/mcp/server.mjs`], env: { CREDIT_LIMIT: "1", SIGNFLOW_OUT: join(dir, "out") } } } }));
+  raw = await new Promise(done => { const p = spawn("claude", ["-p", "--mcp-config", "mcp.json", "--strict-mcp-config", "--allowedTools", "mcp__signflow__*,Read", "--output-format", "stream-json", "--verbose"], { cwd: dir, shell: process.platform === "win32" }); let s = ""; p.stdout.on("data", d => s += d); p.on("close", () => done(s)); p.stdin.end(ASK[way]); }); web?.kill();
+}
+// Keep the SignFlow calls and the final answer. Folder names on this computer are left out.
+const tidy = v => JSON.parse(JSON.stringify(v ?? null).replace(/[A-Za-z]:(?:[\\/]+[^\\/"'`*?<>|]+)*[\\/]+(?=[^\\/"'`]+\.(?:mp4|pdf|html))/g, "")), rows = raw.split("\n").filter(Boolean).map(l => JSON.parse(l)), init = rows.find(r => r.subtype === "init"), end = rows.find(r => r.type === "result"), blocks = rows.flatMap(r => Array.isArray(r.message?.content) ? r.message.content : []);
+const calls = blocks.filter(b => b.type === "tool_use" && b.name.startsWith("mcp__signflow__")).map(b => { const o = blocks.find(x => x.tool_use_id === b.id), t = Array.isArray(o?.content) ? o.content.map(c => c.text).join("") : o?.content; let result; try { result = JSON.parse(t); } catch { result = t; } return { tool: b.name.slice(15), input: tidy(b.input), error: Boolean(o?.is_error), result: tidy(result) }; });
+const rec = { at: new Date().toISOString(), way, client: "Claude Code", connected: init?.mcp_servers?.[0]?.status === "connected", real_sign_speak: way === "computer", request: ASK[way], calls, answer: tidy(end?.result), seconds: Math.round((end?.duration_ms || 0) / 100) / 10, credits: +calls.reduce((a, c) => a + (c.result?.credits_used || 0), 0).toFixed(3) };
+rec.ok = rec.connected && !end?.is_error && calls.some(c => c.tool === "audit_asl_coverage" && c.result?.summary?.factDrift > 0) && (way === "web" || calls.some(c => c.tool === "export_asl_widget" && c.result?.withVideo === 1));
+appendFileSync(OUT + "trials.jsonl", JSON.stringify(rec) + "\n"); console.log(rec.way, rec.ok ? "pass" : "FAIL", rec.seconds + " s", rec.credits + " credits", calls.map(c => c.tool).join(" > "));

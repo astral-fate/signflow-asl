@@ -32,7 +32,7 @@ Earlier runs failed while we were building. They are kept in the same file.
 `npm run test:browser` (E17, `results/e17_browser/summary.json`): **8 of 8 pass** in Chrome. Home, meeting and document pages on desktop and phone sizes, plus live meeting and live document flows with a stand-in for Sign-Speak. 0 console errors, 0 requests to other sites, 0 keys found in what the browser received.
 
 ## 3. Do the rules work?
-`npm test`: **83 of 83 pass**. They cover every server route, the access code, spending limits, bad input, all 5 MCP tools, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
+`npm test`: **90 of 90 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
 
 ## 4. Live check of the web tools
 E18, one run with the real API, 0.18 credits by our own meter.
@@ -132,3 +132,10 @@ Our script made these pictures; they are not from a real scanner. English print 
 We then asked IRIS 5 to read the new clips back. In both runs "Tuesday at 3:30 p.m." survived, but **"Hall 204" came back as "Hall 4"** and the course name was lost. In run 2, "December 15 before 11:59 p.m." and "no fee to request an interpreter" also survived, and "lab or exam" became "labor test". We cannot tell whether the signing or the reading was wrong. A fluent signer has to check.
 
 Run 1 also showed that a heading ran into the next sentence. We fixed that before run 2.
+
+## An AI assistant doing the job (E24)
+`experiments/e24_mcp/run.mjs`, results in `results/e24_mcp/`. We connected Claude Code to our tools as any user would, and gave it plain requests. One run each way, so this shows that it works, not how often.
+
+- **On a computer, with real Sign-Speak** (66 s, 0.27 credits). It read last term's ASL video, compared it with this term's PDF, made a new clip for the exam line and saved one page. It reported the wrong day and time (Saturday 2:30, not Tuesday 3:30) and the missing deadline. The videos are signed by an avatar.
+- **By web address, free** (15 s). Given the video's English, it found the wrong day and time and the lost "no".
+- **What went wrong:** Sign-Speak read "Welcome to Introduction to Computing" as "Welcome to church!", so a line that was signed was listed as missing. When we read the new clip back, "Hall 204" came back as "Hall 24". A person must check both.

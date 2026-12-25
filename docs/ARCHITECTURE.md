@@ -44,12 +44,12 @@ sequenceDiagram
 | Endpoint | Used for | Called from |
 |---|---|---|
 | `POST /realtime/client_secrets`, `/realtime/calls` | Reading live signing with IRIS 5 | `app/server.mjs`; browser side in `app/public/live.js` |
-| `POST /files` | Uploading a recorded clip or sound | `app/server.mjs`, `src/suite/make_sample.mjs` |
-| `POST /sign/translations` | Reading recorded signing (`iris.5.glance`) | `app/server.mjs`, `src/suite/make_sample.mjs` |
+| `POST /files` | Uploading a recorded clip or sound | `app/server.mjs`, `scripts/suite/make_sample.mjs` |
+| `POST /sign/translations` | Reading recorded signing (`iris.5.glance`) | `app/server.mjs`, `scripts/suite/make_sample.mjs` |
 | `POST /audio/transcriptions` | Speech to captions (`asr.1`) | `app/server.mjs` |
 | `POST /text/translations` | English to ASL notes, and recaps in other languages | `app/lib/family.mjs`, `app/server.mjs` |
-| `POST /sign/generations` | Signing avatar (`slg.3.md`) | `app/lib/family.mjs`, `mcp/server.mjs`, `src/interview/make_questions.py` |
-| `POST /audio/speech` | The voice | `app/server.mjs`, `src/interview/make_questions.py` |
+| `POST /sign/generations` | Signing avatar (`slg.3.md`) | `app/lib/family.mjs`, `mcp/server.mjs`, `scripts/interview/make_questions.py` |
+| `POST /audio/speech` | The voice | `app/server.mjs`, `scripts/interview/make_questions.py` |
 
 ## Extension files (`extension/`)
 | File | Job |
@@ -89,7 +89,12 @@ The server packs these with shared files from `app/public/` at `/signflow-extens
 | `public/live.js`, `sign.js`, `voice.js`, `risky.js`, `details.js` | Shared: live signing, recording, sound, words to check |
 | `public/shell.js` | Access code box |
 
-`mcp/server.mjs` offers five tools to AI assistants over stdio.
+The tools for AI assistants (MCP) live in `app/lib/mcp.mjs`, with two ways in:
+
+- `POST /mcp` on the web server: five tools. Making a clip needs the access code, and the answer is a link.
+- `mcp/server.mjs` on a person's own computer, over stdio: the same five, plus `read_asl_video`. Clips and pages are saved as files. Signing and reading go through the same server code on a private local port, so the same limits apply and uploads are deleted after reading.
+
+Both speak the 2026-07-28 protocol and the four older versions back to 2024-11-05. There is no extra package.
 
 ## Safety
 - The key stays on the server. Tests look for it in everything the browser receives.

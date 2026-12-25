@@ -1,5 +1,5 @@
 """Library step 3: join each article's clips into one video and list its moments. Only articles whose clips are all read are included.
-library.json holds only what IRIS read. The dataset's own English goes to pages.json, as the page the checker compares with. Then src/library/embed.mjs adds the vectors."""
+library.json holds only what IRIS read. The dataset's own English goes to pages.json, as the page the checker compares with. Then scripts/library/embed.mjs adds the vectors."""
 import json, pathlib, re, subprocess, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[2]; CLIPS = ROOT / "data/flores_asl/clips"; OUT = ROOT / "app/public/library"; OUT.mkdir(parents=True, exist_ok=True)

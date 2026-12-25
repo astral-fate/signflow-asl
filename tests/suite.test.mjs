@@ -70,7 +70,7 @@ test("MCP server handles initialize, tools/list, and tools/call", async () => {
   assert.equal(init.result.serverInfo.name, "signflow-mcp");
 
   const list = await handleRpc({ id: 2, method: "tools/list" });
-  assert.equal(list.result.tools.length, 5);
+  assert.equal(list.result.tools.length, 6);
 
   const chunked = await handleRpc({ id: 3, method: "tools/call", params: { name: "chunk_document_for_asl", arguments: {} } });
   const parsed = JSON.parse(chunked.result.content[0].text);

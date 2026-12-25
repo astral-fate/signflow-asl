@@ -5,7 +5,7 @@ The pages are static files. The API is one function, `api/index.mjs`. Vercel may
 1. `npm i -g vercel`, then `vercel login` and `vercel link`.
 2. `vercel env add NODEJS_HELPERS production` with the value `0`. Our server reads requests itself.
 3. `vercel deploy --prod`. Without keys the site runs in **sample mode**: demos only, no cost.
-4. For live signing, fill in `.env`, then run `node src/deploy/set_secrets.mjs` and deploy again. It never shows a value. It makes a visitor access code and saves it in `.env` as `LIVE_ACCESS_CODE`.
+4. For live signing, fill in `.env`, then run `node scripts/deploy/set_secrets.mjs` and deploy again. It never shows a value. It makes a visitor access code and saves it in `.env` as `LIVE_ACCESS_CODE`.
 
 | Setting | Meaning |
 |---|---|

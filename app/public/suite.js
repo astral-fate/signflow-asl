@@ -7,7 +7,7 @@ function clear() { run++; doc = old = null; delete sessionStorage.code; $("#add"
 
 const makers = [], howLong = t => { const n = Math.max(2, Math.round(t.split(/\s+/).length / 2)); return n < 90 ? `About ${n} seconds of signing` : `About ${Math.round(n / 60)} minutes of signing`; }, MANY = 10;
 // Plays the finished clips one after another as one video.
-let list = [], at = 0; const load = (i, go) => { at = i; $("#reel").src = list[i].videoUrl; $("#now").textContent = list[i].text; if (go) $("#reel").play().catch(() => {}); };
+let list = [], at = 0; const load = (i, go) => { at = i; $("#reel").src = list[i].videoUrl + (go ? "" : "#t=0.1"); $("#now").textContent = list[i].text; if (go) $("#reel").play().catch(() => {}); };
 function reel(sections) { const next = sections.filter(s => s.videoUrl), first = !list.length || list[0] !== next[0]; list = next; $("#whole").hidden = next.length < 2; if (next.length && first) load(0); if (!next.length) $("#reel").removeAttribute("src"); }
 $("#reel").onended = () => at + 1 < list.length ? load(at + 1, true) : load(0);
 
@@ -52,3 +52,7 @@ $("#upload").onsubmit = async e => { e.preventDefault(); const f = $("#vid").fil
   try { await unlock(); const { id } = await (await api("/read", { method: "POST", headers: { "Content-Type": f.type || "video/mp4" }, body: f })).json(); let r; do { await new Promise(k => setTimeout(k, 1500)); r = await (await api("/read/" + id)).json(); } while (!r.done); if (mine !== run) return; const m = (r.segments || []).filter(s => s.text?.trim()).map(({ start, end, text }) => ({ start, end, text })); if (!m.length) throw new Error("No signing could be read in that video."); film(URL.createObjectURL(f), m, "Your video, read by IRIS 5."); $("#compare").focus(); } catch (x) { if (mine === run) err.textContent = x.message; } finally { b.disabled = false; b.textContent = "Read the video"; } };
 $("#export").onclick = async () => { const b = $("#export"); b.disabled = true; try { const r = await post("/suite/export", { title: doc.title, sections: doc.sections.map(({ text, videoUrl }) => ({ text, videoUrl })) }), a = h("a", { href: URL.createObjectURL(await r.blob()), download: "asl-bundle.html" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20_000); status("Downloaded asl-bundle.html."); } catch (e) { status(e.message); } finally { b.disabled = false; } };
 $("#compare").onclick = compare; $("#sample").onclick = sample; $("#clear").onclick = () => { clear(); status("Everything is cleared from this page."); $("#sample").focus(); }; if (new URLSearchParams(location.search).has("sample")) sample();
+
+// The address an assistant connects to is this site's own.
+for (const id of ["mcpUrl", "mcpCmd"]) { const box = document.getElementById(id); box.value = box.value.replace("/mcp", location.origin + "/mcp"); }
+for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => { const box = document.getElementById(b.dataset.copy), note = document.getElementById("copied"); box.select(); try { await navigator.clipboard.writeText(box.value); note.textContent = "Copied."; } catch { note.textContent = "Selected. Press Ctrl+C, or Cmd+C on a Mac."; } };

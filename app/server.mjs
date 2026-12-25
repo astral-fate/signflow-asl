@@ -1,7 +1,7 @@
 // SignFlow server. Holds the Sign-Speak key, enforces limits and serves the page. Keeps no visitor video.
 import http from "node:http"; import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { Readable } from "node:stream"; import { createReadStream, existsSync, readFileSync, statSync } from "node:fs"; import { extname, join, resolve, sep } from "node:path"; import { fileURLToPath } from "node:url";
-import { Budget } from "./lib/budget.mjs"; import { check, split } from "./lib/check.mjs"; import { createFamily } from "./lib/family.mjs"; import { createFlag } from "./lib/flag.mjs"; import { createAsk, MOST } from "./lib/ask.mjs"; import { auditDocument, buildWidgetHtml, chunkDocument } from "./lib/suite.mjs"; import { analyzeMeeting, SAMPLE_MEETING } from "./lib/intel.mjs"; import { extensionId, files, zip } from "./lib/extension.mjs";
+import { Budget } from "./lib/budget.mjs"; import { check, split } from "./lib/check.mjs"; import { createFamily } from "./lib/family.mjs"; import { createFlag } from "./lib/flag.mjs"; import { createAsk, MOST } from "./lib/ask.mjs"; import { auditDocument, buildWidgetHtml, chunkDocument } from "./lib/suite.mjs"; import { analyzeMeeting, SAMPLE_MEETING } from "./lib/intel.mjs"; import { extensionId, files, zip } from "./lib/extension.mjs"; import { createMcp } from "./lib/mcp.mjs";
 const EXTENSIONS = new Set([extensionId(), ...(process.env.EXTENSION_IDS || "").split(",").filter(Boolean)].map(id => `chrome-extension://${id}`)); // our own extension may call the API; other sites may not
 const PUBLIC = resolve(fileURLToPath(import.meta.url), "../public"), MODULES = resolve(PUBLIC, "../../node_modules");
 // The only library files the browser may load, served from here so no page calls an outside site.
@@ -129,11 +129,21 @@ export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, 
     open(start, end).on("error", () => res.destroy()).pipe(res);
   }
 
+  // The tools for AI assistants, by web address. Free ones are open to all; making a clip passes `spend` like everything else.
+  async function assistants(req, res) {
+    if (req.method !== "POST") { res.setHeader("Allow", "POST"); throw new Refuse(405, "method", "This address is for AI assistants. See the documents page for how to connect one."); }
+    let msg; try { msg = JSON.parse(await body(req, 300_000)); } catch (e) { if (e instanceof Refuse) throw e; return send(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }); }
+    const code = /^Bearer (.+)$/i.exec(req.headers.authorization || "")?.[1]; if (code) req.headers["x-access-code"] ??= code;
+    const secure = String(req.headers["x-forwarded-proto"] || "http").split(",")[0] === "https", site = `${secure ? "https" : "http"}://${req.headers["x-forwarded-host"] || req.headers.host}`;
+    const out = await createMcp({ embed, sign: async text => { spend(req); return { video_url: `${site}/api/clip/${(await family.sign(visitor(req), { text }, 600)).clip}`, expires: "in 1 hour. The link can take up to a minute to open the first time." }; } }).handle(msg, req.headers);
+    if (!out) { res.writeHead(202); return res.end(); } send(res, out.status, out.reply);
+  }
+
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, "http://x"), path = decodeURIComponent(url.pathname), m = /^\/api\/(live|read|listen)(?:\/([\w-]{36,}))?$/.exec(path);
       res.setHeader("X-Content-Type-Options", "nosniff"); res.setHeader("Referrer-Policy", "no-referrer");
-      if (path.startsWith("/api/") && req.headers.origin && !EXTENSIONS.has(req.headers.origin) && new URL(req.headers.origin).host !== (req.headers["x-forwarded-host"] || req.headers.host)) throw new Refuse(403, "origin", "Forbidden");
+      if ((path.startsWith("/api/") || path === "/mcp") && req.headers.origin && !EXTENSIONS.has(req.headers.origin) && new URL(req.headers.origin).host !== (req.headers["x-forwarded-host"] || req.headers.host)) throw new Refuse(403, "origin", "Forbidden");
       if (m?.[1] === "live") {
         if (!m[2]) { if (req.method !== "POST") throw new Refuse(405, "method", "Not allowed"); spend(req); return send(res, 200, await openCall(req)); }
         const c = findCall(m[2]); if (!c || c.owner !== visitor(req)) throw new Refuse(404, "ended", "The call has ended.");
@@ -189,6 +199,7 @@ export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, 
         try { return send(res, 200, { lines: await ask({ question: o.question.trim(), sentences: S }) }); } catch (e) { console.error("ask failed:", e.name, e.message.slice(0, 80)); throw new Refuse(502, "upstream", "We could not search this page. Please try again."); }
       }
       if (path === "/api/health" && req.method === "GET") return send(res, 200, { ok: true, mode: key ? "live" : "sample", access_code: Boolean(accessCode), max_upload: maxBytes, credits: { limit: budget.total, left: +Math.max(0, budget.total - budget.spent).toFixed(2) } });
+      if (path === "/mcp") return await assistants(req, res);
       if (path === "/api/access" && req.method === "POST") { spend(req); return send(res, 200, { ok: true }); }
       if (path === "/api/intel/sample" && req.method === "GET") { const r = analyzeMeeting(SAMPLE_MEETING); return send(res, 200, { ...r, scripted: true, translations: saved("intel/recap.json")?.[r.recap] || {} }); }
       if (path === "/api/intel/analyze" && req.method === "POST") {

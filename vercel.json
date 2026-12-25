@@ -12,7 +12,8 @@
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/signflow-extension.zip", "destination": "/api" }
+    { "source": "/signflow-extension.zip", "destination": "/api" },
+    { "source": "/mcp", "destination": "/api" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "no-referrer" }] },

@@ -25,9 +25,10 @@ Each folder has a matching one in `results/`. Reruns skip finished work. Unless 
 | **E22 Web pages** | Can the extension sign any website and answer questions about it? | Works in Chrome and Edge; 9 of 10 public sites | Extension |
 | **E21 PDF reading** | Does a PDF become correct Markdown? | 21 of 21 read; 99.3% of words found in the middle file. Tables can be cut in two at a page break | Documents |
 | **E23 PDF to ASL** | Does a PDF page become ASL video, from start to finish? | Yes, twice, with the real API. Read back, times and dates were right and the room number was wrong | Documents |
+| **E24 AI assistant (MCP)** | Can an AI assistant do a real document job with our tools? | Yes, once each way, with Claude Code. It found the wrong day and time in an old video. The new clip was read back as "Hall 24", not 204 | Documents |
 
 E11 has two versions in its results file. Version 2 is the current one; rows without a version are the first prompt.
 
-Browser tests need Chrome. Assume any test spends Sign-Speak credits, except E7, E15 and E16 (saved readings only), E17, E19 and E22 without `REAL=1`, E21, and E11 (a small amount of OpenRouter credit).
+Browser tests need Chrome. Assume any test spends Sign-Speak credits, except E7, E15 and E16 (saved readings only), E17, E19 and E22 without `REAL=1`, E24 `web`, E21, and E11 (a small amount of OpenRouter credit).
 
-In the published copy, E4 to E6, E8, E9, E13 and E14 are listed for the record only: they belong to earlier versions of the idea. E3, E7 and E15 also need the 2M-Flores-ASL videos, which `src/library/fetch.py` downloads. Two raw logs (E1, E2) are left out because they hold test text in other languages.
+In the published copy, E4 to E6, E8, E9, E13 and E14 are listed for the record only: they belong to earlier versions of the idea. E3, E7 and E15 also need the 2M-Flores-ASL videos, which `scripts/library/fetch.py` downloads. Two raw logs (E1, E2) are left out because they hold test text in other languages.

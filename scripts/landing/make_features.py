@@ -1,6 +1,6 @@
 """Cuts the feature videos on the home page from our screen recordings.
 Every clip is a real recording at normal speed. We only crop in and cut out waiting, and each cut says how long the wait was.
-Run: python src/landing/make_features.py <meeting recording> <its start second>   (recordings live in submission/video/clips, which is not published)"""
+Run: python scripts/landing/make_features.py <meeting recording> <its start second>   (recordings live in submission/video/clips, which is not published)"""
 import subprocess, sys, pathlib
 SRC, OUT = pathlib.Path('submission/video/clips'), pathlib.Path('app/public/features'); FONT = 'C\\:/Windows/Fonts/segoeuib.ttf'
 # name: (recording, poster second, [(from, to, crop x, y, width, height)])

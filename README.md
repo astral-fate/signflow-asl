@@ -1,61 +1,61 @@
 <div align="center">
 
-<img src="app/public/icon.svg" width="84" alt="">
-
 # SignFlow
 
-### You speak. It signs. You sign. It speaks.
+**You speak. It signs. You sign. It speaks. A Chrome and Edge extension for American Sign Language (ASL), on the page you already have open.**
 
-A Chrome and Edge extension that translates between speech and American Sign Language (ASL) on the page you already have open.
+<a href="docs/media/signflow_demo.mp4"><img src="docs/media/demo_poster.jpg" alt="A signer signs a paragraph of a web page while the sentence being signed lights up" width="820"></a>
 
-![Extension](https://img.shields.io/badge/Chrome%20%2B%20Edge-extension-2456d6)
-![Built with](https://img.shields.io/badge/built%20with-Sign--Speak%20IRIS%205-0b7a5a)
-![Tests](https://img.shields.io/badge/tests-83%20pass-0b7a5a)
-![Licence](https://img.shields.io/badge/licence-MIT-7a3fd1)
-
-<a href="docs/media/signflow_demo.mp4"><img src="docs/media/demo_poster.jpg" width="820" alt="A signer signs a paragraph of a web page while the sentence lights up"></a>
-
-**[Watch the demo, 2 min 36 s](docs/media/signflow_demo.mp4)** · [Try it](#try-it) · [How it works](#how-it-works) · [What we measured](#what-we-measured)
+[![Demo video](https://img.shields.io/badge/Video-2%20min%2036%20s-C2410C)](docs/media/signflow_demo.mp4)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Website-0F766E)](https://signflow-delta.vercel.app)
+[![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
+[![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
+[![Built with](https://img.shields.io/badge/Built%20with-Sign--Speak%20IRIS%205-0D9488)](https://sign-speak.com)
+[![Tests](https://img.shields.io/badge/Tests-90%20pass-0F766E)](tests)
+[![License](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
 </div>
 
-## Why
+---
+
+## Overview
+
+SignFlow puts a signer and your own voice on any web page. It works on websites, calls and PDFs, in Chrome and Edge.
+
+- **Read a website in ASL.** Press the hand beside a paragraph and a signer signs it, one highlighted sentence at a time. It worked on **9 of 10** public websites.
+- **Ask the page.** Sign or type a question. The answer is always the page's own sentences.
+- **Follow a call and answer in sign.** Captions and a signer appear in the corner. Your signing becomes a voice only after you press **Say it**.
+- **Turn a PDF into ASL**, and check if an old ASL video still matches the page.
+- **Not proven yet:** no Deaf person has tested SignFlow, and nobody fluent has checked the avatar's signing.
+
+## The problem
+
 Sara is Deaf and uses ASL. Someone starts a quick call in a browser tab and there is no interpreter. Captions help her follow, but they do not help her answer. The page she needs to read is only in English. *Sara is a made-up example.*
 
-## What it does
-| | |
-|---|---|
-| **Read a website in ASL** | A hand appears beside each paragraph. Press it and the signer signs it, one highlighted sentence at a time |
-| **Ask the page** | Sign or type a question. The answer is always the page's own sentences, never new text from the AI |
-| **Follow a call** | It listens to the tab. Captions and a signer appear in the corner |
-| **Answer in sign** | Sign to your camera and check the English. Only when you press **Say it** does a voice speak in the call |
-| **Turn a PDF into ASL** | Choose a PDF, pick a part, get ASL video. Save it as one page that plays offline |
+AI can read signing, but it can be sure and wrong. In our test on recorded signing it lost the "not" in **10 of 31** sentences. So SignFlow marks numbers, dates and "not", and nothing is spoken before the signer agrees.
 
-**The check is the point.** AI reading of signs can be sure and wrong: in our test on recorded signing it lost the "not" in 10 of 31 sentences. So numbers, dates and "not" are marked, and nothing is spoken before the signer agrees.
+## Architecture
 
-## How it works
-<p align="center"><img src="docs/figures/architecture.png" width="900" alt="People, the browser extension, our server and Sign-Speak, with the three journeys: you speak and it signs, you sign and it speaks, you read in ASL"></p>
+<img src="docs/figures/architecture.png" alt="People, the browser extension, our server and Sign-Speak, with three journeys: you speak and it signs, you sign and it speaks, you read in ASL" width="900">
 
 Every file and API call is mapped in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Try it
-You need Node 22 or newer.
-```bash
-npm install
-npm start            # http://localhost:7860
-```
-Without a key, the pages and demos work and cost nothing. For live signing, copy `.env.example` to `.env` and add `SIGN_SPEAK_API_KEY`.
+## What it does
 
-**Add the extension**
-1. Open http://localhost:7860, press **Download for Chrome and Edge** and unzip the file.
-2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
-3. Press **Load unpacked** and choose the `signflow` folder.
-4. Try it on the practice web page (`/notice.html`) and the practice call (`/call.html`).
+<img src="app/public/features/website.jpg" alt="SignFlow signing a paragraph of a public website" width="49%"> <img src="app/public/features/answer.jpg" alt="Checking the English before SignFlow says it in the call" width="49%">
 
-To put it online, see [docs/DEPLOY.md](docs/DEPLOY.md). To test it step by step, see [docs/TEST_END_TO_END.md](docs/TEST_END_TO_END.md).
+| You want to | What happens |
+|---|---|
+| Read a web page | Hands appear beside the paragraphs. Press one and it is signed |
+| Ask about it | Sign or type. The page's own answer is highlighted and signed |
+| Follow a call | It listens to the tab and shows captions and a signer |
+| Answer in a call | Sign, check the English, press **Say it** |
+| Sign a PDF | Pick a part, get ASL video, save one page that plays offline |
+| Review a meeting | A report that counts signing time as well as speech |
 
-## What we measured
-Real Sign-Speak API, small tests. All results, good and bad, are in [EVALUATION.md](EVALUATION.md).
+## Results
+
+Small tests with the real Sign-Speak API, unless it says otherwise.
 
 | Test | Result |
 |---|---|
@@ -68,7 +68,92 @@ Real Sign-Speak API, small tests. All results, good and bad, are in [EVALUATION.
 | Voice asked for before "Say it" | 0 times |
 | Past mistakes our highlights would mark | 8 of 16 |
 
-## What is not proven yet
+Every number comes from `results/`. The full story, with what failed, is in [docs/EVALUATION.md](docs/EVALUATION.md).
+
+## Getting started
+
+You need Node 22 or newer.
+
+```bash
+npm install
+npm start            # http://localhost:7860
+npm test             # free
+```
+
+The demos work without a key and cost nothing. For live signing, copy `.env.example` to `.env` and fill it in:
+
+| Variable | Used for | Where to get it |
+|---|---|---|
+| `SIGN_SPEAK_API_KEY` | Signing, reading signs, captions and voices | [sign-speak.com](https://sign-speak.com) |
+| `OPENROUTER_API_KEY` | Optional. "Ask the page" and extra highlights | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| `ACCESS_CODE` | Optional. Visitors need it before anything uses credits | You choose it |
+| `CREDIT_LIMIT`, `VISITOR_LIMIT` | Optional. The most credits everyone, or one visitor, can use | You choose them |
+
+**Add the extension**
+1. Open http://localhost:7860, press **Download for Chrome and Edge** and unzip the file.
+2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
+3. Press **Load unpacked** and choose the `signflow` folder.
+4. Try it on the practice page (`/notice.html`) and the practice call (`/call.html`).
+
+[docs/TEST_END_TO_END.md](docs/TEST_END_TO_END.md) goes through every feature step by step.
+
+## For AI assistants (MCP)
+Ask your assistant: *"Does our ASL video still match this page?"*
+
+**By web address,** with nothing to install. Start the app, then:
+```bash
+claude mcp add --transport http signflow http://localhost:7860/mcp
+```
+**On your computer,** where it can also read video files and save clips and pages:
+```json
+{ "mcpServers": { "signflow": { "command": "node", "args": ["/path/to/mcp/server.mjs"], "env": { "SIGN_SPEAK_API_KEY": "" } } } }
+```
+| Tool | Credits |
+|---|---|
+| Split a document for signing | Free |
+| Check an ASL video against a page | Free with the video's English; about 0.5 a minute to read a video file |
+| Read an ASL video (computer only) | About 0.5 a minute |
+| Make an ASL clip | About 1.6 a minute |
+| Make one page with text and clips | Free |
+| Report on a meeting | Free |
+
+It stops at 3 credits each time it starts, unless you set `CREDIT_LIMIT`. Set `OPENROUTER_API_KEY` to match sentences by meaning; without it the check is rougher, and says so. By web address, making a clip needs the access code in an `X-Access-Code` header.
+
+## Repository layout
+
+```
+extension/       the Chrome and Edge extension
+app/
+  server.mjs     every route, the access code and the spending limits
+  lib/           signing, reading, documents, meetings, tools for assistants
+  public/        the website, and the files it shares with the extension
+api/             entry point on Vercel
+mcp/             tools for AI assistants, on your own computer
+sdk/             a small client
+scripts/
+  deploy/        build the site, set its secrets
+  landing/       cut the home page videos
+  suite/         make the sample course page and its clips
+  interview/     make the practice interview's questions
+  library/       fetch the ASL test clips and read them
+experiments/     one folder for each test: how it was run
+results/         one folder for each test, same name: what came out
+data/            which test clips were used
+docs/            architecture, evaluation, sources, deployment, figures, video
+tests/           automatic tests
+```
+
+## Deployment
+
+The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DEPLOY.md) has the steps. Without a key, the site runs the demos only.
+
+## Demo video
+
+[![Watch the SignFlow demo](docs/media/demo_poster.jpg)](docs/media/signflow_demo.mp4)
+
+2 min 36 s, with [captions](docs/media/signflow_demo.srt). Real screen recordings. An avatar stands in at the camera.
+
+## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters and from avatars.
 - Nobody fluent has checked the avatar's ASL.
 - Google Meet, Zoom, Teams and YouTube are supported in the code but not tested. Desktop apps are not supported.
@@ -82,42 +167,21 @@ They go to Sign-Speak to be translated. Its terms allow it to use them to improv
 
 If `OPENROUTER_API_KEY` is set, some **text** goes to OpenRouter: the page and your question when you use "Ask", and answers on the practice interview page. On a hosted copy, comparing a document with an ASL video sends their text there too. "Ask" needs that key.
 
-## Tests
-```bash
-npm test                 # server, files, tools and rules. Free
-npm run test:browser     # every page in Chrome. Free
-npm run test:extension   # the extension in Chrome and Edge. Free
-```
-Each experiment has a matching folder in `results/`: see [experiments/README.md](experiments/README.md).
+## Prior work and disclosure
 
-## For AI assistants (MCP)
-```json
-{ "mcpServers": { "signflow": { "command": "node", "args": ["/path/to/mcp/server.mjs"] } } }
-```
-Five tools: split a document for signing, find facts that differ between a page and its ASL video, export a page with clips, build a meeting report, and make a new ASL clip. Only the last uses credits, and it needs `SIGN_SPEAK_API_KEY`.
+Built for the Sign-Speak IRIS 5 Hackathon, December 2026, on the Sign-Speak API. Other entries also let signers approve their words, so we do not claim that idea as ours alone. AI assistants helped write the code, tests and documents. Every source, model and licence is in [docs/SOURCES.md](docs/SOURCES.md).
 
-## Folders
-```
-extension/     the browser extension
-app/           server (server.mjs, lib/) and web pages (public/)
-api/           entry point for Vercel
-mcp/  sdk/     tools for AI assistants, and a small client
-src/           build, deploy and sample scripts
-tests/         automatic tests
-experiments/   one folder per experiment, with its script
-results/       the raw output of each experiment
-docs/          architecture, deploying, testing by hand, figure, demo video
+## Citation
+
+```bibtex
+@software{signflow2026,
+  title  = {SignFlow: speech and American Sign Language on any web page},
+  author = {{SignFlow team}},
+  year   = {2026},
+  note   = {Sign-Speak IRIS 5 Hackathon}
+}
 ```
 
-## Settings
-| Name | Meaning |
-|---|---|
-| `SIGN_SPEAK_API_KEY` | Turns on live signing. Never sent to the browser |
-| `ACCESS_CODE` | Visitors enter it before anything uses credits |
-| `CREDIT_LIMIT`, `VISITOR_LIMIT` | Most credits for everyone and for one visitor. The count restarts with the server |
-| `OPENROUTER_API_KEY` | Turns on "Ask about this page" |
-| `SAMPLE_ONLY` | `1` runs only the demos |
-| `EXTENSION_IDS` | Ids of store copies of the extension |
+## License
 
-## Credits and licence
-Signing, reading, voices and avatars are by [Sign-Speak](https://sign-speak.com). Built for the Sign-Speak IRIS 5 Hackathon. Our code is under the [MIT licence](LICENSE). Datasets, icons, fonts, models and logos keep their own terms: see [NOTICE.md](NOTICE.md).
+Our code is under the [MIT licence](LICENSE). Data, models, avatar clips and icons keep their own terms: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
