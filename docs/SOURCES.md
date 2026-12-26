@@ -33,7 +33,7 @@ The course page, the meeting and the people in our demos are made up.
 ## 4. Your video, sound and text
 - Video and sound go to Sign-Speak to be translated. Its terms allow it to use them to improve its models. The extension says so before the camera opens.
 - Our server passes them on and keeps neither.
-- With `OPENROUTER_API_KEY` set, some text goes to OpenRouter: the page and question for "Ask", answers on the practice interview page, and, on a hosted copy, the text compared with a video.
+- With `OPENROUTER_API_KEY` set, some text goes to OpenRouter (or, with `MODEL_BASE_URL` set, "Ask" and the answers go to that service): the page and question for "Ask", answers on the practice interview page, and, on a hosted copy, the text compared with a video.
 - PDFs are read in the browser. Only the part you pick is sent.
 
 ## 5. How AI was used to build this

@@ -1,0 +1,18 @@
+{
+ "asked": "The midterm exam is on Tuesday at 3:30 p.m. in Hall 204.",
+ "note": "A draft made by AI. Ask a signer to check it before anyone relies on it.",
+ "moments": [
+  {
+   "start": 0,
+   "end": 4.5,
+   "text": "The midterm exam is on Tuesday at 3:30 p.m. in Hall 24."
+  }
+ ],
+ "credits_used": 0.041,
+ "credits_left": 0.26,
+ "check_first": [
+  "3:30 p.m.",
+  "Tuesday",
+  "24"
+ ]
+}

@@ -12,8 +12,8 @@
     } catch { return s; }
   };
   addEventListener("message", async e => {
-    if (e.source !== window || e.data?.signflow !== "say") return; let heard = false, seconds = 0;
-    try { const b = outs.size && await ctx.decodeAudioData(e.data.sound); if (b) { const n = ctx.createBufferSource(); n.buffer = b; for (const o of outs) n.connect(o); n.start(); heard = true; seconds = b.duration; } } catch { heard = false; }
-    postMessage({ signflow: "said", id: e.data.id, heard, seconds }, location.origin);
+    if (e.source !== window || e.data?.signflow !== "say") return; let heard = false, seconds = 0, muted = false;
+    try { const b = outs.size && await ctx.decodeAudioData(e.data.sound); if (b) { const n = ctx.createBufferSource(); n.buffer = b; for (const o of outs) n.connect(o); n.start(); heard = true; seconds = b.duration; muted = [...outs].every(o => !o.stream.getAudioTracks()[0].enabled); } } catch { heard = false; }
+    postMessage({ signflow: "said", id: e.data.id, heard, seconds, muted }, location.origin);
   });
 })();

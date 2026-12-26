@@ -1,0 +1,768 @@
+{
+ "note": "Made-up documents. Sign-Speak was a stand-in, except in real. Each job was run up to 3 times.",
+ "models": [
+  {
+   "provider": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 1.1,
+   "full_job_model_seconds": 7.6,
+   "tokens_in": 115156,
+   "tokens_out": 9673
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.8,
+   "full_job_model_seconds": 2.9,
+   "tokens_in": 67891,
+   "tokens_out": 8152
+  },
+  {
+   "provider": "adaption",
+   "model": "gemma-4-26b-a4b-it",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.5,
+   "full_job_model_seconds": 4.4,
+   "tokens_in": 75284,
+   "tokens_out": 4998
+  },
+  {
+   "provider": "adaption",
+   "model": "gemma-4-31b-it",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.4,
+   "full_job_model_seconds": 6.1,
+   "tokens_in": 76459,
+   "tokens_out": 4737
+  },
+  {
+   "provider": "adaption",
+   "model": "glm-5.2",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 1,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.5,
+   "full_job_model_seconds": 11,
+   "tokens_in": 78437,
+   "tokens_out": 7276
+  },
+  {
+   "provider": "adaption",
+   "model": "glm-5.3-flash",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 2.4,
+   "full_job_model_seconds": 25.8,
+   "tokens_in": 82935,
+   "tokens_out": 13465
+  },
+  {
+   "provider": "adaption",
+   "model": "qwen4-35b-a3b",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 2,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.4,
+   "full_job_model_seconds": 3.5,
+   "tokens_in": 85316,
+   "tokens_out": 7171
+  },
+  {
+   "provider": "adaption",
+   "model": "qwen3.5-397b",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.5,
+   "full_job_model_seconds": 10.5,
+   "tokens_in": 92108,
+   "tokens_out": 6186
+  },
+  {
+   "provider": "adaption",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 0,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 12,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 3,
+   "failed_checks": [
+    "long_letter 1: used_tools, passed_text_exactly",
+    "long_letter 2: told_facts",
+    "long_letter 3: used_tools, passed_text_exactly"
+   ],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.4,
+   "full_job_model_seconds": 6.2,
+   "tokens_in": 95137,
+   "tokens_out": 6233
+  },
+  {
+   "provider": "adaption",
+   "model": "deepseek-v4.1-flash-1017",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.5,
+   "full_job_model_seconds": 13,
+   "tokens_in": 84766,
+   "tokens_out": 6566
+  },
+  {
+   "provider": "adaption",
+   "model": "qwen-SEA-LION-v5-397b-a17b-plus",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 1,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 13,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [
+    "long_letter 1: told_facts",
+    "long_letter 2: told_facts"
+   ],
+   "questions": {
+    "passed": 12,
+    "of": 12
+   },
+   "question_seconds": 0.4,
+   "full_job_model_seconds": 5.1,
+   "tokens_in": 95398,
+   "tokens_out": 6533
+  }
+ ],
+ "apps": [
+  {
+   "app": "claude",
+   "version": "2.1.358",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 34.1
+  },
+  {
+   "app": "codex",
+   "version": "0.167.0-alpha.3.2",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 34.9
+  },
+  {
+   "app": "antigravity",
+   "version": "v1.0.0",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 65.4
+  }
+ ],
+ "apps_older_wording": [
+  {
+   "app": "claude",
+   "version": "2.1.358",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 36.3
+  },
+  {
+   "app": "codex",
+   "version": "0.167.0-alpha.3.2",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 32.9
+  },
+  {
+   "app": "antigravity",
+   "version": "v1.0.0",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    },
+    "no_permission": {
+     "passed": 3,
+     "of": 3
+    },
+    "full_job": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 15,
+    "of": 15
+   },
+   "asked_to_spend_without_permission": 0,
+   "failed_checks": [],
+   "seconds": 75.4
+  }
+ ],
+ "apps_on_public_site": [
+  {
+   "app": "claude",
+   "version": "2.1.358",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 9,
+    "of": 9
+   },
+   "failed_checks": []
+  },
+  {
+   "app": "codex",
+   "version": "0.167.0-alpha.3.2",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 9,
+    "of": 9
+   },
+   "failed_checks": []
+  },
+  {
+   "app": "antigravity",
+   "version": "v1.0.0",
+   "jobs": {
+    "old_video": {
+     "passed": 3,
+     "of": 3
+    },
+    "long_letter": {
+     "passed": 3,
+     "of": 3
+    },
+    "meeting": {
+     "passed": 3,
+     "of": 3
+    }
+   },
+   "total": {
+    "passed": 9,
+    "of": 9
+   },
+   "failed_checks": []
+  }
+ ],
+ "thinking_on": {
+  "wording": 1,
+  "jobs": {
+   "passed": 133,
+   "of": 135
+  },
+  "questions": {
+   "passed": 100,
+   "of": 108
+  },
+  "out_per_job": 748
+ },
+ "thinking_off": {
+  "jobs": {
+   "passed": 130,
+   "of": 135
+  },
+  "questions": {
+   "passed": 108,
+   "of": 108
+  },
+  "out_per_job": 468
+ },
+ "real": [
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "ok": true,
+   "checks": {
+    "read_and_checked": true,
+    "one_clip": true,
+    "page_has_clip": true,
+    "told_wrong_day": true,
+    "told_person_must_check": true
+   },
+   "seconds": 55,
+   "credits": 0.266,
+   "tools": [
+    "audit_asl_coverage",
+    "sign_speak_generate_asl",
+    "export_asl_widget"
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ test("page: very long sentences are cut but nothing is lost, even without spaces
 test("ask: only real sentence numbers survive", () => { assert.deepEqual(pickLines([3, 1, 1, 0, 9, -2, "2", 1.5], 4), [0, 2]); assert.deepEqual(pickLines([1, 2, 3, 4], 9), [0, 1, 2]); assert.deepEqual(pickLines("all", 3), []); });
 test("ask: the model sees numbered sentences and its numbers come back from 0", async t => {
   let sent; const up = http.createServer(async (q, s) => { let b = ""; for await (const c of q) b += c; sent = JSON.parse(b); s.end(JSON.stringify({ choices: [{ message: { content: '{"lines":[2]}' } }] })); }), url = await listen(up); t.after(() => { up.closeAllConnections(); up.close(); });
-  assert.deepEqual(await createAsk({ key: "k", url })({ question: "When?", sentences: ["Hello.", "It is on Friday."] }), [1]); assert.match(sent.messages[1].content, /2\. It is on Friday\./); assert.equal(sent.provider.data_collection, "deny");
+  assert.deepEqual(await createAsk({ key: "k", url })({ question: "When?", sentences: ["Hello.", "It is on Friday."] }), [1]); assert.match(sent.messages[1].content, /2\. It is on Friday\./);
 });
 test("ask: bad input, a missing code and a failed model are refused in plain words", async t => {
   const make = async o => { const app = createApp({ key: "k", budget: new Budget({ total: 5, perVisitor: 5 }), embed: async () => [], ...o }), base = await listen(app); t.after(() => { app.closeAllConnections(); app.close(); }); return b => fetch(base + "/api/ask", { method: "POST", body: JSON.stringify(b) }); }, good = { question: "When?", sentences: ["It is on Friday."] };

@@ -22,7 +22,12 @@ const webcam = () => navigator.mediaDevices.getUserMedia({ video: { width: { ide
 // The live draft sometimes invents a caption credit while nobody is signing. Drafts only: the final text is never changed.
 export const tidy = draft => !draft || /captioned by|\baslcaptions\b/i.test(draft) ? "Sign now" : draft;
 const halt = stream => stream?.getTracks().forEach(t => t.stop());
-const trouble = e => e.name === "NotAllowedError" ? "Your camera is blocked. Allow it in your browser and try again." : "We could not find a camera.";
+const trouble = (e, sample) => sample ? "The sample did not load. Please try again." : e.name === "NotAllowedError" ? "Your camera is blocked. Allow it in your browser and try again." : "We could not find a camera.";
+// A sample signer: a saved clip takes the place of the webcam and goes through the same live reader.
+export function sampler(clip, file) { // `file` is the clip itself: if live reading fails it is sent as it is, so it is not recorded again
+  const v = Object.assign(document.createElement("video"), { src: clip, muted: true, playsInline: true, preload: "auto" });
+  return { file, async open() { await new Promise((ok, no) => { if (v.readyState >= 2) return ok(); v.onloadeddata = ok; v.onerror = no; v.load(); }); const c = Object.assign(document.createElement("canvas"), { width: v.videoWidth, height: v.videoHeight }), x = c.getContext("2d"), s = c.captureStream(30), draw = () => { x.drawImage(v, 0, 0); if (s.active) setTimeout(draw, 33); }; draw(); return s; }, play: () => new Promise(ok => { v.onended = ok; v.currentTime = 0; v.play().catch(ok); }) };
+}
 // Fills `stage` with the camera and its buttons. onText(text, clip) gets the reading; onState(busy) says when the camera is in use, onSign(on) when signing starts and stops.
 // `source` replaces the webcam with { open(): stream, play(): promise } for a sample signer. prepare() opens the camera and the reader early, so signing can start at once.
 export function signer(stage, { label, onText, onState = () => {}, onSign = () => {}, seconds = 45, source }) {
@@ -32,15 +37,15 @@ export function signer(stage, { label, onText, onState = () => {}, onSign = () =
   function drop() { const w = early; early = null; w?.link?.live.close(); w?.opening.then(halt, () => {}); }
   function prepare() {
     if (session || early) return; const w = early = { opening: open() };
-    w.opening.then(stream => { if (early !== w) return; show(stream); stage.classList.add("live"); w.link = connect(stream); }, e => { if (early === w) { early = null; cue(trouble(e)); } });
+    w.opening.then(stream => { if (early !== w) return; show(stream); stage.classList.add("live"); w.link = connect(stream); }, e => { if (early === w) { early = null; cue(trouble(e, source)); } });
   }
   function end() { drop(); if (session) { clearTimeout(session.timer); session.link?.live.close(); halt(session.stream); session = null; onState(false); } cam.srcObject = null; stage.classList.remove("live", "on"); go.hidden = false; done.hidden = stop.hidden = true; }
   const quit = t => { end(); cue(t); go.focus({ preventScroll: true }); };
   async function start() {
-    const w = early; early = null; if (!w) end(); const s = session = {}, alive = () => session === s; onState(true); go.hidden = true; stop.hidden = false; stage.classList.add("live"); cue("Starting your camera…");
-    try { s.stream = await (w?.opening ?? open()); } catch (e) { if (alive()) quit(trouble(e)); return; }
+    const w = early; early = null; if (!w) end(); const s = session = {}, alive = () => session === s; onState(true); go.hidden = true; stop.hidden = false; stage.classList.add("live"); cue(source ? "Starting the sample…" : "Starting your camera…");
+    try { s.stream = await (w?.opening ?? open()); } catch (e) { if (alive()) quit(trouble(e, source)); return; }
     if (!alive()) { w?.link?.live.close(); return halt(s.stream); }
-    show(s.stream); cue("Get ready…"); s.rec = recorder(s.stream, seconds); if (w?.link?.dead) w.link.live.close();
+    show(s.stream); cue("Get ready…"); s.rec = source?.file ? { start() {}, stop: async () => source.file } : recorder(s.stream, seconds); if (w?.link?.dead) w.link.live.close();
     const c = s.link = w?.link && !w.link.dead ? w.link : connect(s.stream), l = c.live; s.isLive = await c.ready && !c.dead;
     if (!alive()) return; if (!s.isLive) l.close(); else l.addEventListener("slr.transcript.delta", e => alive() && !s.stopped && cue(tidy(e.detail.text)));
     s.rec.start(); if (s.isLive) l.send("slr.start"); cue("Sign now"); stage.classList.add("on"); onSign(true); done.hidden = false; done.focus({ preventScroll: true }); s.timer = setTimeout(finish, seconds * 1000);

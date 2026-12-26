@@ -3,7 +3,7 @@
 What we tested, what came out, and what failed. Every number comes from `results/`. Checked on 22 and 23 December 2026.
 
 **The three things to know**
-1. The extension works from start to finish on our practice call. It has not been tried on real Meet, Zoom, Teams or YouTube pages.
+1. The extension works from start to finish on our practice call. It was also tried by hand once on a real Google Meet call (26 Dec), and the other person heard the voice. It was tried by hand on Teams the same day and worked. It has not been tried on Zoom or YouTube.
 2. AI reading of signs goes wrong, sometimes badly. That is why nothing is spoken until the signer approves it.
 3. **No Deaf person has tested SignFlow.** Signers in the tests were recorded interpreters or avatars.
 
@@ -28,11 +28,23 @@ The real run read a recorded interpreter as "Physical therapy, depression, and f
 
 Earlier runs failed while we were building. They are kept in the same file.
 
+**Sample signers, for anyone without a camera (26 Dec).** "Sign to speech" now offers three recorded people from 2M-Flores-ASL. Each clip takes the webcam's place and goes through the same live reader. One run each with the real API, in Chrome. We chose the clips using earlier readings: one read well, one with a date, one read wrong.
+
+| Really signed | What IRIS 5 read | Time, with the clip |
+|---|---|---|
+| Volunteering while travelling is a great way to make a difference but it's not just about giving. | Volunteering while you're traveling is a great way to make a difference. It's not just about providing. | 16.2 s |
+| Thus, a backcountry permit for any start date in May becomes available on 1 Jan. | If you want a backcountry permit for May, the permits become available on January 1st. | 23.3 s |
+| Also, in **warmer** climates **bacteria** both grow more quickly and survive longer outside the body. | In the **coldest** weather, the **virus** can survive outside of your body. **(Wrong, and nothing was highlighted.)** | 17.2 s |
+
+**Found on the Meet call and fixed (26 Dec):** the person signing could not hear or see that the voice was speaking. Now it also plays on their computer (they can turn that off), and moving bars follow it. If the call has muted them, SignFlow says so instead of "Said in your call". Checked on our practice call in Chrome and Edge with the stand-in API, not yet on Meet.
+
+**Report in the extension (26 Dec):** in Chrome and Edge, with the stand-in API, the report built itself from what was heard and signed, stayed after the panel was closed and reopened, was emptied by Clear, and both downloads opened. It cannot tell voices apart. It does not count "um" or "uh": in one computer-voice clip, the real speech reader left out all three.
+
 ## 2. Do the pages work?
 `npm run test:browser` (E17, `results/e17_browser/summary.json`): **8 of 8 pass** in Chrome. Home, meeting and document pages on desktop and phone sizes, plus live meeting and live document flows with a stand-in for Sign-Speak. 0 console errors, 0 requests to other sites, 0 keys found in what the browser received.
 
 ## 3. Do the rules work?
-`npm test`: **90 of 90 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
+`npm test`: **101 of 101 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
 
 ## 4. Live check of the web tools
 E18, one run with the real API, 0.18 credits by our own meter.
@@ -86,7 +98,7 @@ E11: rules and a small model highlighted **8 of 16** past mistakes. The signer s
 ## Not tested
 - A Deaf signer, or anyone signing live to a camera.
 - Whether the avatar's ASL is clear or correct.
-- Real calls on Meet, Zoom, Teams or YouTube, and noisy or overlapping speech.
+- Real calls on Zoom or YouTube, and noisy or overlapping speech. Google Meet and Teams were tried by hand, with no timings taken.
 - Many people using it at once. Sign-Speak allows 2 live sessions by default.
 - The Docker image, on a real host.
 
@@ -139,3 +151,22 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **On a computer, with real Sign-Speak** (66 s, 0.27 credits). It read last term's ASL video, compared it with this term's PDF, made a new clip for the exam line and saved one page. It reported the wrong day and time (Saturday 2:30, not Tuesday 3:30) and the missing deadline. The videos are signed by an avatar.
 - **By web address, free** (15 s). Given the video's English, it found the wrong day and time and the lost "no".
 - **What went wrong:** Sign-Speak read "Welcome to Introduction to Computing" as "Welcome to church!", so a line that was signed was listed as missing. When we read the new clip back, "Hall 204" came back as "Hall 24". A person must check both.
+
+## The same tools with other models and apps (E25)
+`experiments/e25_any_model/`, results in `results/e25_any_model/` (`summary.json`). Five made-up jobs, 3 times each, with a stand-in for Sign-Speak, so this tests the assistant and our tools, not the signing.
+
+| Who used the tools | Jobs passed | Questions about a page |
+|---|---|---|
+| Nine models on Adaption, thinking off | **130 of 135** | 108 of 108 |
+| Claude Haiku 5.5 (OpenRouter) | 15 of 15 | 12 of 12 |
+| gpt-oss-120b (Groq) | 15 of 15 | 12 of 12 |
+| Claude Code, Codex, Antigravity, tools on the same computer | 15 of 15 each | Not asked |
+| Claude Code, Codex, Antigravity, tools on the public site (three free jobs) | 9 of 9 each | Not asked |
+
+- **All five failures were on the long letter.** Three times, `nemotron-SEA-LION` or `qwen-SEA-LION` did not name the facts to double-check. Twice, `nemotron-SEA-LION` saved no page, and one of those times it said that it had.
+- **With real Sign-Speak, once:** `deepseek-v4.1-flash-1017` did the course page job in 55 s for 0.27 credits. It found the wrong day and time and the missing deadline. Read back, the new clip had the right day and time, but "Hall 204" came back as "Hall 24". Avatar video.
+- **By web, once:** the same model used the public `/mcp` address with free tools and found the wrong time and the lost "no".
+- **Thinking on, with the older tool wording:** 133 of 135 jobs. Two things changed at once, so this does not show that thinking helps. `glm-5.3-flash` thinks even when told not to.
+- **What we changed:** the tools now accept a yes that is already in the request; the page tool accepts an empty video field (we did not run that job again). The apps, OpenRouter and Groq were all run again with the new wording. The apps passed 45 of 45 before and after.
+- **Our checks were wrong four times.** They failed right answers, for example "illness" when they looked for "ill". We corrected them after reading the answers and scored every run again. The first score is kept as `first_ok`.
+- **Not tested:** Mistral asked for payment. `qwen3.8-27b` on Groq was only tried a few times, with the old wording, because of its free limit.

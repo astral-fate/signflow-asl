@@ -1,0 +1,4 @@
+// Sits between an app and mcp/server.mjs, and writes down every tool call and answer. So we record what an app did, not what it says it did.
+import { spawn } from "node:child_process"; import { appendFileSync } from "node:fs"; import readline from "node:readline"; import { fileURLToPath } from "node:url";
+const LOG = process.env.E25_LOG, p = spawn(process.execPath, [fileURLToPath(new URL("../../mcp/server.mjs", import.meta.url))], { stdio: ["pipe", "pipe", "inherit"], env: process.env }), note = (way, line) => { try { const o = JSON.parse(line); appendFileSync(LOG, JSON.stringify({ way, at: Date.now(), ...o }) + "\n"); } catch {} };
+readline.createInterface({ input: process.stdin }).on("line", l => { note("in", l); p.stdin.write(l + "\n"); }).on("close", () => p.stdin.end()); readline.createInterface({ input: p.stdout }).on("line", l => { note("out", l); process.stdout.write(l + "\n"); }); p.on("exit", c => process.exit(c ?? 0));

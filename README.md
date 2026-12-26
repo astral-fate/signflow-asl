@@ -6,7 +6,7 @@
 
 <a href="docs/media/signflow_demo.mp4"><img src="docs/media/demo_poster.jpg" alt="A signer signs a paragraph of a web page while the sentence being signed lights up" width="820"></a>
 
-[![Demo video](https://img.shields.io/badge/Video-2%20min%2036%20s-C2410C)](docs/media/signflow_demo.mp4)
+[![Demo video](https://img.shields.io/badge/Video-2%20min%2053%20s-C2410C)](docs/media/signflow_demo.mp4)
 [![Live demo](https://img.shields.io/badge/Live%20demo-Website-0F766E)](https://signflow-delta.vercel.app)
 [![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
 [![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
@@ -86,6 +86,7 @@ The demos work without a key and cost nothing. For live signing, copy `.env.exam
 |---|---|---|
 | `SIGN_SPEAK_API_KEY` | Signing, reading signs, captions and voices | [sign-speak.com](https://sign-speak.com) |
 | `OPENROUTER_API_KEY` | Optional. "Ask the page" and extra highlights | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| `MODEL_BASE_URL`, `MODEL_API_KEY`, `MODEL_NAME` | Optional. Any other model service that speaks the OpenAI chat format, in place of OpenRouter | Your model service |
 | `ACCESS_CODE` | Optional. Visitors need it before anything uses credits | You choose it |
 | `CREDIT_LIMIT`, `VISITOR_LIMIT` | Optional. The most credits everyone, or one visitor, can use | You choose them |
 
@@ -115,7 +116,19 @@ claude mcp add --transport http signflow http://localhost:7860/mcp
 | Read an ASL video (computer only) | About 0.5 a minute |
 | Make an ASL clip | About 1.6 a minute |
 | Make one page with text and clips | Free |
-| Report on a meeting | Free |
+| Report on a meeting, on the meeting page or in the extension (Excel, JSON) | Free |
+
+**Other apps.** Claude Code, Codex and Antigravity have each done the same jobs with these tools ([E25](docs/EVALUATION.md)).
+```bash
+codex mcp add signflow -- node /path/to/mcp/server.mjs
+agy mcp add signflow node /path/to/mcp/server.mjs      # Antigravity
+```
+**Any language model.** `mcp/agent.mjs` lets a model from any service with the OpenAI chat format use the tools. It asks you before anything spends credits.
+```bash
+MODEL_BASE_URL=https://your-service/v1 MODEL_API_KEY=... MODEL_NAME=... LOCAL_MODEL=1 \
+  node mcp/agent.mjs "Does our ASL video still match this page? ..."
+```
+`LOCAL_MODEL=1` matches sentences by meaning on your own computer, so no other key is needed. Its first use downloads the bge-m3 model.
 
 It stops at 3 credits each time it starts, unless you set `CREDIT_LIMIT`. Set `OPENROUTER_API_KEY` to match sentences by meaning; without it the check is rougher, and says so. By web address, making a clip needs the access code in an `X-Access-Code` header.
 
@@ -151,12 +164,12 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 
 [![Watch the SignFlow demo](docs/media/demo_poster.jpg)](docs/media/signflow_demo.mp4)
 
-2 min 36 s, with [captions](docs/media/signflow_demo.srt). Real screen recordings. An avatar stands in at the camera.
+2 min 53 s, with [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a meeting report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run, and the meeting, which is a scripted example. An avatar stands in at the camera.
 
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters and from avatars.
 - Nobody fluent has checked the avatar's ASL.
-- Google Meet, Zoom, Teams and YouTube are supported in the code but not tested. Desktop apps are not supported.
+- Google Meet and Teams were tried by hand. Zoom and YouTube are supported in the code but not tested. Desktop apps are not supported.
 - It is slow for fast talk, and it makes mistakes. It does not replace an interpreter. Do not use it for medical, legal or emergency conversations.
 - It is not in the browser stores. You install it by hand.
 - The meeting page's demo is scripted, and its headshake check is weak: 51 of its 57 flags were wrong. It is off unless you turn it on.
@@ -165,7 +178,7 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 ## Your video and sound
 They go to Sign-Speak to be translated. Its terms allow it to use them to improve its models, and the extension says so before the camera opens. Our server passes them on and keeps neither.
 
-If `OPENROUTER_API_KEY` is set, some **text** goes to OpenRouter: the page and your question when you use "Ask", and answers on the practice interview page. On a hosted copy, comparing a document with an ASL video sends their text there too. "Ask" needs that key.
+If `OPENROUTER_API_KEY` is set, some **text** goes to OpenRouter: the page and your question when you use "Ask", and answers on the practice interview page. On a hosted copy, comparing a document with an ASL video sends their text there too. "Ask" needs that key, or another model service that you choose (`MODEL_BASE_URL`). Then the text goes to that service.
 
 ## Prior work and disclosure
 

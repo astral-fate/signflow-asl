@@ -6,6 +6,7 @@ The MIT licence covers our code. These parts keep their own terms.
 |---|---|---|
 | Avatar clips and voices | `app/public/suite/`, `app/public/interview/`, `app/public/shots/`, the demo video | Made with Sign-Speak. Sign-Speak's terms apply |
 | Dotted signer | `app/public/dots.js` | Made from [2M-Flores-ASL](https://huggingface.co/datasets/facebook/2M-Flores-ASL), Meta, CC BY-SA 4.0 |
+| Sample signers | `app/public/samples/` | Three clips from [2M-Flores-ASL](https://huggingface.co/datasets/facebook/2M-Flores-ASL), Meta, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We removed the sound and made the files smaller. The clips keep that licence |
 | Test sentences and readings | `results/` | From 2M-Flores-ASL and [Belebele](https://huggingface.co/datasets/facebook/belebele), CC BY-SA 4.0 |
 | Face model | `app/public/models/face_landmarker.task` | MediaPipe, Apache 2.0 |
 | Typeface | `app/public/fonts/` | Readex Pro, SIL Open Font License |

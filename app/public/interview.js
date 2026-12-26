@@ -1,16 +1,11 @@
 // One interview: the demo interviewer asks, the candidate signs, checks and approves, and only then does the interviewer hear it.
-import { signer } from "./sign.js"; import { risky, merge } from "./risky.js"; import { api } from "./live.js"; import { el, post } from "./ui.js";
+import { signer, sampler } from "./sign.js"; import { risky, merge } from "./risky.js"; import { api } from "./live.js"; import { el, post } from "./ui.js";
 const study = new URLSearchParams(location.search).has("study"); // our own signer test: 12 sentences to sign instead of questions, and a fuller download
 const $ = id => document.getElementById(id), Q = await (await fetch(`interview/${study ? "study" : "questions"}.json`)).json(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, sleep = ms => new Promise(r => setTimeout(r, ms));
 if (study) { $("sample").hidden = $("ask").hidden = $("again").hidden = true; $("themH").textContent = "Sign this sentence"; }
 let set, cam, at = -1, draft, log = [], tries = 1, firstRead;
 const say = (box, t = "") => box.querySelector(".err").textContent = t, sees = t => $("sees").textContent = t;
 
-// A sample signer: a saved clip takes the place of the webcam and goes through the same live reader.
-function sampler(clip) {
-  const v = el("video", { src: clip, muted: true, playsInline: true, preload: "auto" });
-  return { async open() { await new Promise((ok, no) => { if (v.readyState >= 2) return ok(); v.onloadeddata = ok; v.onerror = no; v.load(); }); const c = el("canvas", { width: v.videoWidth, height: v.videoHeight }), x = c.getContext("2d"), s = c.captureStream(30), draw = () => { x.drawImage(v, 0, 0); if (s.active) setTimeout(draw, 33); }; draw(); return s; }, play: () => new Promise(ok => { v.onended = ok; v.currentTime = 0; v.play().catch(ok); }) };
-}
 function begin(sample) {
   set = { sample, job: $("job").value.trim(), names: $("names").value.split(",").map(s => s.trim()).filter(Boolean), voice: document.querySelector("[name=voice]:checked").value };
   $("intro").hidden = true; $("room").hidden = false; at = -1; log = []; $("log").replaceChildren(); $("none").hidden = false; next();

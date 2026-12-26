@@ -1,0 +1,108 @@
+{"at":"2026-12-26T14:54:24.572Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"How much does the class cost?","want":[8],"got":[8],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:24.946Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Do I need to know pottery already?","want":[3],"got":[3],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:24.963Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"What time does it start?","want":[5],"got":[5],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:24.973Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"When is the first class?","want":[6],"got":[6],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:24.984Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Do I have to bring an apron?","want":[9],"got":[9],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:24.992Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Which room?","want":[5],"got":[5],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:25.301Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Where do I sign up?","want":[11],"got":[11],"ok":true,"seconds":0.7}
+{"at":"2026-12-26T14:54:25.356Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Can I get my money back?","want":[12],"got":[12],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:25.366Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":[13,14],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:25.374Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Who is the teacher?","want":[],"got":[],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:25.385Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Can I bring my dog?","want":[],"got":[],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:25.647Z","provider":"adaption","model":"gemma-4-31b-it","question":"How much does the class cost?","want":[8],"got":[8],"ok":true,"seconds":0.3}
+{"at":"2026-12-26T14:54:25.715Z","provider":"adaption","model":"gemma-4-26b-a4b-it","question":"Is there parking?","want":[],"got":[],"ok":true,"seconds":0.7}
+{"at":"2026-12-26T14:54:25.805Z","provider":"adaption","model":"gemma-4-31b-it","question":"Do I need to know pottery already?","want":[3],"got":[3],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:25.967Z","provider":"adaption","model":"gemma-4-31b-it","question":"When is the first class?","want":[6],"got":[6],"ok":true,"seconds":0.6}
+{"at":"2026-12-26T14:54:25.985Z","provider":"adaption","model":"gemma-4-31b-it","question":"Which room?","want":[5],"got":[5],"ok":true,"seconds":0.6}
+{"at":"2026-12-26T14:54:26.153Z","provider":"adaption","model":"gemma-4-31b-it","question":"Where do I sign up?","want":[11],"got":[11],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:26.226Z","provider":"adaption","model":"gemma-4-31b-it","question":"Can I get my money back?","want":[12],"got":[12],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:26.337Z","provider":"adaption","model":"gemma-4-31b-it","question":"What time does it start?","want":[5],"got":[5],"ok":true,"seconds":1}
+{"at":"2026-12-26T14:54:26.348Z","provider":"adaption","model":"gemma-4-31b-it","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":[13,14],"ok":true,"seconds":0.4}
+{"at":"2026-12-26T14:54:26.744Z","provider":"adaption","model":"gemma-4-31b-it","question":"Is there parking?","want":[],"got":[],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:26.809Z","provider":"adaption","model":"gemma-4-31b-it","question":"Do I have to bring an apron?","want":[9],"got":[9],"ok":true,"seconds":1.2}
+{"at":"2026-12-26T14:54:26.872Z","provider":"adaption","model":"gemma-4-31b-it","question":"Can I bring my dog?","want":[],"got":[],"ok":true,"seconds":0.6}
+{"at":"2026-12-26T14:54:27.004Z","provider":"adaption","model":"gemma-4-31b-it","question":"Who is the teacher?","want":[],"got":[],"ok":true,"seconds":0.8}
+{"at":"2026-12-26T14:54:27.640Z","provider":"adaption","model":"glm-5.3-flash","question":"Do I need to know pottery already?","want":[3],"got":[3],"ok":true,"seconds":1.3}
+{"at":"2026-12-26T14:54:27.783Z","provider":"adaption","model":"glm-5.3-flash","question":"Which room?","want":[5],"got":[5],"ok":true,"seconds":1}
+{"at":"2026-12-26T14:54:28.186Z","provider":"adaption","model":"glm-5.3-flash","question":"How much does the class cost?","want":[8],"got":[8,9],"ok":true,"seconds":1.8}
+{"at":"2026-12-26T14:54:28.239Z","provider":"adaption","model":"glm-5.3-flash","question":"Do I have to bring an apron?","want":[9],"got":[9],"ok":true,"seconds":1.2}
+{"at":"2026-12-26T14:54:28.625Z","provider":"adaption","model":"glm-5.3-flash","question":"What time does it start?","want":[5],"got":[5],"ok":true,"seconds":1.9}
+{"at":"2026-12-26T14:54:29.014Z","provider":"adaption","model":"glm-5.3-flash","question":"Where do I sign up?","want":[11],"got":[11],"ok":true,"seconds":1.3}
+{"at":"2026-12-26T14:54:29.299Z","provider":"adaption","model":"glm-5.3-flash","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":[13,14],"ok":true,"seconds":1.1}
+{"at":"2026-12-26T14:54:29.579Z","provider":"adaption","model":"glm-5.3-flash","question":"When is the first class?","want":[6],"got":[6],"ok":true,"seconds":2.7}
+{"at":"2026-12-26T14:54:29.689Z","provider":"adaption","model":"glm-5.3-flash","question":"Who is the teacher?","want":[],"got":[],"ok":true,"seconds":1.1}
+{"at":"2026-12-26T14:54:30.302Z","provider":"adaption","model":"glm-5.3-flash","question":"Is there parking?","want":[],"got":[],"ok":true,"seconds":2.1}
+{"at":"2026-12-26T14:54:30.489Z","provider":"adaption","model":"glm-5.3-flash","question":"Can I get my money back?","want":[12],"got":[12],"ok":true,"seconds":2.7}
+{"at":"2026-12-26T14:54:30.744Z","provider":"adaption","model":"glm-5.2","question":"Do I need to know pottery already?","want":[3],"got":[3],"ok":true,"seconds":1.2}
+{"at":"2026-12-26T14:54:30.823Z","provider":"adaption","model":"glm-5.2","question":"How much does the class cost?","want":[8],"got":[8,9],"ok":true,"seconds":1.5}
+{"at":"2026-12-26T14:54:30.935Z","provider":"adaption","model":"glm-5.2","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.123Z","provider":"adaption","model":"glm-5.2","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.194Z","provider":"adaption","model":"glm-5.2","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.4,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.325Z","provider":"adaption","model":"glm-5.2","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.402Z","provider":"adaption","model":"glm-5.2","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.586Z","provider":"adaption","model":"glm-5.2","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.743Z","provider":"adaption","model":"glm-5.2","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.4,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.765Z","provider":"adaption","model":"qwen3.5-397b","question":"How much does the class cost?","want":[8],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.932Z","provider":"adaption","model":"qwen3.5-397b","question":"Do I need to know pottery already?","want":[3],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.975Z","provider":"adaption","model":"qwen3.5-397b","question":"What time does it start?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:31.983Z","provider":"adaption","model":"glm-5.3-flash","question":"Can I bring my dog?","want":[],"got":[],"ok":true,"seconds":3}
+{"at":"2026-12-26T14:54:32.040Z","provider":"adaption","model":"glm-5.2","question":"Which room?","want":[5],"got":[5],"ok":true,"seconds":1.7}
+{"at":"2026-12-26T14:54:32.118Z","provider":"adaption","model":"qwen3.5-397b","question":"Which room?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.191Z","provider":"adaption","model":"qwen3.5-397b","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.196Z","provider":"adaption","model":"qwen3.5-397b","question":"When is the first class?","want":[6],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.238Z","provider":"adaption","model":"qwen3.5-397b","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.301Z","provider":"adaption","model":"qwen3.5-397b","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.372Z","provider":"adaption","model":"qwen3.5-397b","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.383Z","provider":"adaption","model":"qwen3.5-397b","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.423Z","provider":"adaption","model":"qwen3.5-397b","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.487Z","provider":"adaption","model":"qwen3.5-397b","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.568Z","provider":"adaption","model":"qwen4-35b-a3b","question":"How much does the class cost?","want":[8],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.574Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Do I need to know pottery already?","want":[3],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.613Z","provider":"adaption","model":"qwen4-35b-a3b","question":"What time does it start?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.668Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Which room?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.755Z","provider":"adaption","model":"qwen4-35b-a3b","question":"When is the first class?","want":[6],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.760Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.796Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.853Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.933Z","provider":"adaption","model":"qwen4-35b-a3b","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.951Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:32.978Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.030Z","provider":"adaption","model":"qwen4-35b-a3b","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.135Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Do I need to know pottery already?","want":[3],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.139Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"How much does the class cost?","want":[8],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.167Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"What time does it start?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.210Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Which room?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.315Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"When is the first class?","want":[6],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.325Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.362Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.391Z","provider":"adaption","model":"glm-5.2","question":"What time does it start?","want":[5],"got":[5],"ok":true,"seconds":3.7}
+{"at":"2026-12-26T14:54:33.406Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.492Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.508Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.542Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.580Z","provider":"adaption","model":"nemotron-SEA-LION-v4.8-120b-a12b","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.584Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"How much does the class cost?","want":[8],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.677Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Do I need to know pottery already?","want":[3],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.688Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"What time does it start?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.722Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Which room?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.756Z","provider":"adaption","model":"glm-5.2","question":"When is the first class?","want":[6],"got":[6,11],"ok":true,"seconds":3.3}
+{"at":"2026-12-26T14:54:33.766Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"When is the first class?","want":[6],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.776Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.855Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.875Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.924Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.939Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.961Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:33.966Z","provider":"adaption","model":"qwen-SEA-LION-v5-397b-a17b-plus","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.046Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"How much does the class cost?","want":[8],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.058Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Do I need to know pottery already?","want":[3],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.110Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"What time does it start?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.119Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Which room?","want":[5],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.138Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"When is the first class?","want":[6],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.144Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Do I have to bring an apron?","want":[9],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.241Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Where do I sign up?","want":[11],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.247Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Can I get my money back?","want":[12],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.285Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"I am Deaf. Can I have an interpreter?","want":[14],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.317Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Is there parking?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.321Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Who is the teacher?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}
+{"at":"2026-12-26T14:54:34.361Z","provider":"adaption","model":"deepseek-v4.1-flash-1017","question":"Can I bring my dog?","want":[],"got":null,"ok":false,"seconds":0.2,"error":"status 429"}

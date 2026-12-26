@@ -19,7 +19,7 @@ sequenceDiagram
   S->>A: Speech to text
   A-->>P: Caption
   P->>S: Caption text
-  S->>A: Text to ASL notes, then avatar clip
+  S->>A: English text to an avatar clip
   A-->>P: Clip, shown on the page
 ```
 
@@ -47,7 +47,7 @@ sequenceDiagram
 | `POST /files` | Uploading a recorded clip or sound | `app/server.mjs`, `scripts/suite/make_sample.mjs` |
 | `POST /sign/translations` | Reading recorded signing (`iris.5.glance`) | `app/server.mjs`, `scripts/suite/make_sample.mjs` |
 | `POST /audio/transcriptions` | Speech to captions (`asr.1`) | `app/server.mjs` |
-| `POST /text/translations` | English to ASL notes, and recaps in other languages | `app/lib/family.mjs`, `app/server.mjs` |
+| `POST /text/translations` | Meeting recaps and messages in other written languages. Not used for signing: the avatar takes English directly | `app/lib/family.mjs`, `app/server.mjs` |
 | `POST /sign/generations` | Signing avatar (`slg.3.md`) | `app/lib/family.mjs`, `mcp/server.mjs`, `scripts/interview/make_questions.py` |
 | `POST /audio/speech` | The voice | `app/server.mjs`, `scripts/interview/make_questions.py` |
 
@@ -74,7 +74,7 @@ The server packs these with shared files from `app/public/` at `/signflow-extens
 | `server.mjs` | All routes, access code, checks on who may call |
 | `lib/extension.mjs` | Packs the extension |
 | `lib/budget.mjs` | Spending limits |
-| `lib/family.mjs` | English to ASL notes to avatar clip |
+| `lib/family.mjs` | English to avatar clip |
 | `lib/intel.mjs` | Meeting report |
 | `lib/suite.mjs` | Splits documents, compares facts, exports the page |
 | `lib/check.mjs`, `lib/embed.mjs`, `lib/embed_remote.mjs` | Finds missing sentences with the bge-m3 model, on this computer or, on a hosted copy, through OpenRouter |
@@ -95,6 +95,8 @@ The tools for AI assistants (MCP) live in `app/lib/mcp.mjs`, with two ways in:
 - `mcp/server.mjs` on a person's own computer, over stdio: the same five, plus `read_asl_video`. Clips and pages are saved as files. Signing and reading go through the same server code on a private local port, so the same limits apply and uploads are deleted after reading.
 
 Both speak the 2026-07-28 protocol and the four older versions back to 2024-11-05. There is no extra package.
+
+`mcp/agent.mjs` lets a model from any service with the OpenAI chat format use these tools. It asks the person before any tool that spends credits. `app/lib/model.mjs` holds the settings for that service, and "Ask" uses it too.
 
 ## Safety
 - The key stays on the server. Tests look for it in everything the browser receives.

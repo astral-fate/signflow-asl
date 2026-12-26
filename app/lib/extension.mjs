@@ -3,7 +3,7 @@ import { crc32 } from "node:zlib"; import { createHash } from "node:crypto"; imp
 const HERE = fileURLToPath(new URL("../../extension/", import.meta.url)), PUBLIC = fileURLToPath(new URL("../public/", import.meta.url)), SHARED = ["live.js", "sign.js", "voice.js", "risky.js", "details.js", "flow.css", "icons.svg", "fonts/readex-latin.woff2"];
 export function files(server) {
   if (!/^https?:\/\/[\w.-]+(:\d+)?$/.test(server)) throw new Error("bad server address"); const out = {};
-  for (const f of readdirSync(HERE).filter(f => /\.(js|html|css|json|png)$/.test(f))) out[f] = readFileSync(HERE + f); for (const f of SHARED) out[f] = readFileSync(PUBLIC + f);
+  for (const f of readdirSync(HERE).filter(f => /\.(js|html|css|json|png)$/.test(f))) out[f] = readFileSync(HERE + f); for (const f of SHARED) out[f] = readFileSync(PUBLIC + f); out["intel.js"] = readFileSync(new URL("./intel.mjs", import.meta.url)); // the same counting as the meeting page
   // Match patterns may not carry a port, so the manifest gets the address without it.
   out["manifest.json"] = Buffer.from(String(out["manifest.json"]).replaceAll("SERVER", server.replace(/:\d+$/, ""))); out["config.js"] = Buffer.from(String(out["config.js"]).replace('"SERVER"', JSON.stringify(server))); return out;
 }

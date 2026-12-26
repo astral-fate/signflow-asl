@@ -12,6 +12,7 @@ The pages are static files. The API is one function, `api/index.mjs`. Vercel may
 | `SIGN_SPEAK_API_KEY` | Live signing. Use a separate key with its own credit limit |
 | `ACCESS_CODE` | **Required.** Without it the site stays in sample mode |
 | `OPENROUTER_API_KEY` | "Ask about this page", and comparing documents |
+| `MODEL_BASE_URL`, `MODEL_API_KEY`, `MODEL_NAME` | Optional. Any other model service that speaks the OpenAI chat format, in place of OpenRouter for "Ask". Comparing documents on a hosted copy still uses `OPENROUTER_API_KEY` |
 | `CREDIT_LIMIT`, `VISITOR_LIMIT` | Counted by each copy of the server, so the limit on the key is the real ceiling |
 
 Limits on Vercel: 4.5 MB for one upload, so recordings are made smaller to fit. Live signing is not affected: that video goes straight from the browser to Sign-Speak.
