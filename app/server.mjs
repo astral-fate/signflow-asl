@@ -1,7 +1,7 @@
 // SignFlow server. Holds the Sign-Speak key, enforces limits and serves the page. Keeps no visitor video.
 import http from "node:http"; import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { Readable } from "node:stream"; import { createReadStream, existsSync, readFileSync, statSync } from "node:fs"; import { extname, join, resolve, sep } from "node:path"; import { fileURLToPath } from "node:url";
-import { Budget } from "./lib/budget.mjs"; import { check, split } from "./lib/check.mjs"; import { createFamily } from "./lib/family.mjs"; import { createFlag } from "./lib/flag.mjs"; import { createAsk, MOST } from "./lib/ask.mjs"; import { auditDocument, buildWidgetHtml, chunkDocument } from "./lib/suite.mjs"; import { analyzeMeeting, SAMPLE_MEETING } from "./lib/intel.mjs"; import { extensionId, files, zip } from "./lib/extension.mjs"; import { createMcp } from "./lib/mcp.mjs";
+import { Budget } from "./lib/budget.mjs"; import { check, split } from "./lib/check.mjs"; import { createFamily } from "./lib/family.mjs"; import { createFlag } from "./lib/flag.mjs"; import { createAsk, MOST } from "./lib/ask.mjs"; import { createRecap, MOST_LINES } from "./lib/recap.mjs"; import { auditDocument, buildWidgetHtml, chunkDocument } from "./lib/suite.mjs"; import { analyzeMeeting, SAMPLE_MEETING } from "./lib/intel.mjs"; import { extensionId, files, zip } from "./lib/extension.mjs"; import { createMcp } from "./lib/mcp.mjs";
 const EXTENSIONS = new Set([extensionId(), ...(process.env.EXTENSION_IDS || "").split(",").filter(Boolean)].map(id => `chrome-extension://${id}`)); // our own extension may call the API; other sites may not
 const PUBLIC = resolve(fileURLToPath(import.meta.url), "../public"), MODULES = resolve(PUBLIC, "../../node_modules");
 // The only library files the browser may load, served from here so no page calls an outside site.
@@ -22,7 +22,7 @@ async function body(req, max) {
   return Buffer.concat(parts);
 }
 
-export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), accessCode = "", maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
+export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), recap = createRecap({}), accessCode = "", maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
   const calls = new Map(), jobs = new Map(), salt = seal?.salt || randomBytes(16), wrong = new Map(), hash = t => createHash("sha256").update(salt).update(String(t)).digest();
   // Everything that spends Sign-Speak credits passes here. Samples, checks and exports never do.
   function spend(req) {
@@ -198,6 +198,11 @@ export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, 
         spend(req); if (!budget.reserve(visitor(req), FLAG_COST).ok) throw OUT_OF_CREDIT();
         try { return send(res, 200, { lines: await ask({ question: o.question.trim(), sentences: S }) }); } catch (e) { console.error("ask failed:", e.name, e.message.slice(0, 80)); throw new Refuse(502, "upstream", "We could not search this page. Please try again."); }
       }
+      if (path === "/api/recap" && req.method === "POST") {
+        const { lines: L } = await json(req); if (!Array.isArray(L) || !L.length || L.length > MOST_LINES || L.some(l => typeof l?.text !== "string" || !l.text.trim() || l.text.length > 600) || L.reduce((n, l) => n + l.text.length, 0) > 40_000) throw new Refuse(400, "bad_lines", "There are no lines to read yet.");
+        spend(req); if (!budget.reserve(visitor(req), FLAG_COST).ok) throw OUT_OF_CREDIT();
+        try { return send(res, 200, await recap(L.map(l => ({ text: l.text, signed: l.signed === true })))); } catch (e) { console.error("recap failed:", e.name, e.message.slice(0, 80)); throw new Refuse(502, "upstream", "We could not find the key points. Please try again."); }
+      }
       if (path === "/api/health" && req.method === "GET") return send(res, 200, { ok: true, mode: key ? "live" : "sample", access_code: Boolean(accessCode), max_upload: maxBytes, credits: { limit: budget.total, left: +Math.max(0, budget.total - budget.spent).toFixed(2) } });
       if (path === "/mcp") return await assistants(req, res);
       if (path === "/api/access" && req.method === "POST") { spend(req); return send(res, 200, { ok: true }); }
@@ -256,7 +261,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const env = join(PUBLIC, "../../.env"), secret = n => process.env[n] || (existsSync(env) && readFileSync(env, "utf8").match(new RegExp(`^${n}=(.+)$`, "m"))?.[1].trim()), key = process.env.SAMPLE_ONLY ? "" : secret("SIGN_SPEAK_API_KEY"); // SAMPLE_ONLY=1 runs the samples even when a key exists
   if (!key) console.log("No SIGN_SPEAK_API_KEY: samples only, live signing is off");
   const { embed, warm } = await import("./lib/embed.mjs"), { modelFrom, SETTINGS } = await import("./lib/model.mjs"), model = modelFrom(Object.fromEntries(SETTINGS.map(n => [n, secret(n)]))), port = +process.env.PORT || 7860;
-  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", liveSeconds: +process.env.LIVE_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
+  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", liveSeconds: +process.env.LIVE_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), recap: createRecap(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
   app.listen(port, process.env.HOST || "127.0.0.1", () => console.log(`SignFlow: http://localhost:${port}`)); if (process.env.WARM_SEARCH) warm().then(() => console.log("search model ready"), e => console.error("search model failed", e.message));
   for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => app.endAll().finally(() => process.exit(0)));
 }

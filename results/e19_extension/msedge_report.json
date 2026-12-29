@@ -1,6 +1,6 @@
 {
   "title": "SignFlow meeting report",
-  "started": "2026-12-29T22:59:32.708Z",
+  "started": "2026-12-29T23:23:15.451Z",
   "length_sec": 27,
   "signed_sec": 8,
   "spoken_sec": 16,
@@ -8,7 +8,60 @@
   "pauses": 1,
   "longest_pause_sec": 3,
   "repeated_words": 1,
+  "engagement": {
+    "signed_share_percent": 33,
+    "changes_between_signing_and_speaking": 2,
+    "questions_spoken": 1,
+    "questions_signed": 0,
+    "spoken_questions_answered_in_sign": 1,
+    "usual_seconds_to_start_answering": 3,
+    "quiet_sec": 6,
+    "over_time": [
+      {
+        "from_sec": 0,
+        "to_sec": 10,
+        "signed_sec": 0,
+        "spoken_sec": 7
+      },
+      {
+        "from_sec": 10,
+        "to_sec": 20,
+        "signed_sec": 3,
+        "spoken_sec": 4
+      },
+      {
+        "from_sec": 20,
+        "to_sec": 27,
+        "signed_sec": 5,
+        "spoken_sec": 5
+      }
+    ]
+  },
+  "key_points": {
+    "main": [
+      {
+        "line": 1,
+        "text": "So I I think we should move the launch to Saturday."
+      }
+    ],
+    "decisions": [],
+    "todo": [
+      {
+        "line": 4,
+        "text": "OK, let me check with the team first."
+      }
+    ],
+    "questions": [
+      {
+        "line": 2,
+        "text": "What do you think?"
+      }
+    ]
+  },
   "notes": [
+    "Engagement is counted from who signed, who spoke and when. SignFlow does not read faces or guess feelings.",
+    "A quick reply means the signer started signing after a spoken question. The time is the middle one of all replies.",
+    "Key points are picked by AI and are always lines from this call, word for word. It can miss some.",
     "Everyone speaking on the call is counted together. SignFlow cannot tell voices apart.",
     "“Um” and “uh” are not counted, because the speech reader leaves them out.",
     "Pauses are silences of 1.5 seconds or more between two spoken lines, while nobody was signing.",

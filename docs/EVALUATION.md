@@ -170,3 +170,7 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **What we changed:** the tools now accept a yes that is already in the request; the page tool accepts an empty video field (we did not run that job again). The apps, OpenRouter and Groq were all run again with the new wording. The apps passed 45 of 45 before and after.
 - **Our checks were wrong four times.** They failed right answers, for example "illness" when they looked for "ill". We corrected them after reading the answers and scored every run again. The first score is kept as `first_ok`.
 - **Not tested:** Mistral asked for payment. `qwen3.8-27b` on Groq was only tried a few times, with the old wording, because of its free limit.
+
+## Key points of a call (E26)
+
+`experiments/e26_key_points/`, results in `results/e26_key_points/trials.jsonl`. Five made-up calls. The lines that had to be picked were marked by hand first. One run on 30 December 2026: all 7 were found, and 5 other lines were also picked. One of those was a question that had been answered. This is a small check, not a measure of real calls.

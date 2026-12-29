@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SignFlow: speech to sign, sign to speech",
   "short_name": "SignFlow",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "You speak. It signs. You sign. It speaks. Translate between speech and American Sign Language on the page you have open.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz6yyjSl3j2Tpk7UYOvSX0fW9w9+n68v1hv3JaaZX4jL/0SYVQCf+UTyK0sa2C14W0ynDsdUenjhxMHQOsvMYDqBCNlYoK+1+1bOIde99sbgOj6Hw7brsvSJTgBPGgrB6OTNTuEu4pa1ZBcU9wyOPhas5rQ/PxM0e29a9G7To3oVviWW5kogsZ0VHotGR+XDfLEyeRQtKXB7sLFVusQm60eTL/4rqIlhd7J1oHLniBgngZ1BxUp9STHaExdg41y2RZs+ic69j0o94CA77DvpboXaayu8IbzW8un37PnSLX+jHIBTPCSZYZJ603z6Wg2TAxHWKc2yKumG3rkxm6pPCxwIDAQAB",
   "minimum_chrome_version": "116",

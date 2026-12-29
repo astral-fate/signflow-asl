@@ -116,7 +116,7 @@ claude mcp add --transport http signflow http://localhost:7860/mcp
 | Read an ASL video (computer only) | About 0.5 a minute |
 | Make an ASL clip | About 1.6 a minute |
 | Make one page with text and clips | Free |
-| Report on a meeting, on the meeting page or in the extension (Excel, JSON) | Free |
+| Report on a meeting, on the meeting page or in the extension (Excel, JSON) | Free. Key points use a small AI model call |
 
 **Other apps.** Claude Code, Codex and Antigravity have each done the same jobs with these tools ([E25](docs/EVALUATION.md)).
 ```bash

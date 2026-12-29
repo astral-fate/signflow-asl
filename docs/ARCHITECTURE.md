@@ -76,6 +76,7 @@ The server packs these with shared files from `app/public/` at `/signflow-extens
 | `lib/budget.mjs` | Spending limits |
 | `lib/family.mjs` | English to avatar clip |
 | `lib/intel.mjs` | Meeting report |
+| `lib/recap.mjs` | Key points of a call: the model picks line numbers, never writes text |
 | `lib/suite.mjs` | Splits documents, compares facts, exports the page |
 | `lib/check.mjs`, `lib/embed.mjs`, `lib/embed_remote.mjs` | Finds missing sentences with the bge-m3 model, on this computer or, on a hosted copy, through OpenRouter |
 | `lib/seal.mjs` | Sealed ids, so any copy of the server can answer the next request |

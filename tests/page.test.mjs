@@ -1,4 +1,4 @@
-import test from "node:test"; import assert from "node:assert/strict"; import http from "node:http"; import { parts } from "../extension/parts.js"; import { readFileSync } from "node:fs"; import { createAsk, pickLines } from "../app/lib/ask.mjs"; import { createApp } from "../app/server.mjs"; import { Budget } from "../app/lib/budget.mjs";
+import test from "node:test"; import assert from "node:assert/strict"; import http from "node:http"; import { parts } from "../extension/parts.js"; import { readFileSync } from "node:fs"; import { createAsk, pickLines } from "../app/lib/ask.mjs"; import { pickPoints } from "../app/lib/recap.mjs"; import { createApp } from "../app/server.mjs"; import { Budget } from "../app/lib/budget.mjs";
 const listen = s => new Promise(r => s.listen(0, "127.0.0.1", () => r(`http://127.0.0.1:${s.address().port}`)));
 test("page: sentences keep their place in the text, and times and titles do not split them", () => {
   const raw = "\n  Ask Dr. Lee by 3:30 p.m. on Friday.  Bring\n a pen! It ends at 5 p.m. Then we eat. ", p = parts(raw); assert.deepEqual(p.map(x => x.text), ["Ask Dr. Lee by 3:30 p.m. on Friday.", "Bring a pen!", "It ends at 5 p.m.", "Then we eat."]);
@@ -19,4 +19,10 @@ test("camera: an invented caption credit never shows as the live draft, and a lo
   globalThis.location ??= new URL("http://localhost/"); const { tidy } = await import("../app/public/sign.js");
   for (const d of ["Captioned by aslcaptions.com", "captioned by someone", "", undefined]) assert.equal(tidy(d), "Sign now"); for (const d of ["I can start on March 3.", "I need captions."]) assert.equal(tidy(d), d);
   assert.match(readFileSync("app/public/flow.css", "utf8"), /\.stage\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+});
+test("key points: only real line numbers are kept, and bad input, a missing code and a failed model are refused", async t => {
+  assert.deepEqual(pickPoints({ main: [3, 1, 1, 9, 0, "2"], decisions: "x", todo: [2] }, 3), { main: [0, 2], decisions: [], todo: [1], questions: [] }); assert.deepEqual(pickPoints(null, 3).main, []);
+  const make = async o => { const app = createApp({ key: "k", budget: new Budget({ total: 5, perVisitor: 5 }), embed: async () => [], ...o }), base = await listen(app); t.after(() => { app.closeAllConnections(); app.close(); }); return b => fetch(base + "/api/recap", { method: "POST", body: JSON.stringify(b) }); }, good = { lines: [{ text: "We start on Friday.", signed: true }] };
+  let seen; const ok = await make({ recap: async l => { seen = l; return pickPoints({ main: [1] }, 1); } }); assert.deepEqual((await (await ok(good)).json()).main, [0]); assert.deepEqual(seen, good.lines); for (const b of [{}, { lines: [] }, { lines: [{ text: " " }] }, { lines: [null] }, { lines: Array(401).fill(good.lines[0]) }, { lines: [{ text: "x".repeat(601) }] }]) assert.equal((await ok(b)).status, 400);
+  assert.equal((await (await make({ accessCode: "c", recap: async () => ({}) }))(good)).status, 401); assert.equal((await (await make({}))(good)).status, 502);
 });
