@@ -77,14 +77,15 @@ const overlay = async () => {
   for (let i = 0; i < 40; i++) { if (await alive()) return; await sleep(100); } throw new Error("The signer could not open on this page. Refresh the page, click the SignFlow icon and try again.");
 };
 let chain = Promise.resolve();
-async function signLine(text) { // the clip is asked for at once, but lines always play in the order they were said
-  if (!$("#avatar").checked) return; tell("wait", { text: "Signing in a moment…" }); const made = post("/suite/generate", { text }).then(r => r.json()); made.catch(() => {});
-  chain = chain.then(async () => { const url = SERVER + (await made).videoUrl; await fetch(url, { method: "HEAD" }); tell("play", { url, text }); }).catch(oops); return chain;
+const doing = (run, t) => { if (!run.over && (hearing === run || !hearing)) $("#state").textContent = t; };
+async function signLine(text, run) { // the clip is asked for at once, but lines always play in the order they were said
+  if (!$("#avatar").checked) return; tell("wait", { text: "Signing in a moment…" }); doing(run, "Making the signs. This takes about 10 seconds…"); const made = post("/suite/generate", { text }).then(r => r.json()); made.catch(() => {});
+  chain = chain.then(async () => { const url = SERVER + (await made).videoUrl; if (!(await fetch(url, { method: "HEAD" })).ok) throw new Error("That sentence could not be signed. Please try again."); if (run.over) return; tell("play", { url, text }); doing(run, hearing ? "Listening" : "Stopped"); }).catch(e => { if (run.over) return; tell("wait", { text: "This line could not be signed" }); doing(run, hearing ? "Listening" : "Stopped"); oops(e); }); return chain;
 }
 function line(text, note = "") { const li = document.createElement("li"), s = document.createElement("small"); li.textContent = text; s.textContent = note; if (note) li.append(s); $("#lines").prepend(li); while ($("#lines").children.length > 60) $("#lines").lastChild.remove(); return li; }
 async function hear(blob, run, when) {
   const { id } = await (await api("/listen", { method: "POST", headers: { "Content-Type": "audio/webm" }, body: blob })).json();
-  for (;;) { await sleep(500); if (run.over) return; const r = await (await api("/listen/" + id)).json(); if (!r.done) continue; const text = r.text?.trim(); if (run.over || !text) return; line(text); note({ who: "call", ...when, text }); if (hearing === run) { tell("caption", { text }); $("#state").textContent = "Listening"; signLine(text); } return; }
+  for (;;) { await sleep(500); if (run.over) return; const r = await (await api("/listen/" + id)).json(); if (!r.done) continue; const text = r.text?.trim(); if (run.over) return; if (!text) { tell("wait", { text: "" }); return doing(run, hearing ? "Listening" : "Stopped"); } line(text); note({ who: "call", ...when, text }); tell("caption", { text }); doing(run, hearing ? "Listening" : "Stopped"); signLine(text, run); return; } // also after Stop: what was already said still gets signed
 }
 async function start() {
   oops(); $("#hear").disabled = true; const run = {};
@@ -94,12 +95,12 @@ async function start() {
     const src = run.ctx.createMediaStreamSource(run.stream), an = run.ctx.createAnalyser(), buf = new Float32Array(an.fftSize = 1024); src.connect(an); src.connect(run.ctx.destination); // capturing a tab mutes it, so play it back
     let rec, parts; const roll = () => { parts = []; const mine = parts; rec = new MediaRecorder(run.stream, { mimeType: "audio/webm;codecs=opus" }); rec.ondataavailable = e => mine.push(e.data); rec.start(); return rec; }; roll();
     const cut = sentences(); hearing = run; run.at = performance.now(); run.levels = []; let order = Promise.resolve();
-    run.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const level = rms(buf); run.levels.push({ t: now(), level }); const what = cut(performance.now() / 1000, level); if (what === "send") run.heard = true; else if (!run.heard && performance.now() - run.at > 10_000) $("#state").textContent = "No speech from this tab yet. SignFlow hears the other people on the call, not your own microphone."; if (!what) return; const old = rec, mine = parts, heard = run.levels.splice(0), v = describe(heard), when = { start: v?.start ?? heard[0].t, end: v?.end ?? heard.at(-1).t }; old.onstop = () => { if (what !== "send") return; const blob = new Blob(mine, { type: "audio/webm" }); order = order.then(() => !run.over && hear(blob, run, when)).catch(e => { if (run.over) return; note({ who: "call", ...when, text: "" }); oops(e); if (["limit", "access_code"].includes(e.code)) stop(true); }); }; old.stop(); roll(); }, 50);
-    run.stream.getAudioTracks()[0].onended = stop; run.stopRec = () => rec.state !== "inactive" && rec.stop(); $("#state").textContent = "Listening"; $("#hear").textContent = "Stop translating"; $("#hear").classList.add("on");
+    run.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const level = rms(buf); run.levels.push({ t: now(), level }); const what = cut(performance.now() / 1000, level); if (what === "send") { run.heard = true; tell("wait", { text: "Heard you. Writing it down…" }); doing(run, "Heard you. Writing it down…"); } else if (!run.heard && performance.now() - run.at > 10_000) $("#state").textContent = "No speech from this tab yet. SignFlow hears the other people on the call, not your own microphone."; if (!what) return; const old = rec, mine = parts, heard = run.levels.splice(0), v = describe(heard), when = { start: v?.start ?? heard[0].t, end: v?.end ?? heard.at(-1).t }; old.onstop = () => { if (what !== "send") return; const blob = new Blob(mine, { type: "audio/webm" }); order = order.then(() => !run.over && hear(blob, run, when)).catch(e => { if (run.over) return; note({ who: "call", ...when, text: "" }); tell("wait", { text: "" }); doing(run, hearing ? "Listening" : "Stopped"); oops(e); if (["limit", "access_code"].includes(e.code)) stop(true); }); }; old.stop(); roll(); }, 50);
+    run.stream.getAudioTracks()[0].onended = () => stop(); run.stopRec = () => rec.state !== "inactive" && rec.stop(); $("#state").textContent = "Listening"; $("#hear").textContent = "Stop translating"; $("#hear").classList.add("on");
   } catch (e) { run.stream?.getTracks().forEach(t => t.stop()); oops(e); } $("#hear").disabled = false;
 }
 function stop(now) { const r = hearing; if (now) (r || last || {}).over = true; if (!r) return; last = r; // sentences already on their way still reach the report, unless told to drop them
-  hearing = null; clearInterval(r.timer); r.stopRec(); r.stream.getTracks().forEach(t => t.stop()); r.ctx.close(); $("#hear").textContent = "Start translating this tab"; $("#hear").classList.remove("on"); $("#state").textContent = "Stopped"; tell("clear"); }
+  hearing = null; clearInterval(r.timer); r.stopRec(); r.stream.getTracks().forEach(t => t.stop()); r.ctx.close(); $("#hear").textContent = "Start translating this tab"; $("#hear").classList.remove("on"); $("#state").textContent = "Stopped"; if (now) tell("clear"); }
 $("#hear").onclick = () => hearing ? stop() : start(); let last;
 async function asked() { const { ask } = await store.get("ask"); if (!ask || $("#work").hidden || Date.now() - ask.at > 60_000) return; await store.remove("ask"); pick(0); await play(parts(ask.text)); }
 store.onChanged.addListener(c => c.ask?.newValue && asked());
@@ -136,4 +137,4 @@ $("#check").onsubmit = async e => {
   } catch (x) { oops(x); } ctx.close(); b.disabled = false; b.textContent = "Say it";
 };
 $("#wipe").onclick = () => { stop(true); signed = null; forget(); halt(); hush(); mouth?.end(); camera(); asker?.end(); $("#q").value = ""; $("#answer").replaceChildren(); $("#lines").replaceChildren(); $("#mine").value = ""; show("#check", false); $("#said").textContent = ""; $("#state").textContent = "Cleared"; oops(); tell("clear"); };
-addEventListener("pagehide", () => stop()); draw(); open();
+addEventListener("pagehide", () => stop(true)); draw(); open();
