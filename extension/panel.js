@@ -1,5 +1,5 @@
 // The side panel. Web page: press a paragraph to see it signed, or ask a question and get the page's own sentences back. Speech to sign: tab sound -> sentences -> text -> signer on the page. Sign to speech: camera -> text -> the person checks it -> voice in the call.
-import { api } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { differ } from "./details.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js";
+import { api } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { differ } from "./details.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js"; import { filler } from "./fill.js";
 const $ = q => document.querySelector(q), SERVER = globalThis.SIGNFLOW_SERVER, sleep = ms => new Promise(r => setTimeout(r, ms)), store = chrome.storage.session, show = (q, on) => $(q).hidden = !on;
 const post = (path, o) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
 const fixed = +new URLSearchParams(location.search).get("tab"), target = async () => fixed || (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id; let hearing = null, mouth, asker, home;
@@ -16,7 +16,7 @@ async function open() {
 $("#agree").onclick = async () => { await chrome.storage.local.set({ agreed2: true }); open(); };
 $("#gate").onsubmit = async e => { e.preventDefault(); sessionStorage.code = $("#code").value.trim(); try { await post("/access", {}); await store.set({ code: sessionStorage.code }); open(); } catch (x) { delete sessionStorage.code; $("#gate .err").textContent = x.message; } };
 
-const tabs = [$("#t0"), $("#t1"), $("#t2"), $("#t3")]; function pick(i) { tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; show("#p" + k, k === i); }); if (i !== 1) quiet(); if (i !== 2) { mouth?.end(); camera(); } if (i !== 0) asker?.end(); }
+const tabs = [$("#t0"), $("#t1"), $("#t2"), $("#t3")]; function pick(i) { tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; show("#p" + k, k === i); }); if (i !== 1) quiet(); if (i !== 2) { mouth?.end(); camera(); } if (i !== 0) { asker?.end(); form.rest(); } }
 tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = e => { if (["ArrowLeft", "ArrowRight"].includes(e.key)) { const n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length; pick(n); tabs[n].focus(); } }; });
 
 // ---- report. Lines are kept in the browser's memory (storage.session): closing the panel keeps them, Clear or closing the browser removes them.
@@ -60,6 +60,7 @@ async function plug() {
 }
 $("#page").onclick = async () => { oops(); if (wire && wire.tab === await target()) { halt(); return unplug("A blue hand will appear beside each paragraph."); } $("#page").disabled = true; try { await plug(); } catch (e) { unplug(); oops(e); } $("#page").disabled = false; };
 function halt() { turn++; for (const f of waiting.values()) f(false); show("#now", false); send({ do: "clear" }); tell("cut"); } $("#halt").onclick = halt;
+const form = filler({ target, play: t => play(parts(t)), halt, clipOf: t => clipOf(t), oops, before: () => { asker?.end(); unplug("A blue hand will appear beside each paragraph."); } });
 // Signs sentences one after another. Two are prepared ahead, so stopping early spends little.
 async function play(list) {
   halt(); const mine = turn, live = () => mine === turn, make = p => p && (p.clip ??= (async () => { const url = SERVER + (await (await post("/suite/generate", { text: p.text })).json()).videoUrl; if (!(await fetch(url, { method: "HEAD" })).ok) throw new Error("That sentence could not be signed. Please try again."); return url; })()), early = p => make(p)?.catch(() => {});
@@ -185,5 +186,5 @@ $("#check").onsubmit = async e => {
     if (signed) note({ who: signed.who, start: signed.start, end: signed.end, text, corrected: text !== signed.read, heard: Boolean(r?.heard) }); unsee(); toldAt = -1e9; show("#check", false); if (await speak(ctx, here, r?.heard ? "Speaking in your call…" : "Speaking on this computer only…", text, !r?.heard || $("#listen").checked)) $("#said").textContent = r?.heard ? `✓ Said in your call: “${text}”` : `Played on this computer only: “${text}”. To say it in a call, join with your microphone on. Already in one? Refresh the call page, join again and try once more.`;
   } catch (x) { oops(x); } ctx.close(); b.disabled = false; b.textContent = "Say it";
 };
-$("#wipe").onclick = () => { stop(true); quiet(); signed = null; forget(); halt(); hush(); mouth?.end(); camera(); asker?.end(); $("#q").value = ""; $("#answer").replaceChildren(); $("#lines").replaceChildren(); $("#mine").value = ""; $("#told").textContent = ""; unsee(); show("#check", false); $("#said").textContent = ""; $("#state").textContent = "Cleared"; oops(); tell("clear"); };
+$("#wipe").onclick = () => { stop(true); quiet(); signed = null; forget(); halt(); hush(); mouth?.end(); camera(); asker?.end(); form.close(); $("#q").value = ""; $("#answer").replaceChildren(); $("#lines").replaceChildren(); $("#mine").value = ""; $("#told").textContent = ""; unsee(); show("#check", false); $("#said").textContent = ""; $("#state").textContent = "Cleared"; oops(); tell("clear"); };
 addEventListener("pagehide", () => stop(true)); draw(); open();

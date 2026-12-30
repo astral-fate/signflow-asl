@@ -22,12 +22,12 @@ async function body(req, max) {
   return Buffer.concat(parts);
 }
 
-export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), recap = createRecap({}), accessCode = "", maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
+export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), recap = createRecap({}), accessCode = "", openExtension = false, maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
   const calls = new Map(), jobs = new Map(), salt = seal?.salt || randomBytes(16), wrong = new Map(), hash = t => createHash("sha256").update(salt).update(String(t)).digest();
   // Everything that spends Sign-Speak credits passes here. Samples, checks and exports never do.
   function spend(req) {
     if (!key) throw new Refuse(503, "no_key", "Live signing is off right now. The demos still work.");
-    if (!accessCode) return; const who = visitor(req), w = wrong.get(who), given = req.headers["x-access-code"];
+    if (!accessCode || openExtension && EXTENSIONS.has(req.headers.origin)) return; const who = visitor(req), w = wrong.get(who), given = req.headers["x-access-code"];
     if (w && Date.now() - w.at > 600_000) wrong.delete(who); else if (w?.n >= 10) throw new Refuse(429, "slow_down", "Too many wrong codes. Please wait ten minutes.");
     if (given && timingSafeEqual(hash(given), hash(accessCode))) return;
     if (given) wrong.set(who, { n: (wrong.get(who)?.n || 0) + 1, at: Date.now() });
@@ -261,7 +261,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const env = join(PUBLIC, "../../.env"), secret = n => process.env[n] || (existsSync(env) && readFileSync(env, "utf8").match(new RegExp(`^${n}=(.+)$`, "m"))?.[1].trim()), key = process.env.SAMPLE_ONLY ? "" : secret("SIGN_SPEAK_API_KEY"); // SAMPLE_ONLY=1 runs the samples even when a key exists
   if (!key) console.log("No SIGN_SPEAK_API_KEY: samples only, live signing is off");
   const { embed, warm } = await import("./lib/embed.mjs"), { modelFrom, SETTINGS } = await import("./lib/model.mjs"), model = modelFrom(Object.fromEntries(SETTINGS.map(n => [n, secret(n)]))), port = +process.env.PORT || 7860;
-  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", liveSeconds: +process.env.LIVE_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), recap: createRecap(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
+  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", openExtension: process.env.OPEN_EXTENSION === "1", liveSeconds: +process.env.LIVE_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), recap: createRecap(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
   app.listen(port, process.env.HOST || "127.0.0.1", () => console.log(`SignFlow: http://localhost:${port}`)); if (process.env.WARM_SEARCH) warm().then(() => console.log("search model ready"), e => console.error("search model failed", e.message));
   for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => app.endAll().finally(() => process.exit(0)));
 }

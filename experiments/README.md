@@ -30,6 +30,6 @@ Each folder has a matching one in `results/`. Reruns skip finished work. Unless 
 
 E11 has two versions in its results file. Version 2 is the current one; rows without a version are the first prompt.
 
-Browser tests need Chrome. Assume any test spends Sign-Speak credits, except E7, E15 and E16 (saved readings only), E17, E19 and E22 without `REAL=1`, E24 `web`, E25 without `REAL=1`, E21, and E11 (a small amount of OpenRouter credit).
+Browser tests need Chrome. Assume any test spends Sign-Speak credits, except E7, E15 and E16 (saved readings only), E17, E19, E22 and E27 without `REAL=1`, E24 `web`, E25 without `REAL=1`, E21, and E11 (a small amount of OpenRouter credit).
 
 In the published copy, E4 to E6, E8, E9, E13 and E14 are listed for the record only: they belong to earlier versions of the idea. E3, E7 and E15 also need the 2M-Flores-ASL videos, which `scripts/library/fetch.py` downloads. Two raw logs (E1, E2) are left out because they hold test text in other languages.
