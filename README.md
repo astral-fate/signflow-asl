@@ -65,6 +65,7 @@ Small tests with the real Sign-Speak API, unless it says otherwise.
 | Ten public websites, stand-in signing | 9 of 10 worked |
 | Words found when reading 21 PDFs | 99.3% in the middle file, 93.6% in the worst |
 | PDF page to ASL video, 5 sentences | 27.5 s to make. Read back, the date and times were right; the room number was not |
+| 20 random clips by Certified Deaf Interpreters | Meaning kept in 4, partly in 8, wrong in 8 |
 | Voice asked for before "Say it" | 0 times |
 | Past mistakes our highlights would mark | 8 of 16 |
 
@@ -167,7 +168,7 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 2 min 53 s, with [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a meeting report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run, and the meeting, which is a scripted example. An avatar stands in at the camera.
 
 ## Scope and limitations
-- **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters and from avatars.
+- **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.
 - Nobody fluent has checked the avatar's ASL.
 - Google Meet and Teams were tried by hand. Zoom and YouTube are supported in the code but not tested. Desktop apps are not supported.
 - It is slow for fast talk, and it makes mistakes. It does not replace an interpreter. Do not use it for medical, legal or emergency conversations.

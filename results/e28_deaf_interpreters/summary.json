@@ -1,0 +1,74 @@
+{
+ "clips": 20,
+ "signers": 5,
+ "score": {
+  "wrong": 8,
+  "partly": 8,
+  "kept": 4
+ },
+ "by_signer": {
+  "0": {
+   "wrong": 4
+  },
+  "1": {
+   "partly": 3,
+   "wrong": 1
+  },
+  "2": {
+   "kept": 2,
+   "wrong": 2
+  },
+  "3": {
+   "partly": 3,
+   "kept": 1
+  },
+  "4": {
+   "wrong": 1,
+   "kept": 1,
+   "partly": 2
+  }
+ },
+ "judges_agree": 13,
+ "each_judge": {
+  "z-ai/glm-5.2": {
+   "wrong": 5,
+   "partly": 11,
+   "kept": 4
+  },
+  "openai/gpt-oss-120b": {
+   "partly": 8,
+   "wrong": 6,
+   "kept": 6
+  }
+ },
+ "not_kept_with_a_warning": "11 of 16",
+ "kept_with_a_warning": "2 of 4",
+ "median_wait_after_signing_s": 4.5,
+ "route": {
+  "live": 20
+ },
+ "tries": 20,
+ "credits_our_meter": 3.0,
+ "final": {
+  "devtest_document_66_sentence_227_signer_0": "wrong",
+  "devtest_document_84_sentence_291_signer_0": "wrong",
+  "devtest_document_63_sentence_217_signer_0": "wrong",
+  "devtest_document_20_sentence_67_signer_0": "wrong",
+  "devtest_document_149_sentence_521_signer_1": "partly",
+  "devtest_document_204_sentence_728_signer_1": "partly",
+  "devtest_document_87_sentence_303_signer_1": "partly",
+  "devtest_document_45_sentence_154_signer_1": "wrong",
+  "devtest_document_147_sentence_513_signer_2": "kept",
+  "devtest_document_252_sentence_923_signer_2": "wrong",
+  "devtest_document_96_sentence_334_signer_2": "wrong",
+  "devtest_document_264_sentence_966_signer_2": "kept",
+  "dev_document_199_sentence_699_signer_3": "partly",
+  "dev_document_261_sentence_938_signer_3": "partly",
+  "dev_document_20_sentence_65_signer_3": "partly",
+  "dev_document_178_sentence_595_signer_3": "kept",
+  "dev_document_248_sentence_895_signer_4": "wrong",
+  "dev_document_103_sentence_340_signer_4": "kept",
+  "dev_document_4_sentence_14_signer_4": "partly",
+  "dev_document_54_sentence_170_signer_4": "partly"
+ }
+}

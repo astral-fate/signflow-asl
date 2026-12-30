@@ -27,6 +27,9 @@ Each folder has a matching one in `results/`. Reruns skip finished work. Unless 
 | **E23 PDF to ASL** | Does a PDF page become ASL video, from start to finish? | Yes, twice, with the real API. Read back, times and dates were right and the room number was wrong | Documents |
 | **E24 AI assistant (MCP)** | Can an AI assistant do a real document job with our tools? | Yes, once each way, with Claude Code. It found the wrong day and time in an old video. The new clip was read back as "Hall 24", not 204 | Documents |
 | **E25 Any model** | Do the tools work with other models and apps? | Nine Adaption models passed 130 of 135 jobs; Claude Code, Codex and Antigravity 45 of 45, and 27 of 27 free jobs on the public site. Stand-in for Sign-Speak, plus one real run | Documents |
+| **E26 Key points** | Are the key points of a call found? | All 7 needed lines in five made-up calls, plus 5 extra. One run | Extension |
+| **E27 Forms** | Can the extension help fill in a form? | Passes in Chrome and Edge with a stand-in, and once in Chrome with the real API | Extension |
+| **E28 Deaf interpreters** | Does the reader keep the meaning of signing by Certified Deaf Interpreters? | 20 random clips: 4 kept, 8 partly, 8 wrong. 3.0 credits | Extension |
 
 E11 has two versions in its results file. Version 2 is the current one; rows without a version are the first prompt.
 

@@ -1,10 +1,10 @@
 # Evaluation
 
-What we tested, what came out, and what failed. Every number comes from `results/`. Checked on 22 and 23 December 2026.
+What we tested, what came out, and what failed. Every number comes from `results/`. Tested from 22 to 30 December 2026.
 
 **The three things to know**
 1. The extension works from start to finish on our practice call. It was also tried by hand once on a real Google Meet call (26 Dec), and the other person heard the voice. It was tried by hand on Teams the same day and worked. It has not been tried on Zoom or YouTube.
-2. AI reading of signs goes wrong, sometimes badly. That is why nothing is spoken until the signer approves it.
+2. AI reading of signs goes wrong, often badly. On 20 random clips by Certified Deaf Interpreters, 4 kept their full meaning, 8 partly, and 8 were wrong (E28). That is why nothing is spoken until the signer approves it.
 3. **No Deaf person has tested SignFlow.** Signers in the tests were recorded interpreters or avatars.
 
 ## 1. Does the extension work?
@@ -184,3 +184,12 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **Public forms:** three made for testing took every answer we gave them. On GOV.UK and OpenStreetMap the questions were found, and nothing was filled in. Four sites refused the test browser, and the others showed it no form.
 - **Not covered:** forms inside a frame, pop-up lists, and boxes with no name. SignFlow shows the last two and leaves them to the person. It cannot see forms in a frame.
 - **Not tested:** a person signing real answers into a form.
+
+## Signing by Certified Deaf Interpreters (E28)
+
+`experiments/e28_deaf_interpreters/`, results in `results/e28_deaf_interpreters/` (`trials.jsonl`, `scores.jsonl`, `summary.json`), 30 December 2026. 20 recorded clips drawn at random from FLEURS-ASL (Google, CC BY-SA 4.0), four from each of five Certified Deaf Interpreters. Each went once through extension 0.7.0 in Chrome with the real Sign-Speak. The scoring rules were written first.
+
+- **Meaning kept: 4 of 20. Partly: 8. Wrong: 8.** Two language models scored each reading, and the lower score counts. They agreed on 13 of 20. The more generous one alone gives 6 kept.
+- **Every clip gave text**, on the first try, by the live route. The middle wait after signing stopped was 4.5 s. Cost: 3.0 credits.
+- **Marked words:** 11 of the 16 readings that lost something had at least one, but often not on the wrong word. By our own count, five readings had a wrong name or term, and 4 of the 5 were marked.
+- **What it does not show:** the interpreters did not use SignFlow, and this is not a test by Deaf users. They translated written sentences with no context. Some differences may come from the translation into ASL. No fluent signer has checked the scores.

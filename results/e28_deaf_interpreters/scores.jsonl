@@ -1,0 +1,40 @@
+{"clip": "devtest_document_66_sentence_227_signer_0", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Lost details: first set, tie break, serve holds; added incorrect 'challenged' and vague equality."}
+{"clip": "devtest_document_84_sentence_291_signer_0", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Actor changed from Palestine to Pakistan; added unrelated outbreaks and omitted document/leak context."}
+{"clip": "devtest_document_63_sentence_217_signer_0", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "misses diversion back to Afghanistan"}
+{"clip": "devtest_document_20_sentence_67_signer_0", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Main point, subjects, and numbers completely differ"}
+{"clip": "devtest_document_149_sentence_521_signer_1", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Main idea unchanged; video enables discovery of brief facial expression importance."}
+{"clip": "devtest_document_204_sentence_728_signer_1", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Lost Hong Kong, Victoria Harbour context; changed description of pattern"}
+{"clip": "devtest_document_87_sentence_303_signer_1", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Replaces \"devices\" with \"PD\", losing the specific reference."}
+{"clip": "devtest_document_45_sentence_154_signer_1", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Different topic; South Africa tournament vs city streets renovation"}
+{"clip": "devtest_document_147_sentence_513_signer_2", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Same main point, negation and who/what are correct"}
+{"clip": "devtest_document_252_sentence_923_signer_2", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Misses ship sleeping, changes city name, alters visit details"}
+{"clip": "devtest_document_66_sentence_227_signer_0", "judge": "z-ai/glm-5.2", "score": "wrong", "why": "Main point changed from losing a tiebreak to challenging men."}
+{"clip": "devtest_document_84_sentence_291_signer_0", "judge": "z-ai/glm-5.2", "score": "wrong", "why": "Main point changed: Palestine became Pakistan, and the leaked document became outbreaks."}
+{"clip": "devtest_document_96_sentence_334_signer_2", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Speculation turned into certainty and subject changed from \"He\" to \"the suspect\""}
+{"clip": "devtest_document_264_sentence_966_signer_2", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Main point unchanged; extra detail (arms) doesn't alter meaning"}
+{"clip": "dev_document_199_sentence_699_signer_3", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Wrong ministry and verb changed."}
+{"clip": "dev_document_261_sentence_938_signer_3", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Main point and details match; wording differences are minor."}
+{"clip": "devtest_document_63_sentence_217_signer_0", "judge": "z-ai/glm-5.2", "score": "wrong", "why": "Misses the diversion back to Afghanistan and says airline, not plane, got the threat."}
+{"clip": "devtest_document_20_sentence_67_signer_0", "judge": "z-ai/glm-5.2", "score": "wrong", "why": "Main point lost; cricket terms like wicket and runs misunderstood as government study and rounds."}
+{"clip": "dev_document_20_sentence_65_signer_3", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Changed from hope to collect to expected to submit; main point similar but action detail altered."}
+{"clip": "devtest_document_149_sentence_521_signer_1", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Lost specific details like micro-expressions and milliseconds, generalized to facial expressions."}
+{"clip": "dev_document_178_sentence_595_signer_3", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Minor article change and omitted parenthetical, main point unchanged"}
+{"clip": "dev_document_248_sentence_895_signer_4", "judge": "openai/gpt-oss-120b", "score": "wrong", "why": "Key details about soles, slipperiness, and boot deficiencies omitted or altered."}
+{"clip": "dev_document_103_sentence_340_signer_4", "judge": "openai/gpt-oss-120b", "score": "kept", "why": "Same meaning; 'unhurt' equals 'not injured'."}
+{"clip": "devtest_document_204_sentence_728_signer_1", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Misses names Hong Kong and Victoria Harbour, and changes glittering to striking pattern."}
+{"clip": "dev_document_4_sentence_14_signer_4", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Name changed from King of Clay to King Filey"}
+{"clip": "dev_document_54_sentence_170_signer_4", "judge": "openai/gpt-oss-120b", "score": "partly", "why": "Lost 'some school aged', changed singular patient to plural, and altered 'we' to 'I'"}
+{"clip": "devtest_document_87_sentence_303_signer_1", "judge": "z-ai/glm-5.2", "score": "partly", "why": "PD replaces devices, a wrong detail."}
+{"clip": "devtest_document_45_sentence_154_signer_1", "judge": "z-ai/glm-5.2", "score": "wrong", "why": "Main point completely changed from sports to city infrastructure."}
+{"clip": "devtest_document_147_sentence_513_signer_2", "judge": "z-ai/glm-5.2", "score": "kept", "why": "Main point and negation are preserved despite different wording."}
+{"clip": "devtest_document_252_sentence_923_signer_2", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Misses sleeping on the ship and wrongly names the city Empower."}
+{"clip": "devtest_document_96_sentence_334_signer_2", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Subject changed to 'suspect' and certainty changed from speculation to a definite run."}
+{"clip": "devtest_document_264_sentence_966_signer_2", "judge": "z-ai/glm-5.2", "score": "kept", "why": "Same main point and requirements; adding 'arms' is a minor clarification."}
+{"clip": "dev_document_199_sentence_699_signer_3", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Main point is the same, but the country name is wrong (Ecuadorian changed to Ontario)."}
+{"clip": "dev_document_261_sentence_938_signer_3", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Misses that immigration checks are sometimes a formality, saying they are completely absent."}
+{"clip": "dev_document_20_sentence_65_signer_3", "judge": "z-ai/glm-5.2", "score": "partly", "why": "\"Hope to collect\" changed to \"expected to submit,\" altering protesters' intent."}
+{"clip": "dev_document_178_sentence_595_signer_3", "judge": "z-ai/glm-5.2", "score": "kept", "why": "Main point and all details are accurate, only minor wording differs."}
+{"clip": "dev_document_248_sentence_895_signer_4", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Main point kept, but details about slippery summer shoes and deficient winter boots are lost."}
+{"clip": "dev_document_103_sentence_340_signer_4", "judge": "z-ai/glm-5.2", "score": "kept", "why": "Unhurt and not injured mean the same thing; all details match perfectly."}
+{"clip": "dev_document_4_sentence_14_signer_4", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Name 'King of Clay' is wrong, and plurals 'rounds' and 'events' are lost."}
+{"clip": "dev_document_54_sentence_170_signer_4", "judge": "z-ai/glm-5.2", "score": "partly", "why": "Changed 'we' to 'I', 'patient' to 'patients', and dropped 'school aged'."}
