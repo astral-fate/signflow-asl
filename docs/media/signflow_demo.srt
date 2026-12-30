@@ -83,129 +83,133 @@ SignFlow signs what they said.
 We sign back, and SignFlow turns it into English.
 
 22
-00:01:25,366 --> 00:01:27,353
+00:01:25,366 --> 00:01:27,225
 But AI makes mistakes.
 
 23
-00:01:27,363 --> 00:01:32,303
-In our test, it lost the word "not" in ten of thirty-one sentences.
+00:01:27,235 --> 00:01:30,697
+We tested recorded clips by Certified Deaf Interpreters.
 
 24
-00:01:32,866 --> 00:01:34,516
-So check the words first.
+00:01:30,707 --> 00:01:33,604
+Only four of twenty kept their full meaning.
 
 25
-00:01:34,526 --> 00:01:36,095
-One letter was missing here.
+00:01:34,066 --> 00:01:35,716
+So check the words first.
 
 26
-00:01:36,105 --> 00:01:38,271
-We fix it, and press Say it.
+00:01:35,726 --> 00:01:37,295
+One letter was missing here.
 
 27
-00:01:39,416 --> 00:01:41,290
-SignFlow: Hello, my name is Fatma.
+00:01:37,305 --> 00:01:39,471
+We fix it, and press Say it.
 
 28
-00:01:41,300 --> 00:01:44,151
-And the other person hears it in the call.
+00:01:40,616 --> 00:01:42,490
+SignFlow: Hello, my name is Fatma.
 
 29
-00:01:44,900 --> 00:01:47,131
-After the call, the report is right there:
+00:01:42,500 --> 00:01:45,351
+And the other person hears it in the call.
 
 30
-00:01:47,141 --> 00:01:49,569
-who signed, who spoke, the long pauses,
+00:01:46,100 --> 00:01:48,331
+After the call, the report is right there:
 
 31
-00:01:49,579 --> 00:01:51,100
-and who got talked over.
+00:01:48,341 --> 00:01:50,769
+who signed, who spoke, the long pauses,
 
 32
-00:01:51,111 --> 00:01:53,416
-Save it as Excel or JSON.
+00:01:50,779 --> 00:01:52,301
+and who got talked over.
 
 33
-00:01:54,533 --> 00:01:56,455
-Second, documents.
+00:01:52,311 --> 00:01:54,616
+Save it as Excel or JSON.
 
 34
-00:01:57,000 --> 00:01:59,126
-Sara's teacher has a course PDF.
+00:01:55,733 --> 00:01:57,655
+Second, documents.
 
 35
-00:01:59,136 --> 00:02:01,355
-They drop it in, pick the part that matters,
+00:01:58,200 --> 00:02:00,326
+Sara's teacher has a course PDF.
 
 36
-00:02:01,365 --> 00:02:03,612
-and get an ASL video.
+00:02:00,336 --> 00:02:02,555
+They drop it in, pick the part that matters,
 
 37
-00:02:05,500 --> 00:02:08,485
-They can save the text and the video as one page.
+00:02:02,565 --> 00:02:04,812
+and get an ASL video.
 
 38
-00:02:08,495 --> 00:02:10,490
-It even plays offline.
+00:02:06,700 --> 00:02:09,685
+They can save the text and the video as one page.
 
 39
-00:02:10,500 --> 00:02:12,886
-Third, AI assistants.
+00:02:09,695 --> 00:02:11,690
+It even plays offline.
 
 40
-00:02:13,633 --> 00:02:18,759
-Through MCP, assistants like Claude can use six SignFlow tools.
+00:02:11,700 --> 00:02:14,086
+Third, AI assistants.
 
 41
-00:02:19,900 --> 00:02:24,330
-Here, the teacher asks Claude to check last term's ASL video.
+00:02:14,833 --> 00:02:19,959
+Through MCP, assistants like Claude can use six SignFlow tools.
 
 42
-00:02:24,700 --> 00:02:26,373
-The page says Tuesday at 3:30.
+00:02:21,100 --> 00:02:25,530
+Here, the teacher asks Claude to check last term's ASL video.
 
 43
-00:02:26,383 --> 00:02:29,990
-The old video says Saturday, 2:30.
+00:02:25,900 --> 00:02:27,573
+The page says Tuesday at 3:30.
 
 44
-00:02:30,000 --> 00:02:32,533
-So Claude makes a new clip, and a page to share,
+00:02:27,583 --> 00:02:31,190
+The old video says Saturday, 2:30.
 
 45
-00:02:32,543 --> 00:02:34,615
-once a signer has checked it.
+00:02:31,200 --> 00:02:33,733
+So Claude makes a new clip, and a page to share,
 
 46
-00:02:35,400 --> 00:02:38,037
-Sign-Speak's IRIS 5 reads the signing,
+00:02:33,743 --> 00:02:35,815
+once a signer has checked it.
 
 47
-00:02:38,047 --> 00:02:40,684
-and powers the avatar and the voice.
+00:02:36,600 --> 00:02:39,237
+Sign-Speak's IRIS 5 reads the signing,
 
 48
-00:02:40,694 --> 00:02:43,034
-We built the toolkit around it.
+00:02:39,247 --> 00:02:41,884
+and powers the avatar and the voice.
 
 49
-00:02:44,000 --> 00:02:46,475
-SignFlow doesn't replace interpreters.
+00:02:41,894 --> 00:02:44,234
+We built the toolkit around it.
 
 50
-00:02:46,485 --> 00:02:49,219
-It's for the moments when nobody is there.
+00:02:45,200 --> 00:02:47,675
+SignFlow doesn't replace interpreters.
 
 51
-00:02:49,966 --> 00:02:53,276
-SignFlow. One extension for your whole browser.
+00:02:47,685 --> 00:02:50,419
+It's for the moments when nobody is there.
 
 52
-00:02:53,286 --> 00:02:54,751
-You speak, it signs.
+00:02:51,166 --> 00:02:54,476
+SignFlow. One extension for your whole browser.
 
 53
-00:02:54,761 --> 00:02:56,532
+00:02:54,486 --> 00:02:55,951
+You speak, it signs.
+
+54
+00:02:55,961 --> 00:02:57,732
 You sign, it speaks.

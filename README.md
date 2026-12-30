@@ -165,7 +165,7 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 
 [![Watch the SignFlow demo](docs/media/demo_poster.jpg)](docs/media/signflow_demo.mp4)
 
-2 min 53 s, with [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a meeting report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run, and the meeting, which is a scripted example. An avatar stands in at the camera.
+2 min 59 s, with [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a call report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run. The call and its report come from our own Google Meet tests, with a person from our team signing. An avatar stands in at the camera when a question is asked in ASL.
 
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T00:46:36.106Z",
+ "at": "2026-12-30T13:21:43.857Z",
  "passed": 8,
  "of": 8,
  "rows": [
@@ -10,7 +10,7 @@
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 6.728
+   "seconds": 6.268
   },
   {
    "trial": "home_phone",
@@ -19,7 +19,7 @@
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 3.561
+   "seconds": 3.613
   },
   {
    "trial": "meeting",
@@ -28,7 +28,7 @@
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 1.729
+   "seconds": 1.987
   },
   {
    "trial": "meeting_phone",
@@ -37,44 +37,44 @@
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 1.777
+   "seconds": 1.862
   },
   {
    "trial": "suite",
    "ok": true,
-   "check_s": 2.41,
+   "check_s": 4.461,
    "console_errors": [],
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 7.105
+   "seconds": 9.848
   },
   {
    "trial": "suite_phone",
    "ok": true,
-   "check_s": 1.266,
+   "check_s": 0.765,
    "console_errors": [],
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 5.797
+   "seconds": 6.059
   },
   {
    "trial": "live",
    "ok": true,
    "fps": "Your camera is giving 22 frames a second. Below 25, quick movements can be missed.",
    "face": [
-    "Head side to side 0.63",
-    "Brows up 0.7",
-    "Brows down 0.29",
-    "Mouth 0.49"
+    "Head side to side 0.67",
+    "Brows up 0.69",
+    "Brows down 0.31",
+    "Mouth 0.48"
    ],
    "spoken_turns": 3,
    "console_errors": [],
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 1,
-   "seconds": 14.498
+   "seconds": 14.532
   },
   {
    "trial": "live_suite",
@@ -83,7 +83,7 @@
    "outside_requests": [],
    "key_leaks": [],
    "library_notes": 0,
-   "seconds": 5.024
+   "seconds": 4.98
   }
  ]
 }

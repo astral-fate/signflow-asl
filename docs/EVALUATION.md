@@ -185,6 +185,8 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **Not covered:** forms inside a frame, pop-up lists, and boxes with no name. SignFlow shows the last two and leaves them to the person. It cannot see forms in a frame.
 - **Not tested:** a person signing real answers into a form.
 
+**Later run of the extension test (E19), 30 December, version 0.7.0, real Sign-Speak, Chrome:** it worked from start to finish with no page errors. The caption came 12.1 s and the signer 20.9 s after the caller began, slower than the earlier runs. The signed line was ready in 1.9 s. A sample clip about bacteria in warmer climates was read as "the virus" in "cold weather", and no word was marked.
+
 ## Signing by Certified Deaf Interpreters (E28)
 
 `experiments/e28_deaf_interpreters/`, results in `results/e28_deaf_interpreters/` (`trials.jsonl`, `scores.jsonl`, `summary.json`), 30 December 2026. 20 recorded clips drawn at random from FLEURS-ASL (Google, CC BY-SA 4.0), four from each of five Certified Deaf Interpreters. Each went once through extension 0.7.0 in Chrome with the real Sign-Speak. The scoring rules were written first.

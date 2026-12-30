@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T22:11:30.243Z",
+ "at": "2026-12-30T13:33:03.866Z",
  "files": 21,
  "read": 21,
  "words_found_pct": {
@@ -31,7 +31,7 @@
    "tables": 2,
    "longest_sentence": 239,
    "first_three": 3,
-   "ms": 318
+   "ms": 352
   },
   {
    "file": "2201.02495_Sign-Language-Video-Retrieval",
@@ -44,7 +44,7 @@
    "tables": 11,
    "longest_sentence": 400,
    "first_three": 3,
-   "ms": 681
+   "ms": 440
   },
   {
    "file": "2203.13291_Searching-for-fingerspelled-c",
@@ -57,7 +57,7 @@
    "tables": 8,
    "longest_sentence": 354,
    "first_three": 3,
-   "ms": 280
+   "ms": 241
   },
   {
    "file": "2303.12793_CiCo-Domain-Aware-Sign-Langua",
@@ -70,7 +70,7 @@
    "tables": 18,
    "longest_sentence": 390,
    "first_three": 3,
-   "ms": 279
+   "ms": 268
   },
   {
    "file": "2304.05934_ASL-Citizen-A-Community-Sourc",
@@ -83,7 +83,7 @@
    "tables": 6,
    "longest_sentence": 367,
    "first_three": 3,
-   "ms": 120
+   "ms": 117
   },
   {
    "file": "2405.19689_Uncertainty-aware-sign-langua",
@@ -96,7 +96,7 @@
    "tables": 14,
    "longest_sentence": 354,
    "first_three": 3,
-   "ms": 251
+   "ms": 271
   },
   {
    "file": "2407.13571_New-Capability-to-Look-Up-an-",
@@ -122,7 +122,7 @@
    "tables": 2,
    "longest_sentence": 373,
    "first_three": 3,
-   "ms": 55
+   "ms": 49
   },
   {
    "file": "2407.16394_SEDS-Semantically-Enhanced-Du",
@@ -135,7 +135,7 @@
    "tables": 9,
    "longest_sentence": 350,
    "first_three": 3,
-   "ms": 272
+   "ms": 234
   },
   {
    "file": "2408.09949_C2RL-Content-and-Context-Repr",
@@ -148,7 +148,7 @@
    "tables": 13,
    "longest_sentence": 387,
    "first_three": 3,
-   "ms": 171
+   "ms": 150
   },
   {
    "file": "2607.09263_Semantic-Hardness-Is-Not-Visu",
@@ -161,7 +161,7 @@
    "tables": 5,
    "longest_sentence": 393,
    "first_three": 3,
-   "ms": 192
+   "ms": 153
   },
   {
    "file": "2607.27826_Sign-Language-Question-Answer",
@@ -174,7 +174,7 @@
    "tables": 26,
    "longest_sentence": 388,
    "first_three": 3,
-   "ms": 436
+   "ms": 312
   },
   {
    "file": "2609.01886_SignMatch-Matching-Dictionary",
@@ -187,7 +187,7 @@
    "tables": 15,
    "longest_sentence": 392,
    "first_three": 3,
-   "ms": 663
+   "ms": 577
   },
   {
    "file": "2609.03695_SignSeek-Learning-Transferabl",
@@ -200,7 +200,7 @@
    "tables": 32,
    "longest_sentence": 394,
    "first_three": 3,
-   "ms": 365
+   "ms": 357
   },
   {
    "file": "2609.03788_A-Reverse-Sign-Language-Dicti",
@@ -213,7 +213,7 @@
    "tables": 1,
    "longest_sentence": 372,
    "first_three": 3,
-   "ms": 87
+   "ms": 62
   },
   {
    "file": "2610.05306_Kinematics-Centric-Continuous",
@@ -226,7 +226,7 @@
    "tables": 9,
    "longest_sentence": 390,
    "first_three": 3,
-   "ms": 309
+   "ms": 203
   },
   {
    "file": "2611.00823_Beyond-Temporal-Overlap-Consu",
@@ -239,7 +239,7 @@
    "tables": 9,
    "longest_sentence": 347,
    "first_three": 3,
-   "ms": 117
+   "ms": 106
   },
   {
    "file": "2611.16621_Studies-on-Sign-Language-Retr",
@@ -252,7 +252,7 @@
    "tables": 19,
    "longest_sentence": 400,
    "first_three": 3,
-   "ms": 188
+   "ms": 141
   },
   {
    "file": "HACKATHON_BRIEF.pdf",
@@ -265,7 +265,7 @@
    "tables": 26,
    "longest_sentence": 351,
    "first_three": 3,
-   "ms": 169
+   "ms": 134
   },
   {
    "file": "Own_Words_Pitch.pdf",
@@ -278,7 +278,7 @@
    "tables": 0,
    "longest_sentence": 89,
    "first_three": 3,
-   "ms": 41
+   "ms": 49
   },
   {
    "file": "course-page.pdf",

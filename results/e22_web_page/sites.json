@@ -1,11 +1,11 @@
 {
- "at": "2026-12-22T22:44:30.896Z",
+ "at": "2026-12-30T13:34:05.511Z",
  "note": "Signing was a stand-in clip. The test copy of the extension could open every site.",
  "rows": [
   {
    "site": "https://en.wikipedia.org/wiki/American_Sign_Language",
    "status": 200,
-   "hands": 270,
+   "hands": 271,
    "marked": "American Sign Language (ASL) is a natural language[5] that serves as the predominant sign language of Deaf communities in the United States ",
    "line": "American Sign Language (ASL) is a natural language that serves as the predominant sign language of Deaf communities in the United States and",
    "signer": true,
@@ -41,7 +41,7 @@
   {
    "site": "https://www.bbc.com/news",
    "status": 200,
-   "hands": 85,
+   "hands": 83,
    "ok": false,
    "why": "page.waitForFunction: Timeout 10000ms exceeded."
   },
