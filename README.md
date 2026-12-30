@@ -4,14 +4,14 @@
 
 **You speak. It signs. You sign. It speaks. A Chrome and Edge extension for American Sign Language (ASL), on the page you already have open.**
 
-<a href="docs/media/signflow_demo.mp4"><img src="docs/media/demo_poster.jpg" alt="A signer signs a paragraph of a web page while the sentence being signed lights up" width="820"></a>
+<a href="https://www.youtube.com/watch?v=ieSVyxMOL0g"><img src="docs/media/demo_poster.jpg" alt="A signer signs a paragraph of a web page while the sentence being signed lights up" width="820"></a>
 
-[![Demo video](https://img.shields.io/badge/Video-2%20min%2053%20s-C2410C)](docs/media/signflow_demo.mp4)
+[![Demo video](https://img.shields.io/badge/YouTube-Demo%20video%2C%202%20min%2059%20s-FF0000)](https://www.youtube.com/watch?v=ieSVyxMOL0g)
 [![Live demo](https://img.shields.io/badge/Live%20demo-Website-0F766E)](https://signflow-delta.vercel.app)
 [![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
 [![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
 [![Built with](https://img.shields.io/badge/Built%20with-Sign--Speak%20IRIS%205-0D9488)](https://sign-speak.com)
-[![Tests](https://img.shields.io/badge/Tests-90%20pass-0F766E)](tests)
+[![Tests](https://img.shields.io/badge/Tests-110%20pass-0F766E)](tests)
 [![License](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
 </div>
@@ -163,9 +163,9 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 
 ## Demo video
 
-[![Watch the SignFlow demo](docs/media/demo_poster.jpg)](docs/media/signflow_demo.mp4)
+[![Watch the SignFlow demo on YouTube](docs/media/demo_poster.jpg)](https://www.youtube.com/watch?v=ieSVyxMOL0g)
 
-2 min 59 s, with [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a call report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run. The call and its report come from our own Google Meet tests, with a person from our team signing. An avatar stands in at the camera when a question is asked in ASL.
+**[Watch on YouTube](https://www.youtube.com/watch?v=ieSVyxMOL0g)**, 2 min 59 s. A smaller copy is in this repository: [video](docs/media/signflow_demo.mp4) and [captions](docs/media/signflow_demo.srt). It has three parts: the browser (web pages, questions in ASL, a call, a call report), documents (PDF to ASL) and AI assistants (the MCP tools). The features are real screen recordings, except the AI assistant part, which replays a saved real run. The call and its report come from our own Google Meet tests, with a person from our team signing. An avatar stands in at the camera when a question is asked in ASL.
 
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.
