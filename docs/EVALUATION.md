@@ -44,7 +44,7 @@ Earlier runs failed while we were building. They are kept in the same file.
 `npm run test:browser` (E17, `results/e17_browser/summary.json`): **8 of 8 pass** in Chrome. Home, meeting and document pages on desktop and phone sizes, plus live meeting and live document flows with a stand-in for Sign-Speak. 0 console errors, 0 requests to other sites, 0 keys found in what the browser received.
 
 ## 3. Do the rules work?
-`npm test`: **101 of 101 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
+`npm test`: **105 of 105 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
 
 ## 4. Live check of the web tools
 E18, one run with the real API, 0.18 credits by our own meter.

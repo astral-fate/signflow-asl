@@ -26,3 +26,12 @@ test("key points: only real line numbers are kept, and bad input, a missing code
   let seen; const ok = await make({ recap: async l => { seen = l; return pickPoints({ main: [1] }, 1); } }); assert.deepEqual((await (await ok(good)).json()).main, [0]); assert.deepEqual(seen, good.lines); for (const b of [{}, { lines: [] }, { lines: [{ text: " " }] }, { lines: [null] }, { lines: Array(401).fill(good.lines[0]) }, { lines: [{ text: "x".repeat(601) }] }]) assert.equal((await ok(b)).status, 400);
   assert.equal((await (await make({ accessCode: "c", recap: async () => ({}) }))(good)).status, 401); assert.equal((await (await make({}))(good)).status, 502);
 });
+import { differ } from "../app/public/details.js";
+test("check: the draft and the final words are compared on days, times, numbers and not", () => {
+  assert.deepEqual(differ("I can not start on March 3", "I can start on March 3."), ["not"]); assert.deepEqual(differ("I don't want that job", "I want that job."), ["not"]);
+  assert.deepEqual(differ("Meet on Tuesday at 3:30", "Meet on Tuesday at 2:30."), ["3:30", "2:30"]); assert.deepEqual(differ("I led a team of five people", "I led a team of 5 people."), []); assert.deepEqual(differ("I never said no to them", "I did not say no to them."), []);
+  assert.deepEqual(differ("See you at three pm Friday", "See you at 3 p.m. Friday."), []); assert.deepEqual(differ("See you at three p.m. Friday", "See you at 3pm Friday."), []);
+});
+test("check: a draft that stopped early does not warn about words it had not reached, and no draft warns about nothing", () => {
+  assert.deepEqual(differ("My name is", "My name is Sara and I can start on Monday."), []); assert.deepEqual(differ("I start Tuesday", "I start Monday, after I finish my old job in the city."), ["Tuesday"]); assert.deepEqual(differ("", "I do not agree."), []);
+});

@@ -3,6 +3,13 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 const RX = new RegExp([`(?<day>\\b(?:${DAYS.join("|")})\\b)`, `(?<time>\\b(?:\\d{1,2}:\\d{2}(?:\\s?[ap]\\.?m\\b\\.?)?|(?:\\d{1,2}|${NUM})\\s?(?:[ap]\\.?m\\b\\.?|o['’]clock)|noon|midnight|today|tonight|tomorrow|yesterday)(?!\\w))`, `(?<number>\\b(?:\\d[\\d,.]*\\d|\\d|${NUM})\\b)`, `(?<not>\\b(?:not|never|no|cannot|without)\\b|\\b\\w+n['’]t\\b)`].join("|"), "gi");
 export { DAYS };
 export function details(text) { return [...text.matchAll(RX)].map(m => { const kind = Object.keys(m.groups).find(k => m.groups[k]); return { kind, text: m[0], at: m.index }; }); }
+// Where the live draft and the final reading of the same signing disagree on a day, time, number or "not". The draft can stop early, so what only the final has counts once the draft is nearly as long.
+const PLAIN = Object.fromEntries("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ").map((w, i) => [w, String(i)]));
+export function differ(draft, final) {
+  const list = t => details(t).map(d => ({ ...d, same: d.kind === "not" ? "not" : d.text.toLowerCase().replace(/[\s.,]/g, "").replace(/^[a-z]+(?=[ap]m$|o['’]clock$)|^[a-z]+$/, w => PLAIN[w] ?? w) })), size = t => (t.match(/\S+/g) || []).length;
+  const a = list(draft), b = list(final), only = (x, y) => x.filter(d => !y.some(o => o.same === d.same)), late = size(draft) < size(final) * .8, out = [...only(a, b), ...(late ? [] : only(b, a))];
+  return [...new Set(out.map(d => d.kind === "not" ? "not" : d.text))];
+}
 // A weekday in the reader's own language; other details stay as written.
 export function dayIn(lang, day) { const i = DAYS.findIndex(d => d.toLowerCase() === day.toLowerCase()); return i < 0 ? day : new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2023, 0, 1 + i))); } // 1 Jan 2023 was a Sunday
 const SKIP = new Set("a an the and or but if is are was were be been am do does did have has had will would can could should may might must i you he she it we they me him her us them my your his its our their this that these those there here to of in on at by for from with as so very too just not no yes don't with up out about than then who what when where why how anyone someone at".split(" "));

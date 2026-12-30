@@ -28,7 +28,7 @@ export function sampler(clip, file) { // `file` is the clip itself: if live read
   const v = Object.assign(document.createElement("video"), { src: clip, muted: true, playsInline: true, preload: "auto" });
   return { file, async open() { await new Promise((ok, no) => { if (v.readyState >= 2) return ok(); v.onloadeddata = ok; v.onerror = no; v.load(); }); const c = Object.assign(document.createElement("canvas"), { width: v.videoWidth, height: v.videoHeight }), x = c.getContext("2d"), s = c.captureStream(30), draw = () => { x.drawImage(v, 0, 0); if (s.active) setTimeout(draw, 33); }; draw(); return s; }, play: () => new Promise(ok => { v.onended = ok; v.currentTime = 0; v.play().catch(ok); }) };
 }
-// Fills `stage` with the camera and its buttons. onText(text, clip) gets the reading; onState(busy) says when the camera is in use, onSign(on) when signing starts and stops.
+// Fills `stage` with the camera and its buttons. onText(text, clip, draft) gets the reading and the last live draft of it; onState(busy) says when the camera is in use, onSign(on) when signing starts and stops.
 // `source` replaces the webcam with { open(): stream, play(): promise } for a sample signer. prepare() opens the camera and the reader early, so signing can start at once.
 export function signer(stage, { label, onText, onState = () => {}, onSign = () => {}, seconds = 45, source }) {
   stage.classList.add("stage"); stage.innerHTML = `<video muted playsinline></video><p class="cue" role="status" aria-live="polite"></p><div class="controls"><button type="button" class="main go"></button><button type="button" class="main done" hidden>Done signing</button><button type="button" class="stop" hidden>Cancel</button></div>`;
@@ -47,7 +47,7 @@ export function signer(stage, { label, onText, onState = () => {}, onSign = () =
     if (!alive()) { w?.link?.live.close(); return halt(s.stream); }
     show(s.stream); cue("Get ready…"); s.rec = source?.file ? { start() {}, stop: async () => source.file } : recorder(s.stream, seconds); if (w?.link?.dead) w.link.live.close();
     const c = s.link = w?.link && !w.link.dead ? w.link : connect(s.stream), l = c.live; s.isLive = await c.ready && !c.dead;
-    if (!alive()) return; if (!s.isLive) l.close(); else l.addEventListener("slr.transcript.delta", e => alive() && !s.stopped && cue(tidy(e.detail.text)));
+    if (!alive()) return; if (!s.isLive) l.close(); else l.addEventListener("slr.transcript.delta", e => alive() && !s.stopped && cue(tidy(e.detail.text))); l.addEventListener("slr.transcript.delta", e => { if (e.detail.text) s.draft = e.detail.text; }); // drafts can still arrive after "Done"
     s.rec.start(); if (s.isLive) l.send("slr.start"); cue("Sign now"); stage.classList.add("on"); onSign(true); done.hidden = false; done.focus({ preventScroll: true }); s.timer = setTimeout(finish, seconds * 1000);
     if (source) source.play().then(() => sleep(400)).then(() => alive() && finish());
   }
@@ -55,7 +55,7 @@ export function signer(stage, { label, onText, onState = () => {}, onSign = () =
     const s = session; if (!s || s.stopped) return; s.stopped = true; const alive = () => session === s; clearTimeout(s.timer); done.hidden = true; stage.classList.remove("on"); onSign(false); cue("Reading your signing…"); if (s.isLive) s.link.live.send("slr.stop");
     const clip = await s.rec.stop(); let text = s.isLive ? await Promise.race([s.link.final, sleep(10_000).then(() => null)]) : null; if (!alive()) return;
     try { if (text === null) { s.link.live.close(); halt(s.stream); cue("Reading your recording. This takes about 20 seconds…"); text = await readFile(clip, alive); } } catch (e) { if (alive()) quit(e.message); return; }
-    if (!alive()) return; if (!text?.trim()) return quit("We could not read that. Try again with your hands and face in view."); end(); cue(""); onText(text.trim(), clip);
+    if (!alive()) return; if (!text?.trim()) return quit("We could not read that. Try again with your hands and face in view."); end(); cue(""); onText(text.trim(), clip, tidy(s.draft) === s.draft ? s.draft : "");
   }
   go.onclick = start; done.onclick = finish; stop.onclick = () => quit(""); addEventListener("pagehide", end); return { end, cue, prepare };
 }

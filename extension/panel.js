@@ -1,5 +1,5 @@
 // The side panel. Web page: press a paragraph to see it signed, or ask a question and get the page's own sentences back. Speech to sign: tab sound -> sentences -> text -> signer on the page. Sign to speech: camera -> text -> the person checks it -> voice in the call.
-import { api } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js";
+import { api } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { differ } from "./details.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js";
 const $ = q => document.querySelector(q), SERVER = globalThis.SIGNFLOW_SERVER, sleep = ms => new Promise(r => setTimeout(r, ms)), store = chrome.storage.session, show = (q, on) => $(q).hidden = !on;
 const post = (path, o) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
 const fixed = +new URLSearchParams(location.search).get("tab"), target = async () => fixed || (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id; let hearing = null, mouth, asker, home;
@@ -11,7 +11,7 @@ async function open() {
   if (!(await chrome.storage.local.get("agreed2")).agreed2) { show("#hello", true); return; } show("#hello", false);
   sessionStorage.code ||= (await store.get("code")).code || ""; if (!sessionStorage.code) delete sessionStorage.code;
   try { const h = await (await api("/health")).json(); if (h.mode !== "live") throw new Error("Translation is switched off right now. Please try again later."); if (h.access_code) await post("/access", {}); } catch (e) { if (e.code !== "access_code") { oops(e instanceof TypeError ? new Error("SignFlow can’t be reached. Check your connection and open the panel again.") : e); return; } show("#gate", true); return $("#code").focus(); }
-  oops(); show("#gate", false); show("#work", true); mouth ??= signer($("#stage"), { label: "Start signing", onSign: signing("me"), onText: ready }); asker ??= signer($("#askStage"), { label: "Ask in ASL", onText: t => { $("#q").value = t; $("#q").focus(); $("#answer").textContent = "Is this what you asked? Fix it if you need to, then find the answer."; } }); asked();
+  oops(); show("#gate", false); show("#work", true); mouth ??= signer($("#stage"), { label: "Start signing", onState: on => on && greeting()?.catch(() => {}), onSign: on => { signing("me")(on); if (on) announce(); }, onText: ready }); asker ??= signer($("#askStage"), { label: "Ask in ASL", onText: t => { $("#q").value = t; $("#q").focus(); $("#answer").textContent = "Is this what you asked? Fix it if you need to, then find the answer."; } }); asked();
 }
 $("#agree").onclick = async () => { await chrome.storage.local.set({ agreed2: true }); open(); };
 $("#gate").onsubmit = async e => { e.preventDefault(); sessionStorage.code = $("#code").value.trim(); try { await post("/access", {}); await store.set({ code: sessionStorage.code }); open(); } catch (x) { delete sessionStorage.code; $("#gate .err").textContent = x.message; } };
@@ -118,6 +118,10 @@ store.onChanged.addListener(c => c.ask?.newValue && asked());
 
 // A sample voice, for trying this without a call: a recorded sentence goes through the same listening and signing. It plays here in the panel, so it works on any page, and it stays out of the meeting report.
 const SAID = { 1: "Thanks for joining me today. What is your name, and what do you do now?", 2: "Tell me about a project you led. How many people were on the team, and how long did it take?", 3: "Tell me about a hard problem at work. What did you do?", 4: "When can you start? Is there anything you do not want in your next job?" }; const signs1h = new Map(); let trying = 0, sound;
+async function clipOf(text) { // the same sentence is not made twice while its clip still works
+  let clip = signs1h.get(text); if (!clip || Date.now() - clip.at > 3_000_000) { clip = { at: Date.now(), url: SERVER + (await (await post("/suite/generate", { text })).json()).videoUrl }; signs1h.set(text, clip); }
+  const made = await fetch(clip.url); if (!made.ok) { signs1h.delete(text); throw new Error("That sentence could not be signed. Please try again."); } await made.arrayBuffer(); return clip.url;
+}
 function quiet() { trying++; sound?.pause(); sound = null; $("#vsign").pause(); $("#vsign").removeAttribute("src"); show("#vsign", false); show("#vout", false); $("#vstate").textContent = ""; $("#tryVoice").disabled = false; }
 $("#voices").onsubmit = async e => {
   e.preventDefault(); quiet(); oops(); const mine = trying, id = $("#spoken").value, live = () => mine === trying, step = t => { if (live()) $("#vstate").textContent = t; }; $("#tryVoice").disabled = true;
@@ -126,16 +130,34 @@ $("#voices").onsubmit = async e => {
     const url = URL.createObjectURL(file); sound = new Audio(url); sound.onended = () => URL.revokeObjectURL(url); sound.play().catch(() => {});
     const job = await (await api("/listen", { method: "POST", headers: { "Content-Type": "audio/mpeg" }, body: file })).json(); let text; for (;;) { await sleep(500); if (!live()) return; const a = await (await api("/listen/" + job.id)).json(); if (a.done) { text = a.text?.trim(); break; } } if (!live()) return;
     if (!text) throw new Error("No words were heard. Please try again."); $("#vheard").textContent = text; $("#vmeant").textContent = SAID[id]; show("#vout", true); step("Making the signs. This takes about 10 seconds…");
-    let clip = signs1h.get(text); if (!clip || Date.now() - clip.at > 3_000_000) { clip = { at: Date.now(), url: SERVER + (await (await post("/suite/generate", { text })).json()).videoUrl }; signs1h.set(text, clip); } // the same sentence is not made twice while its clip still works
-    const made = await fetch(clip.url); if (!made.ok) { signs1h.delete(text); throw new Error("That sentence could not be signed. Please try again."); } await made.arrayBuffer(); if (!live()) return;
-    const v = $("#vsign"); v.onplaying = () => step("Signing"); v.onended = () => step("Done. Pick another, or play it again."); v.onerror = () => { if (live() && v.src) { step(""); oops(new Error("That sentence could not be signed. Please try again.")); } }; v.src = clip.url; show("#vsign", true); await v.play().catch(() => step("Ready. Press play to see it signed."));
+    const url2 = await clipOf(text); if (!live()) return;
+    const v = $("#vsign"); v.onplaying = () => step("Signing"); v.onended = () => step("Done. Pick another, or play it again."); v.onerror = () => { if (live() && v.src) { step(""); oops(new Error("That sentence could not be signed. Please try again.")); } }; v.src = url2; show("#vsign", true); await v.play().catch(() => step("Ready. Press play to see it signed."));
   } catch (x) { if (live()) { step(""); oops(x); } } if (live()) $("#tryVoice").disabled = false;
 };
 
 // ---- sign to speech
 const looks = () => $("#look").replaceChildren(...[...new Set(risky($("#mine").value).map(d => d.text))].map(w => Object.assign(document.createElement("li"), { className: "chip look", textContent: "Check: " + w })));
-function ready(text) { if (signed) signed.read = text; $("#mine").value = text; looks(); show("#check", true); $("#said").textContent = ""; $("#mine").focus(); } $("#mine").oninput = looks;
-$("#again").onclick = () => { show("#check", false); (sample ? $("#try") : $("#stage .go")).click(); };
+export function ready(text, clip, draft = "") {
+  if (signed) signed.read = text; $("#mine").value = text; looks(); unsee(); const words = differ(draft, text); show("#two", words.length); $("#two p").textContent = words.length ? "Check: " + words.join(", ") : ""; $("#two q").textContent = draft;
+  show("#check", true); $("#said").textContent = ""; $("#mine").focus();
+} $("#mine").oninput = () => { looks(); unsee(); };
+// Shows the words in ASL before anyone hears them, so checking does not depend on reading English.
+let seeing = 0; function unsee() { seeing++; const v = $("#mirror"); v.pause(); v.removeAttribute("src"); show("#mirror", false); $("#seen").textContent = ""; $("#see").disabled = false; }
+$("#see").onclick = async () => {
+  const text = $("#mine").value.trim(); if (!text) return $("#mine").focus(); unsee(); oops(); const mine = seeing, live = () => mine === seeing; $("#see").disabled = true; $("#seen").textContent = "Making the signs. This takes about 10 seconds…";
+  try { const url = await clipOf(text); if (!live()) return; const v = $("#mirror"); v.onplaying = () => live() && ($("#seen").textContent = "The avatar can make mistakes too. If it looks wrong, fix the words or sign again."); v.onerror = () => { if (live() && v.src) { unsee(); oops(new Error("That could not be signed. Please try again.")); } }; v.src = url; show("#mirror", true); await v.play().catch(() => {}); } catch (e) { if (live()) { unsee(); oops(e); } }
+  if (live()) $("#see").disabled = false;
+};
+// If the person asked for it, the call hears that they have started signing, so people wait. It says nothing about what is being signed.
+let hello = {}, toldAt = -1e9; const line1 = () => `${$("#name").value.trim() || "Someone"} is signing. One moment, please.`;
+function greeting() { if (!$("#announce").checked) return null; const text = line1(); if (hello.text !== text) { const h = hello = { text }; h.sound = post("/voice", { text }).then(r => r.arrayBuffer()); h.sound.catch(() => { if (hello === h) hello = {}; }); } return hello.sound; }
+async function announce() {
+  const sound = greeting(), told = t => $("#told").textContent = t; if (!sound) return told(""); if (performance.now() - toldAt < 60_000) return; told(""); const text = line1(); // signing the same answer again does not repeat it
+  try { const r = await Promise.race([chrome.tabs.sendMessage(await target(), { say: base64(await sound) }).catch(() => null), sleep(1500)]); if (r?.heard && !r.muted) toldAt = performance.now(); told(r?.muted ? "You are muted, so the call was not told that you are signing." : r?.heard ? `✓ The call heard: “${text}”` : "No call was found, so nobody was told that you are signing."); } catch { told("The call could not be told that you are signing. You can keep signing."); }
+}
+const names = () => { show("#who", $("#announce").checked); $("#hears").textContent = line1(); }; $("#turn").onsubmit = e => e.preventDefault();
+chrome.storage.local.get(["announce", "name"]).then(o => { $("#announce").checked = o.announce === true; $("#name").value = o.name || ""; names(); }); $("#announce").onchange = $("#name").oninput = () => { names(); $("#told").textContent = ""; chrome.storage.local.set({ announce: $("#announce").checked, name: $("#name").value.trim() }); };
+$("#again").onclick = () => { unsee(); show("#check", false); (sample ? $("#try") : $("#stage .go")).click(); };
 // A sample signer, for anyone without a camera or without ASL: a recorded person takes the webcam's place and goes through the same live reader. The dataset's own sentence is shown beside the result.
 const MEANT = { 943: "Volunteering while travelling is a great way to make a difference but it’s not just about giving.", 672: "Thus, a backcountry permit for any start date in May becomes available on 1 Jan.", 864: "Also, in warmer climates bacteria both grow more quickly and survive longer outside the body." }; let sample;
 function camera() { sample?.end(); sample = null; $("#sampleStage").replaceChildren(); show("#sampleStage", false); show("#stage", true); show("#meant", false); $("#try").disabled = false; }
@@ -143,7 +165,7 @@ $("#samples").onsubmit = async e => {
   e.preventDefault(); const id = $("#sample").value; mouth?.end(); camera(); oops(); show("#check", false); $("#said").textContent = ""; $("#try").disabled = true;
   try {
     const r = await fetch(`${SERVER}/samples/${id}.mp4`); if (!r.ok) throw new Error("The sample did not load. Please try again."); const file = await r.blob(), url = URL.createObjectURL(file); show("#stage", false); show("#sampleStage", true);
-    sample = signer($("#sampleStage"), { label: "Play it again", source: sampler(url, file), onSign: signing("sample"), onState: on => { $("#try").disabled = on; }, onText: t => { ready(t); $("#meant p").textContent = MEANT[id]; show("#meant", true); } }); $("#sampleStage .go").click();
+    sample = signer($("#sampleStage"), { label: "Play it again", source: sampler(url, file), onSign: signing("sample"), onState: on => { $("#try").disabled = on; }, onText: (t, clip, draft) => { ready(t, clip, draft); $("#meant p").textContent = MEANT[id]; show("#meant", true); } }); $("#sampleStage .go").click();
   } catch (x) { camera(); oops(x); }
 };
 chrome.storage.local.get("listen").then(o => $("#listen").checked = o.listen !== false); $("#listen").onchange = () => chrome.storage.local.set({ listen: $("#listen").checked });
@@ -160,8 +182,8 @@ $("#check").onsubmit = async e => {
   try {
     const sound = await (await post("/voice", { text })).arrayBuffer(), here = await ctx.decodeAudioData(sound.slice(0)); await ctx.resume(); const r = await Promise.race([chrome.tabs.sendMessage(await target(), { say: base64(sound) }).catch(() => null), sleep(1500)]);
     if (r?.muted) throw new Error("You are muted in your call, so nobody heard that. Unmute, then press “Say it” again.");
-    if (signed) note({ who: signed.who, start: signed.start, end: signed.end, text, corrected: text !== signed.read, heard: Boolean(r?.heard) }); show("#check", false); if (await speak(ctx, here, r?.heard ? "Speaking in your call…" : "Speaking on this computer only…", text, !r?.heard || $("#listen").checked)) $("#said").textContent = r?.heard ? `✓ Said in your call: “${text}”` : `Played on this computer only: “${text}”. To say it in a call, join with your microphone on. Already in one? Refresh the call page, join again and try once more.`;
+    if (signed) note({ who: signed.who, start: signed.start, end: signed.end, text, corrected: text !== signed.read, heard: Boolean(r?.heard) }); unsee(); toldAt = -1e9; show("#check", false); if (await speak(ctx, here, r?.heard ? "Speaking in your call…" : "Speaking on this computer only…", text, !r?.heard || $("#listen").checked)) $("#said").textContent = r?.heard ? `✓ Said in your call: “${text}”` : `Played on this computer only: “${text}”. To say it in a call, join with your microphone on. Already in one? Refresh the call page, join again and try once more.`;
   } catch (x) { oops(x); } ctx.close(); b.disabled = false; b.textContent = "Say it";
 };
-$("#wipe").onclick = () => { stop(true); quiet(); signed = null; forget(); halt(); hush(); mouth?.end(); camera(); asker?.end(); $("#q").value = ""; $("#answer").replaceChildren(); $("#lines").replaceChildren(); $("#mine").value = ""; show("#check", false); $("#said").textContent = ""; $("#state").textContent = "Cleared"; oops(); tell("clear"); };
+$("#wipe").onclick = () => { stop(true); quiet(); signed = null; forget(); halt(); hush(); mouth?.end(); camera(); asker?.end(); $("#q").value = ""; $("#answer").replaceChildren(); $("#lines").replaceChildren(); $("#mine").value = ""; $("#told").textContent = ""; unsee(); show("#check", false); $("#said").textContent = ""; $("#state").textContent = "Cleared"; oops(); tell("clear"); };
 addEventListener("pagehide", () => stop(true)); draw(); open();
