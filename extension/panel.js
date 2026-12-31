@@ -1,5 +1,5 @@
 // The side panel. Web page: press a paragraph to see it signed, or ask a question and get the page's own sentences back. Speech to sign: tab sound -> sentences -> text -> signer on the page. Sign to speech: camera -> text -> the person checks it -> voice in the call.
-import { api } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { differ } from "./details.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js"; import { filler } from "./fill.js";
+import { api, Live } from "./live.js"; import { signer, sampler } from "./sign.js"; import { rms } from "./voice.js"; import { risky } from "./risky.js"; import { differ } from "./details.js"; import { sentences, base64 } from "./cut.js"; import { parts } from "./parts.js"; import { describe } from "./voice.js"; import { analyzeAudioTurn } from "./intel.js"; import { build, signs, sheets, json, clock, pointed, POINTS, NOTES } from "./report.js"; import { xlsx } from "./xlsx.js"; import { filler } from "./fill.js";
 const $ = q => document.querySelector(q), SERVER = globalThis.SIGNFLOW_SERVER, sleep = ms => new Promise(r => setTimeout(r, ms)), store = chrome.storage.session, show = (q, on) => $(q).hidden = !on;
 const post = (path, o) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
 const fixed = +new URLSearchParams(location.search).get("tab"), target = async () => fixed || (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id; let hearing = null, mouth, asker, home;
@@ -99,20 +99,49 @@ async function hear(blob, run, when) {
   const { id } = await (await api("/listen", { method: "POST", headers: { "Content-Type": "audio/webm" }, body: blob })).json();
   for (;;) { await sleep(500); if (run.over) return; const r = await (await api("/listen/" + id)).json(); if (!r.done) continue; const text = r.text?.trim(); if (run.over) return; if (!text) { tell("wait", { text: "" }); return doing(run, hearing ? "Listening" : "Stopped"); } line(text); note({ who: "call", ...when, text }); tell("caption", { text }); doing(run, hearing ? "Listening" : "Stopped"); signLine(text, run); return; } // also after Stop: what was already said still gets signed
 }
+// Live: one call hears the tab and signs it as people talk. A call lasts a minute or two, so the next one is opened before it ends.
+async function connect(run, later) {
+  const l = new Live(); l.mic = run.stream.getAudioTracks()[0].clone(); l.mic.enabled = !later; l.left = 0; l.when = {}; l.turn = Promise.resolve(); const on = (t, f) => l.addEventListener(t, e => f(e.detail || {}));
+  const ready = new Promise((ok, no) => { on("session.admitted", ok); on("picture", s => l.picture = s); for (const t of ["failed", "session.ended"]) on(t, () => { no(new Error("ended")); lost(run, l); }); on("error", e => { if (e.fatal || e.error?.fatal) { no(new Error("ended")); lost(run, l); } }); setTimeout(no, 9000, new Error("busy")); }); ready.catch(() => {});
+  on("asr.transcript.delta", e => { if (run.over || !e.text?.trim()) return; run.heard = true; l.when[e.item_id] ??= now() - 1; tell("words", { text: e.text }); doing(run, "Listening"); });
+  on("asr.transcript.done", e => { const text = e.text?.trim(), start = l.when[e.item_id] ?? now() - 2; delete l.when[e.item_id]; if (run.over || !text) return; line(text); note({ who: "call", start, end: now(), text }); tell("words", { text }); if ($("#avatar").checked) { l.left++; l.turn = l.turn.then(() => l.send("slg.render", { text })); } });
+  on("slg.render.done", () => { l.left = Math.max(0, l.left - 1); l.calm = performance.now(); });
+  try { await l.open(new MediaStream([l.mic]), { hear: true }); await ready; if (run.over || hearing !== run) throw new Error("stopped"); } catch (e) { finish(l); throw e; } return l;
+}
+async function hand(l) { // hands the avatar to the signer on the page
+  if (!l.picture || !$("#avatar").checked) return; const pc = new RTCPeerConnection(); l.beam = pc; l.picture.getTracks().forEach(t => pc.addTrack(t, l.picture)); await pc.setLocalDescription(await pc.createOffer());
+  await new Promise(ok => { const done = () => pc.iceGatheringState === "complete" && ok(); pc.onicegatheringstatechange = done; done(); setTimeout(ok, 1500); }); const sdp = await chrome.runtime.sendMessage({ signer: "live", tab: home, sdp: pc.localDescription.sdp }).catch(() => null); if (!sdp) throw new Error("no signer"); await pc.setRemoteDescription({ type: "answer", sdp });
+}
+const drained = async (l, most) => { const end = performance.now() + most; while (performance.now() < end && !l.closed && l.left > 0) await sleep(200); if (!l.closed && l.calm) await sleep(700); };
+const finish = l => { l.done = true; l.mic.stop(); l.close(); l.beam?.close(); };
+async function live(run) {
+  const l = run.live = await connect(run); await hand(l); if (l.done || l.closed) throw new Error("ended");
+  const again = () => run.renew = setTimeout(async () => { if (hearing !== run) return; const old = run.live; try { const n = await connect(run, true), wait = performance.now() + 5000; while (Object.keys(old.when).length && !old.closed && performance.now() < wait) await sleep(100); // swap between two sentences
+    n.mic.enabled = true; old.mic.enabled = false; n.turn = sleep(1500).then(() => drained(old, 9000)).then(() => { old.done = true; return hand(n); }).then(() => finish(old)); run.live = n; again(); n.turn.catch(() => lost(run, n)); } catch { finish(old); if (hearing === run) clips(run); } }, Math.max(20, l.seconds - 14) * 1000); again();
+}
+function lost(run, l) { if (l.done || run.live !== l) return; finish(l); clearTimeout(run.renew); if (hearing === run) { tell("off"); clips(run); } } // the slower way takes over
 async function start() {
   oops(); $("#hear").disabled = true; const run = {};
   try {
     home = await target(); if ($("#avatar").checked) await overlay().catch(oops); const id = await chrome.tabCapture.getMediaStreamId({ targetTabId: home }); // asked for last, because it expires within seconds; captions still work if the signer cannot open
     run.stream = await navigator.mediaDevices.getUserMedia({ audio: { mandatory: { chromeMediaSource: "tab", chromeMediaSourceId: id } } }); run.ctx = new AudioContext(); await run.ctx.resume();
     const src = run.ctx.createMediaStreamSource(run.stream), an = run.ctx.createAnalyser(), buf = new Float32Array(an.fftSize = 1024); src.connect(an); src.connect(run.ctx.destination); // capturing a tab mutes it, so play it back
+    hearing = run; run.at = performance.now(); run.levels = []; run.an = an; run.buf = buf; $("#state").textContent = "Connecting…"; $("#hear").textContent = "Stop translating"; $("#hear").classList.add("on"); $("#hear").disabled = false; run.stream.getAudioTracks()[0].onended = () => stop();
+    try { await live(run); if (hearing !== run) return finish(run.live); $("#state").textContent = "Listening"; tell("wait", { text: "" }); run.timer = setInterval(() => { if (!run.heard && performance.now() - run.at > 14_000) $("#state").textContent = QUIET; }, 1000); }
+    catch (e) { if (hearing !== run) return; if (run.live) finish(run.live); run.live = null; if (["limit", "access_code"].includes(e.code)) { stop(true); throw e; } tell("off"); clips(run); }
+  } catch (e) { if (hearing === run) stop(true); run.stream?.getTracks().forEach(t => t.stop()); oops(e); } $("#hear").disabled = false;
+}
+const QUIET = "No speech from this tab yet. SignFlow hears the other people on the call, not your own microphone.";
+// The slower way, for when no live call is free: each sentence is written down, then made into a clip.
+function clips(run) {
+    clearInterval(run.timer); clearTimeout(run.renew); run.live = null; const { an, buf } = run; run.levels = [];
     let rec, parts; const roll = () => { parts = []; const mine = parts; rec = new MediaRecorder(run.stream, { mimeType: "audio/webm;codecs=opus" }); rec.ondataavailable = e => mine.push(e.data); rec.start(); return rec; }; roll();
-    const cut = sentences(); hearing = run; run.at = performance.now(); run.levels = []; let order = Promise.resolve();
-    run.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const level = rms(buf); run.levels.push({ t: now(), level }); const what = cut(performance.now() / 1000, level); if (what === "send") { run.heard = true; tell("wait", { text: "Heard you. Writing it down…" }); doing(run, "Heard you. Writing it down…"); } else if (!run.heard && performance.now() - run.at > 10_000) $("#state").textContent = "No speech from this tab yet. SignFlow hears the other people on the call, not your own microphone."; if (!what) return; const old = rec, mine = parts, heard = run.levels.splice(0), v = describe(heard), when = { start: v?.start ?? heard[0].t, end: v?.end ?? heard.at(-1).t }; old.onstop = () => { if (what !== "send") return; const blob = new Blob(mine, { type: "audio/webm" }); order = order.then(() => !run.over && hear(blob, run, when)).catch(e => { if (run.over) return; note({ who: "call", ...when, text: "" }); tell("wait", { text: "" }); doing(run, hearing ? "Listening" : "Stopped"); oops(e); if (["limit", "access_code"].includes(e.code)) stop(true); }); }; old.stop(); roll(); }, 50);
-    run.stream.getAudioTracks()[0].onended = () => stop(); run.stopRec = () => rec.state !== "inactive" && rec.stop(); $("#state").textContent = "Listening"; $("#hear").textContent = "Stop translating"; $("#hear").classList.add("on");
-  } catch (e) { run.stream?.getTracks().forEach(t => t.stop()); oops(e); } $("#hear").disabled = false;
+    const cut = sentences(); let order = Promise.resolve();
+    run.timer = setInterval(() => { an.getFloatTimeDomainData(buf); const level = rms(buf); run.levels.push({ t: now(), level }); const what = cut(performance.now() / 1000, level); if (what === "send") { run.heard = true; tell("wait", { text: "Heard you. Writing it down…" }); doing(run, "Heard you. Writing it down…"); } else if (!run.heard && performance.now() - run.at > 10_000) $("#state").textContent = QUIET; if (!what) return; const old = rec, mine = parts, heard = run.levels.splice(0), v = describe(heard), when = { start: v?.start ?? heard[0].t, end: v?.end ?? heard.at(-1).t }; old.onstop = () => { if (what !== "send") return; const blob = new Blob(mine, { type: "audio/webm" }); order = order.then(() => !run.over && hear(blob, run, when)).catch(e => { if (run.over) return; note({ who: "call", ...when, text: "" }); tell("wait", { text: "" }); doing(run, hearing ? "Listening" : "Stopped"); oops(e); if (["limit", "access_code"].includes(e.code)) stop(true); }); }; old.stop(); roll(); }, 50);
+    run.stopRec = () => rec.state !== "inactive" && rec.stop(); $("#state").textContent = "Listening";
 }
 function stop(now) { const r = hearing; if (now) (r || last || {}).over = true; if (!r) return; last = r; // sentences already on their way still reach the report, unless told to drop them
-  hearing = null; clearInterval(r.timer); r.stopRec(); r.stream.getTracks().forEach(t => t.stop()); r.ctx.close(); $("#hear").textContent = "Start translating this tab"; $("#hear").classList.remove("on"); $("#state").textContent = "Stopped"; if (now) tell("clear"); }
+  hearing = null; clearInterval(r.timer); clearTimeout(r.renew); r.stopRec?.(); const l = r.live; if (l) { if (now) { finish(l); tell("off"); } else sleep(1500).then(() => drained(l, 30_000)).then(() => { finish(l); if (!hearing) tell("off"); }); } r.stream.getTracks().forEach(t => t.stop()); r.ctx.close(); $("#hear").textContent = "Start translating this tab"; $("#hear").classList.remove("on"); $("#state").textContent = "Stopped"; if (now) tell("clear"); }
 $("#hear").onclick = () => hearing ? stop() : start(); let last;
 async function asked() { const { ask } = await store.get("ask"); if (!ask || $("#work").hidden || Date.now() - ask.at > 60_000) return; await store.remove("ask"); pick(0); await play(parts(ask.text)); }
 store.onChanged.addListener(c => c.ask?.newValue && asked());

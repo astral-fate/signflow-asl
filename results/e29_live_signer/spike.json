@@ -1,0 +1,2267 @@
+{
+ "when": "2026-12-31T23:23:54.633Z",
+ "size": [
+  688,
+  512
+ ],
+ "log": [
+  {
+   "at": 7.29,
+   "type": "answer",
+   "status": 201
+  },
+  {
+   "at": 7.3,
+   "type": "video track"
+  },
+  {
+   "at": 7.3,
+   "type": "recording"
+  },
+  {
+   "at": 8.22,
+   "type": "session.created",
+   "client_event_id": null,
+   "event_id": "evt_55384a5eb6ab4e79b9154e5bf60ba1aa",
+   "session": {
+    "config": {
+     "asr": {
+      "model": "asr.1"
+     },
+     "modalities": [
+      "asr",
+      "slg"
+     ],
+     "slg": {
+      "model": "slg.3.md"
+     }
+    },
+    "created_at": 1798759390,
+    "expires_at": null,
+    "id": "call_b96246d496d348909db1970b794988d6",
+    "object": "realtime.session",
+    "status": "waiting"
+   }
+  },
+  {
+   "at": 8.22,
+   "type": "session.admitted",
+   "client_event_id": null,
+   "event_id": "evt_937fac1404e140b884cfcd15e011f3a1",
+   "session": {
+    "config": {
+     "asr": {
+      "model": "asr.1"
+     },
+     "modalities": [
+      "asr",
+      "slg"
+     ],
+     "slg": {
+      "model": "slg.3.md"
+     }
+    },
+    "created_at": 1798759390,
+    "expires_at": null,
+    "id": "call_b96246d496d348909db1970b794988d6",
+    "object": "realtime.session",
+    "status": "active"
+   }
+  },
+  {
+   "at": 8.22,
+   "type": "speech starts",
+   "seconds": 23.50172335600907
+  },
+  {
+   "at": 10.11,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_455a9d77688f47c0ba5e12543b062582",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.08,
+     "id": "seg_e5b7d8d4ab4f4d6f9548ec6d46473e42",
+     "start": 1.02,
+     "text": "On"
+    }
+   ],
+   "text": "On"
+  },
+  {
+   "at": 10.24,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_9739c05cc93a4335803170fcdf5c1a29",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.2,
+     "id": "seg_580e369e5fe4450bbd308efbeca95340",
+     "start": 1.02,
+     "text": "On a"
+    }
+   ],
+   "text": "On a"
+  },
+  {
+   "at": 10.47,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_5e81b5986db04749937638a15e974b9e",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.38,
+     "id": "seg_31bd94c1d2c04905953daeefd9f41743",
+     "start": 1.02,
+     "text": "On a web"
+    }
+   ],
+   "text": "On a web"
+  },
+  {
+   "at": 10.72,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_f70fa7e210a1422dbae399af8b9e8e79",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.62,
+     "id": "seg_2248fe5ed4f844d7a94f0159613ca291",
+     "start": 1.02,
+     "text": "On a web pag"
+    }
+   ],
+   "text": "On a web pag"
+  },
+  {
+   "at": 10.83,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_892008d346ab4dcfaef722bfe6b72726",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.74,
+     "id": "seg_2de1418f96394607905f7a426cdca2d9",
+     "start": 1.02,
+     "text": "On a web page,"
+    }
+   ],
+   "text": "On a web page,"
+  },
+  {
+   "at": 11.06,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_53ab3ebc35c148128730e1246fd791be",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 1.98,
+     "id": "seg_37a1a60fc8504405bff31f6dacd8474a",
+     "start": 1.02,
+     "text": "On a web page, Sar"
+    }
+   ],
+   "text": "On a web page, Sar"
+  },
+  {
+   "at": 11.19,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_4e5bc4d98eb94e2b9f1a0877bde6cdba",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.16,
+     "id": "seg_af559d294a4a42ef8bba88a079d12afb",
+     "start": 1.02,
+     "text": "On a web page, Sarah"
+    }
+   ],
+   "text": "On a web page, Sarah"
+  },
+  {
+   "at": 11.31,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_599ec4609de54b388b566c10388a1f1c",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.22,
+     "id": "seg_f0aed48ac2694bdea711f2b1dd6a4490",
+     "start": 1.02,
+     "text": "On a web page, Sarah cl"
+    }
+   ],
+   "text": "On a web page, Sarah cl"
+  },
+  {
+   "at": 11.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_95f6a447c7d04022a32b3f7ac39783d2",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.4,
+     "id": "seg_7678a31d2e63414b8999e8510e90c129",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks"
+    }
+   ],
+   "text": "On a web page, Sarah clicks"
+  },
+  {
+   "at": 11.56,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_8aab43938fbe43f5a4674ec0a7c911ee",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.52,
+     "id": "seg_c03c5079435948fe910c23fdb3cd446e",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a"
+  },
+  {
+   "at": 11.66,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_1b019a2bafdf419f94692b4d35135b20",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.64,
+     "id": "seg_0f466416e7a940bf8ec7464a7b933228",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a par"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a par"
+  },
+  {
+   "at": 11.79,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_592c272570324f95baff3efb97ae1521",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.76,
+     "id": "seg_d73922c90090473399d8cba5f1bc1b3f",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a parag"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a parag"
+  },
+  {
+   "at": 11.93,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_0982daed442c4e279aba67b923040bb1",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 2.88,
+     "id": "seg_f8ab6563c6c1457aa0c6808258dd53cf",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph"
+  },
+  {
+   "at": 12.15,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_c8a969e0a1c34ea3bfaed094498fc825",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.12,
+     "id": "seg_799d8866c84e4f36badbb4dce34ac416",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and"
+  },
+  {
+   "at": 12.39,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_f1df3ba3f4414dd7a1b3603229e5a0fe",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.3,
+     "id": "seg_54d786bb7b34443695d96dc468a8d8e8",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it"
+  },
+  {
+   "at": 12.51,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_3c63d15b8d854a1ea71cd1e8022dc7e0",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.42,
+     "id": "seg_76042c4a39b040c89dd540c97fa3741e",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it's"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it's"
+  },
+  {
+   "at": 12.64,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_80a30d277921442c9501a5920ba077b7",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.54,
+     "id": "seg_f89e322d5ba14c1fbb5c07e1ba7156e8",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it's sign"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it's sign"
+  },
+  {
+   "at": 12.75,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_f024b78627614d9b944955a505c634b9",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.72,
+     "id": "seg_07ea38c62e664c44b73ceb4bc8af23a3",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it's signed for"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it's signed for"
+  },
+  {
+   "at": 12.75,
+   "type": "sent slg.render",
+   "text": "On a web page, Sarah clicks a paragraph and it's"
+  },
+  {
+   "at": 13,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_c7b65c2c1f884ae1ab542ac76a9a5bf1",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 3.96,
+     "id": "seg_b5b9ad2c4ad34c54a8f8876aad1ea956",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it's signed for h"
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it's signed for h"
+  },
+  {
+   "at": 13.57,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_bfdfad5f5d3042a288a8406aec5050c2",
+   "item_id": "item_7cfe64be26f84a2f974ef0b6d81d4e5b",
+   "segments": [
+    {
+     "end": 4.14,
+     "id": "seg_04354717688f41c6bdb6d71d3af601b3",
+     "start": 1.02,
+     "text": "On a web page, Sarah clicks a paragraph and it's signed for her."
+    }
+   ],
+   "text": "On a web page, Sarah clicks a paragraph and it's signed for her."
+  },
+  {
+   "at": 13.57,
+   "type": "sent slg.render",
+   "text": "signed for her."
+  },
+  {
+   "at": 14.23,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_3ae71960643a4025b6ac525a6e534044",
+   "usage": {
+    "input_seconds": 1.3
+   }
+  },
+  {
+   "at": 14.52,
+   "type": "slg.render.started",
+   "client_event_id": "3e6663b5-8f20-48a9-a82d-1cbfa8019b99",
+   "event_id": "evt_28581cef14024c658541ffef3503643e",
+   "item_id": "item_667e1fd8fa094d398764f294e6a28e15",
+   "text": "Signed for her."
+  },
+  {
+   "at": 15.45,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_1725ea1269894c599368f57aa6563476",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 4.92,
+     "id": "seg_880ab877aa9d44cb9f7cc3de0b5409e0",
+     "start": 4.8,
+     "text": "Sign"
+    }
+   ],
+   "text": "Sign"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_edb92256f2b74295b3c60f396812e5de",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.16,
+     "id": "seg_816437587a1040e398a1c2c56a27fa78",
+     "start": 4.8,
+     "text": "SignF"
+    }
+   ],
+   "text": "SignF"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_35d01ae4b26149ff980c31019b3be572",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.28,
+     "id": "seg_c1f87d4c63434d1fa46229622b4d25fc",
+     "start": 4.8,
+     "text": "SignFlow"
+    }
+   ],
+   "text": "SignFlow"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_8d15085562ef48238b8185fc12a43d8a",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.4,
+     "id": "seg_65f645be1d7b45439e6ade743518d128",
+     "start": 4.8,
+     "text": "SignFlow find"
+    }
+   ],
+   "text": "SignFlow find"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a76f8d059d144bcabbe44381322f05cc",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.52,
+     "id": "seg_f6f66c17ec7e4d099b7ad604f6362785",
+     "start": 4.8,
+     "text": "SignFlow finds"
+    }
+   ],
+   "text": "SignFlow finds"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_8d3bd8cdb3f84d508d2ceafe82098def",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.58,
+     "id": "seg_516d68c49fb74f7cb2635b2891ed1abe",
+     "start": 4.8,
+     "text": "SignFlow finds the"
+    }
+   ],
+   "text": "SignFlow finds the"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_49067432847546169ac35d6079e1cb4b",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.7,
+     "id": "seg_a56b4a1dba11410f95592a4463b54c55",
+     "start": 4.8,
+     "text": "SignFlow finds the ans"
+    }
+   ],
+   "text": "SignFlow finds the ans"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_8accd13b53144e0287da74659e6b6dd3",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 5.88,
+     "id": "seg_2185ca1c91ec4fb5ae9d7fc2f31f6760",
+     "start": 4.8,
+     "text": "SignFlow finds the answer"
+    }
+   ],
+   "text": "SignFlow finds the answer"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_f8603c9b7cef40478e71d2c632ee80ae",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6,
+     "id": "seg_afa2f4731c68446fac586ec274afecec",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on"
+    }
+   ],
+   "text": "SignFlow finds the answer on"
+  },
+  {
+   "at": 15.46,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_13e51c29d1694c288959c937ef820199",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6.12,
+     "id": "seg_f95cb0e03f6c4d4ca4ffcb13b009a458",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the"
+    }
+   ],
+   "text": "SignFlow finds the answer on the"
+  },
+  {
+   "at": 15.52,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_af78e1de7c8b43c0b4f3f4d177476f4c",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6.42,
+     "id": "seg_54d9c0b8a71444de89c516e1a6fe4444",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the p"
+    }
+   ],
+   "text": "SignFlow finds the answer on the p"
+  },
+  {
+   "at": 15.63,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a34e4de5800c4e349db1d5ae11673589",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6.6,
+     "id": "seg_9ac52798cbc0460f839015737633c06b",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page"
+  },
+  {
+   "at": 15.78,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_4c50a2b7227b4ad9b4de51938d825f24",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6.66,
+     "id": "seg_319ee31a39144cc0bb778defe374633a",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and"
+  },
+  {
+   "at": 16.03,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_24df42ddce194899bdf87711d56b25fd",
+   "item_id": "item_667e1fd8fa094d398764f294e6a28e15",
+   "status": "completed"
+  },
+  {
+   "at": 16.12,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_bb6298c94cc147daa4640db53a0b0bc6",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 6.9,
+     "id": "seg_814a768fba5e4efdb00ba38077e26d63",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and sign"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and sign"
+  },
+  {
+   "at": 16.15,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a90223e9f5b64789aa6cfe5a46dde0fe",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 7.08,
+     "id": "seg_b471743029fe4dc98b5dc9b20abc8a07",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and signs"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and signs"
+  },
+  {
+   "at": 16.23,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_48c5d4e184dd45df8ee7d81effdf1147",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 7.14,
+     "id": "seg_a1cc9ee2991c4ee6a25e66146bf9f67e",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and signs it"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and signs it"
+  },
+  {
+   "at": 16.32,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_9d3d54c4cbba484197cd216c1f433b83",
+   "usage": {
+    "input_seconds": 4.85
+   }
+  },
+  {
+   "at": 16.36,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_f2dbc1b99a5547b3a8bd7aacf26c5573",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 7.32,
+     "id": "seg_2af5d07434824ddd937950db61aeb365",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and signs it back"
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and signs it back"
+  },
+  {
+   "at": 16.67,
+   "type": "slg.render.started",
+   "client_event_id": "9fe9041f-69be-486d-9d9d-1f2e0fe4ca7d",
+   "event_id": "evt_02b1114522d348c0ba0f727bbe0ff601",
+   "item_id": "item_0c366ce33d4a48e4865f39c03e7a9bc7",
+   "text": "On a web page, Sarah clicks a paragraph."
+  },
+  {
+   "at": 16.84,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_d6ddfe8557564b10b36a5caf5ff8d7a3",
+   "item_id": "item_28adf158a200469687fcc799b7653469",
+   "segments": [
+    {
+     "end": 7.74,
+     "id": "seg_12e92eeeac454d2c93bda71ed4cc7f0c",
+     "start": 4.8,
+     "text": "SignFlow finds the answer on the page and signs it back."
+    }
+   ],
+   "text": "SignFlow finds the answer on the page and signs it back."
+  },
+  {
+   "at": 16.84,
+   "type": "sent slg.render",
+   "text": "SignFlow finds the answer on the page and signs it back."
+  },
+  {
+   "at": 17.2,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_08196ee1b7f24995b8ddd205e67b6144",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 8.16,
+     "id": "seg_87fcbaaf179f4c8884b7d5822e13a3ac",
+     "start": 8.1,
+     "text": "The"
+    }
+   ],
+   "text": "The"
+  },
+  {
+   "at": 17.3,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_2676ddfb3fab44c98f6d3d0b418e8094",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 8.28,
+     "id": "seg_3f6d1cec654a4317b3900ff0b701f51b",
+     "start": 8.1,
+     "text": "The same"
+    }
+   ],
+   "text": "The same"
+  },
+  {
+   "at": 17.56,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_70ad2e02e85943aa8e977438542f809a",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 8.52,
+     "id": "seg_96e11af56f6f4165a38fa47c41a97685",
+     "start": 8.1,
+     "text": "The same ext"
+    }
+   ],
+   "text": "The same ext"
+  },
+  {
+   "at": 17.91,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_2a315068874c4e868b3a8c0ff931d4d6",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 8.82,
+     "id": "seg_20f8df1ac15b4957bbee446cfa9665e3",
+     "start": 8.1,
+     "text": "The same extension"
+    }
+   ],
+   "text": "The same extension"
+  },
+  {
+   "at": 18.03,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_bbe8526bdaf1491cb88bb9997743a0e6",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 9,
+     "id": "seg_990f3360c56b4c589865b5fced9cba95",
+     "start": 8.1,
+     "text": "The same extension works"
+    }
+   ],
+   "text": "The same extension works"
+  },
+  {
+   "at": 18.31,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_4998608f7c9b4488a5b75767e94d2c94",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 9.24,
+     "id": "seg_a32b9364d62e47fa96571119ba0fd702",
+     "start": 8.1,
+     "text": "The same extension works on"
+    }
+   ],
+   "text": "The same extension works on"
+  },
+  {
+   "at": 18.63,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_a8282ad223e54fb396be4fe026c7b35c",
+   "usage": {
+    "input_seconds": 6.4
+   }
+  },
+  {
+   "at": 18.64,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_ef7816bf649b4e4a8dd772e872075a28",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 9.6,
+     "id": "seg_1032c99174574dfdb0ef41727aa697e7",
+     "start": 8.1,
+     "text": "The same extension works on call"
+    }
+   ],
+   "text": "The same extension works on call"
+  },
+  {
+   "at": 19.14,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_e9e827aa031d441db83589a97c00141a",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 9.96,
+     "id": "seg_321e4aa5710e4bb59fa0cf9717d11c47",
+     "start": 8.1,
+     "text": "The same extension works on calls,"
+    }
+   ],
+   "text": "The same extension works on calls,"
+  },
+  {
+   "at": 19.14,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_c2c696fbf89047629f3b8601fd92b2c9",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 10.08,
+     "id": "seg_6f884fa29238426fa2c464c78ab22dac",
+     "start": 8.1,
+     "text": "The same extension works on calls, and it"
+    }
+   ],
+   "text": "The same extension works on calls, and it"
+  },
+  {
+   "at": 19.39,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7d3abfd7111c4ef4a9695419f1f2be32",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 10.2,
+     "id": "seg_0148ef60ec874c11a3407f61978b3d95",
+     "start": 8.1,
+     "text": "The same extension works on calls, and it go"
+    }
+   ],
+   "text": "The same extension works on calls, and it go"
+  },
+  {
+   "at": 19.44,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_4d82aa71c0104899a9b4bd5860e1346b",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 10.26,
+     "id": "seg_ecda3e0f77974fc1b21a3304ee2ac5ad",
+     "start": 8.1,
+     "text": "The same extension works on calls, and it goes"
+    }
+   ],
+   "text": "The same extension works on calls, and it goes"
+  },
+  {
+   "at": 19.49,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_ab452c487e184ce28460a075427cc508",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 10.44,
+     "id": "seg_fcedf421db134384bfa3938a4bb35f1f",
+     "start": 8.1,
+     "text": "The same extension works on calls, and it goes both"
+    }
+   ],
+   "text": "The same extension works on calls, and it goes both"
+  },
+  {
+   "at": 19.67,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_75f35ed7ac18411e94042431d51b2a30",
+   "usage": {
+    "input_seconds": 9.85
+   }
+  },
+  {
+   "at": 19.85,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_23ec7983b40f40e7bc2746db1faa8a7c",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 10.74,
+     "id": "seg_f0817efd9edf4532b664c16615c2e017",
+     "start": 8.1,
+     "text": "The same extension works on calls, and it goes both w"
+    }
+   ],
+   "text": "The same extension works on calls, and it goes both w"
+  },
+  {
+   "at": 20.08,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_fbc38578e7a24b4aa86d4884589fa7ba",
+   "item_id": "item_ffa72333f7ab4ce8b38a527c5532d06a",
+   "segments": [
+    {
+     "end": 9.96,
+     "id": "seg_e35c1e2ee00440f1a00eff45cb926f20",
+     "start": 8.1,
+     "text": "The same extension works on calls."
+    }
+   ],
+   "text": "The same extension works on calls."
+  },
+  {
+   "at": 20.08,
+   "type": "sent slg.render",
+   "text": "The same extension works on calls."
+  },
+  {
+   "at": 20.08,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_56ac8ed0cfdb4a749f52fcd4a194dca2",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.04,
+     "id": "seg_7de8695925704360914091f37d9bb4b0",
+     "start": 9.96,
+     "text": "and it goes both way"
+    }
+   ],
+   "text": "and it goes both way"
+  },
+  {
+   "at": 20.12,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_8ae33de6ed2a47bb9298b12daa555d99",
+   "item_id": "item_0c366ce33d4a48e4865f39c03e7a9bc7",
+   "status": "completed"
+  },
+  {
+   "at": 20.12,
+   "type": "slg.render.started",
+   "client_event_id": "f7291633-7cb0-4d8e-b95d-99868ff613fc",
+   "event_id": "evt_42db48b3618b4cd082024c074ca3caeb",
+   "item_id": "item_764a1ec6a0374e99876e4d0d06151bbb",
+   "text": "It's signed for her."
+  },
+  {
+   "at": 20.19,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_e7638819c9d64ca085429ec893d2bf9f",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.16,
+     "id": "seg_35bfacae4b7c44309e5c352a123e0542",
+     "start": 9.96,
+     "text": "and it goes both ways."
+    }
+   ],
+   "text": "and it goes both ways."
+  },
+  {
+   "at": 20.69,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_1a69ee5534854aad9a57d132073365c4",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.64,
+     "id": "seg_a87cec33ac594c2fab6fc75a2c53e4b3",
+     "start": 9.96,
+     "text": "and it goes both ways. H"
+    }
+   ],
+   "text": "and it goes both ways. H"
+  },
+  {
+   "at": 20.69,
+   "type": "sent slg.render",
+   "text": "and it goes both ways."
+  },
+  {
+   "at": 20.8,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_cc8043a23e354a47a268979f49d33e72",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.76,
+     "id": "seg_c8f47cce850e43e6a80f0465125ebc19",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's"
+    }
+   ],
+   "text": "and it goes both ways. Here's"
+  },
+  {
+   "at": 20.92,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_d3ced7c3c724446ca7edad17b2e6fe8b",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.88,
+     "id": "seg_fa78326508a24efaae5b4f00d49343ed",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's o"
+    }
+   ],
+   "text": "and it goes both ways. Here's o"
+  },
+  {
+   "at": 21.05,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_6706f6fcc8554f7db4cc377d025c105d",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 12,
+     "id": "seg_0f3e24da7a4743e295841c76ea17a9f8",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's our own"
+    }
+   ],
+   "text": "and it goes both ways. Here's our own"
+  },
+  {
+   "at": 21.52,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_d09fa470ab1b47798e891bf13c688e96",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 12.42,
+     "id": "seg_a03913a7942c4b989e7290cfc57a5c00",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's our own test"
+    }
+   ],
+   "text": "and it goes both ways. Here's our own test"
+  },
+  {
+   "at": 21.68,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_b4ea7b9ea8084acdb03d27af8ffa719a",
+   "item_id": "item_764a1ec6a0374e99876e4d0d06151bbb",
+   "status": "completed"
+  },
+  {
+   "at": 21.68,
+   "type": "slg.render.started",
+   "client_event_id": "053ba008-09a8-4864-af8e-cf962159c314",
+   "event_id": "evt_8cc1ca9abbac4989a0efc8a52cb9ade4",
+   "item_id": "item_569d8ebf590b4e4e9fd5997bd61a73b1",
+   "text": "SignFlow finds the answer on the page and signs it back."
+  },
+  {
+   "at": 21.76,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_faf5c8d931cc454ab297e9dc1f1690b6",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 12.72,
+     "id": "seg_5607257dd91e426980978b02a5f49277",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's our own test:"
+    }
+   ],
+   "text": "and it goes both ways. Here's our own test:"
+  },
+  {
+   "at": 22,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_4d0a2445998a42f9a911b9a90a0c4b57",
+   "usage": {
+    "input_seconds": 11.5
+   }
+  },
+  {
+   "at": 22,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_65fe94af9597462cb5ff91fc9ad680a3",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 12.9,
+     "id": "seg_6dd23866b995416cbe497c36f346a8c6",
+     "start": 9.96,
+     "text": "and it goes both ways. Here's our own test: on"
+    }
+   ],
+   "text": "and it goes both ways. Here's our own test: on"
+  },
+  {
+   "at": 22.24,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_58e1d319135e404a9a040459b73691ba",
+   "item_id": "item_a6f68079085c4d2db994bcb46ee1c3df",
+   "segments": [
+    {
+     "end": 11.16,
+     "id": "seg_16af6f2504874436bff902cff102df58",
+     "start": 9.96,
+     "text": "And it goes both ways."
+    }
+   ],
+   "text": "And it goes both ways."
+  },
+  {
+   "at": 22.24,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_5739f9032e7f4f2e8450ea45f8551f39",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 13.14,
+     "id": "seg_add2802fb9244b8683e3eceb6e507c47",
+     "start": 11.58,
+     "text": "Here's our own test: on Google"
+    }
+   ],
+   "text": "Here's our own test: on Google"
+  },
+  {
+   "at": 22.49,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_d43047d2d70b41e5970d0407eefa7cdf",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 13.44,
+     "id": "seg_2843f444fd464975aa06fd63859d7f6c",
+     "start": 11.58,
+     "text": "Here's our own test: on Google Me"
+    }
+   ],
+   "text": "Here's our own test: on Google Me"
+  },
+  {
+   "at": 22.73,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_6ef901a3762a4b46831092fc26358d17",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 13.62,
+     "id": "seg_f84e7030910648d3b08770e61e399b52",
+     "start": 11.58,
+     "text": "Here's our own test: on Google Meet."
+    }
+   ],
+   "text": "Here's our own test: on Google Meet."
+  },
+  {
+   "at": 23.1,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_55bcbce3811f42c38a65804a63634c8f",
+   "usage": {
+    "input_seconds": 13.35
+   }
+  },
+  {
+   "at": 23.31,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_2184209aec6f44bbbcf9c280af9363eb",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 14.28,
+     "id": "seg_57c0949dfa924187b056a2ac3579fb03",
+     "start": 11.58,
+     "text": "Here's our own test: on Google Meet. After"
+    }
+   ],
+   "text": "Here's our own test: on Google Meet. After"
+  },
+  {
+   "at": 23.31,
+   "type": "sent slg.render",
+   "text": "Here's our own test: on Google Meet."
+  },
+  {
+   "at": 23.55,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_3a9f6e3de1fc41919d983883442d3f46",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 14.46,
+     "id": "seg_51351e0de40c4896a04b916cd6039dae",
+     "start": 11.58,
+     "text": "Here's our own test: on Google Meet. After the"
+    }
+   ],
+   "text": "Here's our own test: on Google Meet. After the"
+  },
+  {
+   "at": 23.83,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_cd1aa14ae9ed4d33beb806df0a59934d",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 14.7,
+     "id": "seg_814cac7ee9264222bc87040810dc3f6c",
+     "start": 11.58,
+     "text": "Here's our own test: on Google Meet. After the call"
+    }
+   ],
+   "text": "Here's our own test: on Google Meet. After the call"
+  },
+  {
+   "at": 23.95,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_3b5c5ea1cffc4514af39fc74e15ca33f",
+   "item_id": "item_02f12da709f3488db07510cc86e7941e",
+   "segments": [
+    {
+     "end": 12.72,
+     "id": "seg_b0e4918f4020454b901b471ddfbfce1e",
+     "start": 11.58,
+     "text": "Here's our own test."
+    }
+   ],
+   "text": "Here's our own test."
+  },
+  {
+   "at": 23.95,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7fc3fd4c11c641a2a873c092b6333414",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 14.88,
+     "id": "seg_9b94488556fb4a549d8c1c81041c8036",
+     "start": 12.84,
+     "text": "on Google Meet. After the call,"
+    }
+   ],
+   "text": "on Google Meet. After the call,"
+  },
+  {
+   "at": 23.95,
+   "type": "sent slg.render",
+   "text": "on Google Meet."
+  },
+  {
+   "at": 24.04,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7c178fd8351b462a9b36a1182edcb430",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 14.94,
+     "id": "seg_7811c8630d124ac8905bba99cf0a596f",
+     "start": 12.84,
+     "text": "on Google Meet. After the call, the"
+    }
+   ],
+   "text": "on Google Meet. After the call, the"
+  },
+  {
+   "at": 24.16,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_aa446b21a8084ee0b2564cd85144a6da",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 15.12,
+     "id": "seg_eba3cc305ca840f7926384d3f6daa954",
+     "start": 12.84,
+     "text": "on Google Meet. After the call, the report"
+    }
+   ],
+   "text": "on Google Meet. After the call, the report"
+  },
+  {
+   "at": 24.53,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_754039b057c44831bf6cb14c71beed0f",
+   "usage": {
+    "input_seconds": 16.85
+   }
+  },
+  {
+   "at": 24.53,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_b81bcc10ec6d42f6be51900b28ea4d0f",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 15.42,
+     "id": "seg_521ac2821b194b4295c6af3fba9699aa",
+     "start": 12.84,
+     "text": "on Google Meet. After the call, the report is"
+    }
+   ],
+   "text": "on Google Meet. After the call, the report is"
+  },
+  {
+   "at": 24.75,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_714c5c2b2bcb4986b785a2fb1df9b26b",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 15.72,
+     "id": "seg_f0b49846b13946a98fc6afba8ac1d91c",
+     "start": 12.84,
+     "text": "on Google Meet. After the call, the report is right"
+    }
+   ],
+   "text": "on Google Meet. After the call, the report is right"
+  },
+  {
+   "at": 25.12,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_ce2d9dd8996d42189d5b79b28345c925",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 16.02,
+     "id": "seg_bb27c5217f8448d185de4bf4fb543f39",
+     "start": 12.84,
+     "text": "on Google Meet. After the call, the report is right th"
+    }
+   ],
+   "text": "on Google Meet. After the call, the report is right th"
+  },
+  {
+   "at": 25.13,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_701694fe0b6f48f482231fac039fdc33",
+   "item_id": "item_569d8ebf590b4e4e9fd5997bd61a73b1",
+   "status": "completed"
+  },
+  {
+   "at": 25.17,
+   "type": "slg.render.started",
+   "client_event_id": "1be5c269-49db-462b-8198-70e93f31e5a1",
+   "event_id": "evt_a3087ba316c6494692c1d0c9b65def70",
+   "item_id": "item_38e705cbcaa948cd8ba219e74b23b4ea",
+   "text": "The same extension works on calls."
+  },
+  {
+   "at": 25.24,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_2c2996366ea44c989101ee60506e4640",
+   "item_id": "item_cab3b5851902487fa335a9afc5de67fa",
+   "segments": [
+    {
+     "end": 14.88,
+     "id": "seg_aeabfcd176ad40bea3e534835262b05e",
+     "start": 12.84,
+     "text": "On Google Meet. After the call."
+    }
+   ],
+   "text": "On Google Meet. After the call."
+  },
+  {
+   "at": 25.24,
+   "type": "sent slg.render",
+   "text": "After the call."
+  },
+  {
+   "at": 25.24,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_70b7141bcf984389aa60f56de34f4216",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 16.14,
+     "id": "seg_ee0473401acd48c3a7f0aaecc534db35",
+     "start": 14.88,
+     "text": "the report is right ther"
+    }
+   ],
+   "text": "the report is right ther"
+  },
+  {
+   "at": 25.39,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a87e6124920c4ecbb83d3d8049b897cc",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 16.26,
+     "id": "seg_88e1e55ad8fa404ab2e39efa7d482ecf",
+     "start": 14.88,
+     "text": "the report is right there,"
+    }
+   ],
+   "text": "the report is right there,"
+  },
+  {
+   "at": 25.61,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a50b9c6b22644317a5af88fed380e2e3",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 16.5,
+     "id": "seg_951d1d997cc9460ab41e3c64cf9366be",
+     "start": 14.88,
+     "text": "the report is right there, who"
+    }
+   ],
+   "text": "the report is right there, who"
+  },
+  {
+   "at": 25.95,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_3618b803b1c34f458b33d51bbd193331",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 16.86,
+     "id": "seg_4bc25957ca89423887a446b17e63fef6",
+     "start": 14.88,
+     "text": "the report is right there, who sign"
+    }
+   ],
+   "text": "the report is right there, who sign"
+  },
+  {
+   "at": 26.19,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_cd93918a6f784af9a1f72f1fb208083b",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.1,
+     "id": "seg_ee2f36be36db40b48167b257e0e1245f",
+     "start": 14.88,
+     "text": "the report is right there, who signed,"
+    }
+   ],
+   "text": "the report is right there, who signed,"
+  },
+  {
+   "at": 26.31,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_dd1a5b7b4e67402ab70f85f8a4ed09e3",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.28,
+     "id": "seg_dde0509d789e4bf3ade73778c9db32c4",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who"
+    }
+   ],
+   "text": "the report is right there, who signed, who"
+  },
+  {
+   "at": 26.7,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_1a49aded74fc45fe85f5c88436fe95b8",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.58,
+     "id": "seg_5ba70e816262496bae8c12fcdb30b2a3",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who sp"
+    }
+   ],
+   "text": "the report is right there, who signed, who sp"
+  },
+  {
+   "at": 26.78,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_99d29c1cbc474702a030976f0b24485b",
+   "item_id": "item_38e705cbcaa948cd8ba219e74b23b4ea",
+   "status": "completed"
+  },
+  {
+   "at": 26.78,
+   "type": "slg.render.started",
+   "client_event_id": "95108349-d4b6-4e87-aaca-fd76423475a7",
+   "event_id": "evt_6b6025f8780b4ef3a4ed285c0f7889d9",
+   "item_id": "item_a5fad6f55f7e47f6894b73e4701e4588",
+   "text": "And it goes both ways."
+  },
+  {
+   "at": 26.79,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_99fe501567704b24a65cfa042c440391",
+   "usage": {
+    "input_seconds": 18.55
+   }
+  },
+  {
+   "at": 26.84,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_3b05ed1fc8c94e5f9662380bea1038e5",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.76,
+     "id": "seg_99b3234e0a62486e902022185ef144a1",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who spok"
+    }
+   ],
+   "text": "the report is right there, who signed, who spok"
+  },
+  {
+   "at": 26.92,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_096679d4eee942f283788906bdde61d1",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.82,
+     "id": "seg_38c2aa0cbd7f492f9dd9b765f3de4bc3",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who spoke,"
+    }
+   ],
+   "text": "the report is right there, who signed, who spoke,"
+  },
+  {
+   "at": 27.03,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_c518b0540aef4682a52ce51ab41fc3ae",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 17.94,
+     "id": "seg_9d8e5f15357645479f71b999b832846b",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who spoke, the"
+    }
+   ],
+   "text": "the report is right there, who signed, who spoke, the"
+  },
+  {
+   "at": 27.16,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_ebfd9191bbac4cb7aa1f45578ec276da",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 18.12,
+     "id": "seg_a87c2ee5d93845308295729124f8a53e",
+     "start": 14.88,
+     "text": "the report is right there, who signed, who spoke, the long"
+    }
+   ],
+   "text": "the report is right there, who signed, who spoke, the long"
+  },
+  {
+   "at": 27.51,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_0debd702464544dc809cf44ed4293d8c",
+   "item_id": "item_290ddcf97188430799302574cc4e5024",
+   "segments": [
+    {
+     "end": 16.26,
+     "id": "seg_c984ff6f457a4758aaf8bf586f08b0d2",
+     "start": 14.88,
+     "text": "The report is right there."
+    }
+   ],
+   "text": "The report is right there."
+  },
+  {
+   "at": 27.51,
+   "type": "sent slg.render",
+   "text": "The report is right there."
+  },
+  {
+   "at": 27.55,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_77d315d565cf4102b3811eecccf1ad07",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 18.48,
+     "id": "seg_d89c06d12f0140d8ac35669d6b8578a7",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pa"
+    }
+   ],
+   "text": "who signed, who spoke, the long pa"
+  },
+  {
+   "at": 27.75,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_62c154272bb44648bc970dbd0bca02ad",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 18.72,
+     "id": "seg_e8269c31091b436695fe1f8defe08820",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pauses,"
+    }
+   ],
+   "text": "who signed, who spoke, the long pauses,"
+  },
+  {
+   "at": 27.93,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_0b1a2be67c79460c87e675bf2b5f7a00",
+   "usage": {
+    "input_seconds": 20.25
+   }
+  },
+  {
+   "at": 27.93,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_34725055e6714ae98734aa4adb3fbf96",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 18.84,
+     "id": "seg_dc38b8dd145c426e95c6047ae3478654",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pauses, and"
+    }
+   ],
+   "text": "who signed, who spoke, the long pauses, and"
+  },
+  {
+   "at": 28.01,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_ecadf8d95d2e4e8b8edc637c3dae84ba",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 18.96,
+     "id": "seg_e943bc8236db414fae3858106f791782",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pauses, and who"
+    }
+   ],
+   "text": "who signed, who spoke, the long pauses, and who"
+  },
+  {
+   "at": 28.23,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_1f4095ad84974eca9ef699475bb9a081",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 19.14,
+     "id": "seg_8e607f7c12164fce93915bde07b076e1",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pauses, and who got"
+    }
+   ],
+   "text": "who signed, who spoke, the long pauses, and who got"
+  },
+  {
+   "at": 28.36,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_6441037eda814809944f5244275afae6",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 19.32,
+     "id": "seg_0a739a4e26b24623993c8032cc22bdea",
+     "start": 16.44,
+     "text": "who signed, who spoke, the long pauses, and who got tal"
+    }
+   ],
+   "text": "who signed, who spoke, the long pauses, and who got tal"
+  },
+  {
+   "at": 28.49,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_26f2a01544c14e8ab2b5e2527dad9240",
+   "item_id": "item_f6747dfc058c4c57a79c0efcdee9c11a",
+   "segments": [
+    {
+     "end": 18.72,
+     "id": "seg_bcaf2eff8a1643458f85cf930f5a79eb",
+     "start": 16.44,
+     "text": "Who signed, who spoke, the long pauses."
+    }
+   ],
+   "text": "Who signed, who spoke, the long pauses."
+  },
+  {
+   "at": 28.49,
+   "type": "sent slg.render",
+   "text": "Who signed, who spoke, the long pauses."
+  },
+  {
+   "at": 28.52,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_d2761bca3bc94b3f9330101f45ccf851",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 19.44,
+     "id": "seg_6d126817beb8451eb5fa517e73b593a1",
+     "start": 18.78,
+     "text": "and who got talk"
+    }
+   ],
+   "text": "and who got talk"
+  },
+  {
+   "at": 28.6,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_b3cae8ac109d455385727549e891bf69",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 19.56,
+     "id": "seg_52c7f41de257497f8ee96766626bae9d",
+     "start": 18.78,
+     "text": "and who got talked"
+    }
+   ],
+   "text": "and who got talked"
+  },
+  {
+   "at": 28.71,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_b55236768e80484fbcc48893952df960",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 19.68,
+     "id": "seg_d2a8a543223849168fd1d5bc514b606d",
+     "start": 18.78,
+     "text": "and who got talked over"
+    }
+   ],
+   "text": "and who got talked over"
+  },
+  {
+   "at": 28.78,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_79a8586f055f4b96a1bcef0692fc980b",
+   "item_id": "item_a5fad6f55f7e47f6894b73e4701e4588",
+   "status": "completed"
+  },
+  {
+   "at": 28.78,
+   "type": "slg.render.started",
+   "client_event_id": "cf1ce9ce-c93f-4465-b408-30ae777e6f93",
+   "event_id": "evt_aee51036d30045a8bb97742cb086ef18",
+   "item_id": "item_a32bec5f0f364d3aae1a047608419aba",
+   "text": "Here's our own test: on Google Meet."
+  },
+  {
+   "at": 29.1,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_16f929494d394fd094c2b34c4e2fd9cc",
+   "usage": {
+    "input_seconds": 21.15
+   }
+  },
+  {
+   "at": 29.12,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7fc7cdf046204aefab00845418b194e1",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 20.04,
+     "id": "seg_f4a589fec5004501838fadf0de411853",
+     "start": 18.78,
+     "text": "and who got talked over."
+    }
+   ],
+   "text": "and who got talked over."
+  },
+  {
+   "at": 29.55,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_b18ad0dd18fb4555b207699d87ba113a",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 20.46,
+     "id": "seg_82e3552631744d8ebe47730e9ee6dea7",
+     "start": 18.78,
+     "text": "and who got talked over. S"
+    }
+   ],
+   "text": "and who got talked over. S"
+  },
+  {
+   "at": 29.55,
+   "type": "sent slg.render",
+   "text": "and who got talked over."
+  },
+  {
+   "at": 29.67,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_338f3368216f4b51a8b2a9021cfa4311",
+   "usage": {
+    "input_seconds": 22.6
+   }
+  },
+  {
+   "at": 29.69,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_e43ed1efbe464ed6b9eabdcd8d4f1a7b",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 20.64,
+     "id": "seg_05b479533ae947759a56aaafb91d2009",
+     "start": 18.78,
+     "text": "and who got talked over. Save it"
+    }
+   ],
+   "text": "and who got talked over. Save it"
+  },
+  {
+   "at": 29.78,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_6612aa0194824becb1dfedb5d0496bf8",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 20.7,
+     "id": "seg_3c031c8f68214a8fb43b850a8975e53d",
+     "start": 18.78,
+     "text": "and who got talked over. Save it as"
+    }
+   ],
+   "text": "and who got talked over. Save it as"
+  },
+  {
+   "at": 30.03,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a0d69eed36f14928accff9bcc1fe7d0c",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 21,
+     "id": "seg_c3992475751943d9b30fcf45a808a8fa",
+     "start": 18.78,
+     "text": "and who got talked over. Save it as Ex"
+    }
+   ],
+   "text": "and who got talked over. Save it as Ex"
+  },
+  {
+   "at": 30.27,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_61aac97247c948e88cb4e55da7121f7b",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 21.18,
+     "id": "seg_788fbc4851ba41c4ac50ac2c48a7792b",
+     "start": 18.78,
+     "text": "and who got talked over. Save it as Excel"
+    }
+   ],
+   "text": "and who got talked over. Save it as Excel"
+  },
+  {
+   "at": 30.4,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_868388e759f5495e88c9c95a8420d5b4",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 21.36,
+     "id": "seg_a09cb557aa734308be24a41b8dd11c04",
+     "start": 18.78,
+     "text": "and who got talked over. Save it as Excel or"
+    }
+   ],
+   "text": "and who got talked over. Save it as Excel or"
+  },
+  {
+   "at": 30.68,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_77d3fce1090b47ecbe8b736450db3758",
+   "usage": {
+    "input_seconds": 25.45
+   }
+  },
+  {
+   "at": 30.77,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7ad3adcc66e1481ca30d706a045d950c",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 21.66,
+     "id": "seg_58bc85d134484633bceaf25d360a5e82",
+     "start": 18.78,
+     "text": "and who got talked over. Save it as Excel or J"
+    }
+   ],
+   "text": "and who got talked over. Save it as Excel or J"
+  },
+  {
+   "at": 30.87,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_0f2e7041ca0748ebb6331c7710124427",
+   "item_id": "item_fe42e83e54d846268cd2de2e3533d8f9",
+   "segments": [
+    {
+     "end": 20.04,
+     "id": "seg_c28ed8e0f0b54abdae3a9d37649eba24",
+     "start": 18.78,
+     "text": "And who got talked over."
+    }
+   ],
+   "text": "And who got talked over."
+  },
+  {
+   "at": 30.87,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_a5cdc9d6eb1948d7959ecc819cf0a5e5",
+   "item_id": "item_7a7d3ee097ce4a8dbb280b26dcd58889",
+   "segments": [
+    {
+     "end": 21.84,
+     "id": "seg_12e6e42d58464c0484cd72568ecf09ba",
+     "start": 20.4,
+     "text": "Save it as Excel or JS"
+    }
+   ],
+   "text": "Save it as Excel or JS"
+  },
+  {
+   "at": 31,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_7fda0c4b6f674b1b81fea6e4a905b13d",
+   "item_id": "item_7a7d3ee097ce4a8dbb280b26dcd58889",
+   "segments": [
+    {
+     "end": 21.96,
+     "id": "seg_1cae2a1b7bdb426ea5c8b79e7d213d91",
+     "start": 20.4,
+     "text": "Save it as Excel or JSO"
+    }
+   ],
+   "text": "Save it as Excel or JSO"
+  },
+  {
+   "at": 31.11,
+   "type": "asr.transcript.delta",
+   "client_event_id": null,
+   "event_id": "evt_9daec5ba85614c0fa21d11c7fb2bb331",
+   "item_id": "item_7a7d3ee097ce4a8dbb280b26dcd58889",
+   "segments": [
+    {
+     "end": 22.08,
+     "id": "seg_cc533a5fa63e4a4495a2b71162726a96",
+     "start": 20.4,
+     "text": "Save it as Excel or JSON."
+    }
+   ],
+   "text": "Save it as Excel or JSON."
+  },
+  {
+   "at": 31.59,
+   "type": "asr.transcript.done",
+   "client_event_id": null,
+   "event_id": "evt_78df6a486752491aa7639c9a4c53e3c8",
+   "item_id": "item_7a7d3ee097ce4a8dbb280b26dcd58889",
+   "segments": [
+    {
+     "end": 22.08,
+     "id": "seg_dd8cb4835c044fee82d1adbb791b4cf9",
+     "start": 20.4,
+     "text": "Save it as Excel or JSON."
+    }
+   ],
+   "text": "Save it as Excel or JSON."
+  },
+  {
+   "at": 31.59,
+   "type": "sent slg.render",
+   "text": "Save it as Excel or JSON."
+  },
+  {
+   "at": 31.72,
+   "type": "speech ends"
+  },
+  {
+   "at": 32.17,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_ce1055324685404691de7fdfcc823fff",
+   "item_id": "item_a32bec5f0f364d3aae1a047608419aba",
+   "status": "completed"
+  },
+  {
+   "at": 32.21,
+   "type": "slg.render.started",
+   "client_event_id": "09b0dd38-0958-419f-8017-929589178713",
+   "event_id": "evt_74ff91f52bdf4c01a104accbe4361e1a",
+   "item_id": "item_43aaff5dcf6349a6853b4c4bdeef3ed2",
+   "text": "Here's our own test."
+  },
+  {
+   "at": 32.58,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_9106b06d82b84b5687e2343f9726cf12",
+   "usage": {
+    "input_seconds": 27.5
+   }
+  },
+  {
+   "at": 33.87,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_e29d89116a1f4a77aac4bfd1826e93c0",
+   "item_id": "item_43aaff5dcf6349a6853b4c4bdeef3ed2",
+   "status": "completed"
+  },
+  {
+   "at": 33.88,
+   "type": "slg.render.started",
+   "client_event_id": "d6515742-6c35-4179-b6c2-9780e95fcd54",
+   "event_id": "evt_f28b5596b540411189b9706b668b149b",
+   "item_id": "item_e21fe9bc038d4b759cd5b4f1b256c9f0",
+   "text": "On Google Meet."
+  },
+  {
+   "at": 33.95,
+   "type": "usage.update",
+   "client_event_id": null,
+   "event_id": "evt_6ade18888a2c40f88e8fe5d3b9cd7b47",
+   "usage": {
+    "input_seconds": 29.9
+   }
+  },
+  {
+   "at": 35.57,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_f01edf06cf14410a92c3d5a924fb4c85",
+   "item_id": "item_e21fe9bc038d4b759cd5b4f1b256c9f0",
+   "status": "completed"
+  },
+  {
+   "at": 35.57,
+   "type": "slg.render.started",
+   "client_event_id": "d4c67f88-a152-44aa-b8b3-bee01a46db9c",
+   "event_id": "evt_ca30d57bdfb445649eb27d15b18a3028",
+   "item_id": "item_765e1e81ee1a40f59033124b559afd75",
+   "text": "After the call."
+  },
+  {
+   "at": 36.48,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_10f1b96a2b9342bc90c6fd1617719177",
+   "item_id": "item_765e1e81ee1a40f59033124b559afd75",
+   "status": "completed"
+  },
+  {
+   "at": 36.48,
+   "type": "slg.render.started",
+   "client_event_id": "ad0ec2bb-2275-4b7a-a4e7-14f43547d039",
+   "event_id": "evt_f2b53470acb64e32a3d5ec4848fcff67",
+   "item_id": "item_86e4276c7e084aa581af502a79696174",
+   "text": "The report is right there."
+  },
+  {
+   "at": 37.92,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_aee3b57ae6fa41d69ef1d3483720bb48",
+   "item_id": "item_86e4276c7e084aa581af502a79696174",
+   "status": "completed"
+  },
+  {
+   "at": 37.92,
+   "type": "slg.render.started",
+   "client_event_id": "758df022-338e-44c3-992b-768a3eea6e88",
+   "event_id": "evt_57aab4da639b45b69bd6a4c29791a363",
+   "item_id": "item_e469e5dcc57b407ba75ba47e70beb8d8",
+   "text": "Who signed, who spoke, the long pauses."
+  },
+  {
+   "at": 40.77,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_baf1da15e2d7455386920e813dc82460",
+   "item_id": "item_e469e5dcc57b407ba75ba47e70beb8d8",
+   "status": "completed"
+  },
+  {
+   "at": 40.77,
+   "type": "slg.render.started",
+   "client_event_id": "758df022-338e-44c3-992b-768a3eea6e88",
+   "event_id": "evt_cd1bf0a7061b4bd98e23b20bdff6ea21",
+   "item_id": "item_d7398234ae4a4f80b789d13f03f8a49d",
+   "text": "And who got talked over."
+  },
+  {
+   "at": 42.82,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_0a0d89692277463997ab8098c0ba240d",
+   "item_id": "item_d7398234ae4a4f80b789d13f03f8a49d",
+   "status": "completed"
+  },
+  {
+   "at": 42.82,
+   "type": "slg.render.started",
+   "client_event_id": "758df022-338e-44c3-992b-768a3eea6e88",
+   "event_id": "evt_6c7faed4fc6e4f14937d0cb777d752a3",
+   "item_id": "item_b80036d399d5462e80933793085bd8b7",
+   "text": "Save it as Excel or JSON."
+  },
+  {
+   "at": 45.37,
+   "type": "slg.render.done",
+   "client_event_id": null,
+   "event_id": "evt_2c2b48e53452496484a7c8a41eaba8c8",
+   "item_id": "item_b80036d399d5462e80933793085bd8b7",
+   "status": "completed"
+  }
+ ]
+}

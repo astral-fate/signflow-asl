@@ -11,14 +11,16 @@ export async function api(path, init) {
 }
 export class Live extends EventTarget {
   #emit(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
-  async open(stream) {
-    const { id, ice_servers, seconds } = await (await api("/live", { method: "POST" })).json();
+  // hear: the stream is speech, and the signing avatar comes back as a "picture". Otherwise the stream is a camera.
+  async open(stream, { hear } = {}) {
+    const { id, ice_servers, seconds } = await (await api(hear ? "/live?for=hear" : "/live", { method: "POST" })).json();
     this.id = id; this.seconds = seconds; if (this.closed) { this.#hangUp(); throw new Error("Cancelled"); }
     try {
       const pc = this.pc = new RTCPeerConnection({ iceServers: ice_servers });
       this.channel = pc.createDataChannel("sign-speak-events");
       this.channel.onmessage = e => { const m = JSON.parse(e.data); this.#emit(m.type, m); };
-      pc.addTransceiver("audio"); pc.addTrack(stream.getVideoTracks()[0], stream); // the API reads audio from the first section, video from the second
+      if (hear) { pc.addTrack(stream.getAudioTracks()[0], stream); pc.addTransceiver("video", { direction: "recvonly" }); pc.ontrack = e => e.track.kind === "video" && this.#emit("picture", new MediaStream([e.track])); }
+      else { pc.addTransceiver("audio"); pc.addTrack(stream.getVideoTracks()[0], stream); } // the API reads audio from the first section, video from the second
       pc.onconnectionstatechange = () => { if (pc.connectionState === "failed") this.#emit("failed"); };
       const pending = [], seen = new Set(); let ready = false, chain = Promise.resolve();
       const patch = (batch, end) => {
@@ -39,7 +41,7 @@ export class Live extends EventTarget {
     } catch (e) { this.close(); throw e; }
     return this;
   }
-  send(type) { if (this.channel?.readyState === "open") this.channel.send(JSON.stringify({ type, event_id: crypto.randomUUID() })); }
+  send(type, more) { if (this.channel?.readyState === "open") this.channel.send(JSON.stringify({ type, event_id: crypto.randomUUID(), ...more })); }
   #hangUp() { navigator.sendBeacon(`${HOST}/api/live/${this.id}?end=1`); }
   close() { if (this.closed) return; this.closed = true; this.pc?.close(); if (this.id) this.#hangUp(); }
 }

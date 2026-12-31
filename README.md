@@ -11,7 +11,7 @@
 [![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
 [![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
 [![Built with](https://img.shields.io/badge/Built%20with-Sign--Speak%20IRIS%205-0D9488)](https://sign-speak.com)
-[![Tests](https://img.shields.io/badge/Tests-110%20pass-0F766E)](tests)
+[![Tests](https://img.shields.io/badge/Tests-111%20pass-0F766E)](tests)
 [![License](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
 </div>
@@ -59,8 +59,8 @@ Small tests with the real Sign-Speak API, unless it says otherwise.
 
 | Test | Result |
 |---|---|
-| Caption after the caller starts | 9.5 s, one run |
-| Signer after the caller starts | 19.8 s, one run |
+| Live signer (0.8.0): first words, then signing, after pressing Start | under 5 s, then about 8 s, one video |
+| Older way, used if no live call is free: caption, then signer | 9.5 s, then 19.8 s, one run |
 | First sign after pressing a paragraph | 9.9 s, one run |
 | Ten public websites, stand-in signing | 9 of 10 worked |
 | Words found when reading 21 PDFs | 99.3% in the middle file, 93.6% in the worst |
@@ -170,7 +170,7 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.
 - Nobody fluent has checked the avatar's ASL.
-- Google Meet and Teams were tried by hand. Zoom and YouTube are supported in the code but not tested. Desktop apps are not supported.
+- Google Meet and Teams were tried by hand. Listening passed on YouTube, and once on Zoom, with the real service. The new live signer was tried on one YouTube video, not yet on a real call. Answering in ASL on Zoom is not tested. Desktop apps are not supported.
 - It is slow for fast talk, and it makes mistakes. It does not replace an interpreter. Do not use it for medical, legal or emergency conversations.
 - It is not in the browser stores. You install it by hand.
 - The meeting page's demo is scripted, and its headshake check is weak: 51 of its 57 flags were wrong. It is off unless you turn it on.

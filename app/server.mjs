@@ -9,6 +9,7 @@ export const VENDOR = { "/vendor/vision/vision_bundle.mjs": "@mediapipe/tasks-vi
 const saved = name => { try { return JSON.parse(readFileSync(join(PUBLIC, name), "utf8")); } catch { return null; } };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm", ".css": "text/css", ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".json": "application/json", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".gz": "application/gzip", ".pdf": "application/pdf" };
 const MODEL = "iris.5.glance", RATE = 0.55 / 60; // credits per second of signing, just above the measured 0.52 per minute
+const HEAR_RATE = 1.7 / 60; // a live call that hears speech and signs it, above the measured 1.61 for the avatar and 0.03 for the words, per minute
 const LISTEN_RATE = 0.04 / 60; // speech to text, above the measured 0.03 per minute
 const VOICE_RATE = 0.14 / 60, FLAG_COST = 0.002; // voice is just above the measured 0.13 per minute; the flag cost only stops floods
 const MAX_SECONDS = 120, sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -22,7 +23,7 @@ async function body(req, max) {
   return Buffer.concat(parts);
 }
 
-export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), recap = createRecap({}), accessCode = "", openExtension = false, maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
+export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, embed, maxLive = 2, liveSeconds = 60, hearSeconds = 90, poll = 1500, fetchClip, flag = createFlag({}), ask = createAsk({}), recap = createRecap({}), accessCode = "", openExtension = false, maxBytes = 30e6, seal, background = () => {} }) { // `seal` and `background` are for hosts with several copies of the server (see lib/seal.mjs)
   const calls = new Map(), jobs = new Map(), salt = seal?.salt || randomBytes(16), wrong = new Map(), hash = t => createHash("sha256").update(salt).update(String(t)).digest();
   // Everything that spends Sign-Speak credits passes here. Samples, checks and exports never do.
   function spend(req) {
@@ -49,25 +50,26 @@ export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, 
   // A call as this copy of the server knows it, or as its sealed id describes it.
   function findCall(id) {
     if (!seal) return calls.get(id); const t = seal.open(id); if (!t?.call) return;
-    const c = calls.get(t.call) || { n: t.call, secret: t.secret, owner: t.owner }; if (t.upstream) { c.upstream = t.upstream; c.started ??= t.started; } return c;
+    const c = calls.get(t.call) || { n: t.call, hear: t.hear, secret: t.secret, owner: t.owner }; if (t.upstream) { c.upstream = t.upstream; c.started ??= t.started; } return c;
   }
-  const callId = c => seal ? seal.pack({ call: c.n, secret: c.secret, owner: c.owner, upstream: c.upstream, started: c.started }, 600_000) : c.n;
+  const longest = c => c.hear ? hearSeconds : liveSeconds, rateOf = c => c.hear ? HEAR_RATE : RATE;
+  const callId = c => seal ? seal.pack({ call: c.n, hear: c.hear, secret: c.secret, owner: c.owner, upstream: c.upstream, started: c.started }, 600_000) : c.n;
   async function endCall(c) {
     if (!c || c.ended) return; c.ended = true;
     calls.delete(c.n); clearTimeout(c.timer); c.release?.();
-    if (c.ticket) budget.settle(c.ticket, c.started ? Math.min((Date.now() - c.started) / 1000, liveSeconds) * RATE : 0);
+    if (c.ticket) budget.settle(c.ticket, c.started ? Math.min((Date.now() - c.started) / 1000, longest(c)) * rateOf(c) : 0);
     if (c.upstream) await fetch(c.upstream, { method: "DELETE", headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) }).catch(e => console.error("hang up failed", e.message));
   }
-  async function openCall(req) {
+  async function openCall(req, hear) { // hear: speech comes in, words and the signing avatar come back. Otherwise signing comes in and words come back.
     if (calls.size >= maxLive) throw new Refuse(503, "busy", "Live signing is busy. Record your question instead.");
-    const ticket = budget.reserve(visitor(req), liveSeconds * RATE); if (!ticket.ok) throw OUT_OF_CREDIT();
-    const c = { n: randomUUID(), ticket, owner: visitor(req) }; calls.set(c.n, c); c.timer = setTimeout(endCall, 30_000, c); // freed if no offer follows
-    try { const s = await ss("POST", "/realtime/client_secrets", { session: { modalities: ["slr"], slr: { model: MODEL, interim: { model: "iris.5.glimpse", rate_hz: 3 } } } }); c.secret = s.client_secret.value; return { id: callId(c), ice_servers: s.ice_servers, seconds: liveSeconds }; }
+    const c = { n: randomUUID(), hear, owner: visitor(req) }, ticket = c.ticket = budget.reserve(c.owner, longest(c) * rateOf(c)); if (!ticket.ok) throw OUT_OF_CREDIT();
+    calls.set(c.n, c); c.timer = setTimeout(endCall, 30_000, c); // freed if no offer follows
+    try { const s = await ss("POST", "/realtime/client_secrets", { session: hear ? { modalities: ["asr", "slg"], asr: { model: "asr.1" }, slg: { model: "slg.3.md", fps: 25, background: "solid", background_color: "#F6F8F3" } } : { modalities: ["slr"], slr: { model: MODEL, interim: { model: "iris.5.glimpse", rate_hz: 3 } } } }); c.secret = s.client_secret.value; return { id: callId(c), ice_servers: s.ice_servers, seconds: longest(c) }; }
     catch (e) { await endCall(c); throw e; }
   }
   async function offer(c, sdp, res) {
     if (c.started) throw new Refuse(409, "used", "This call is already open.");
-    c.started = Date.now(); clearTimeout(c.timer); c.timer = setTimeout(endCall, liveSeconds * 1000, c); background(new Promise(done => c.release = done));
+    c.started = Date.now(); clearTimeout(c.timer); c.timer = setTimeout(endCall, longest(c) * 1000, c); background(new Promise(done => c.release = done));
     const r = await fetch(`${api}/realtime/calls`, { method: "POST", headers: { Authorization: `Bearer ${c.secret}`, "Content-Type": "application/sdp" }, body: sdp, signal: AbortSignal.timeout(20_000) }).catch(() => null);
     const loc = r?.headers.get("location"); if (loc) c.upstream = new URL(loc, api).href;
     if (r?.status !== 201) { await endCall(c); throw new Refuse(502, "upstream", "Live signing could not start. Record your question instead."); }
@@ -145,7 +147,7 @@ export function createApp({ key, api = "https://api.sign-speak.com/v1", budget, 
       res.setHeader("X-Content-Type-Options", "nosniff"); res.setHeader("Referrer-Policy", "no-referrer");
       if ((path.startsWith("/api/") || path === "/mcp") && req.headers.origin && !EXTENSIONS.has(req.headers.origin) && new URL(req.headers.origin).host !== (req.headers["x-forwarded-host"] || req.headers.host)) throw new Refuse(403, "origin", "Forbidden");
       if (m?.[1] === "live") {
-        if (!m[2]) { if (req.method !== "POST") throw new Refuse(405, "method", "Not allowed"); spend(req); return send(res, 200, await openCall(req)); }
+        if (!m[2]) { if (req.method !== "POST") throw new Refuse(405, "method", "Not allowed"); spend(req); return send(res, 200, await openCall(req, url.searchParams.get("for") === "hear")); }
         const c = findCall(m[2]); if (!c || c.owner !== visitor(req)) throw new Refuse(404, "ended", "The call has ended.");
         if (req.method === "DELETE" || url.searchParams.has("end")) { await endCall(c); return send(res, 200, {}); }
         const sdp = await body(req, 100_000);
@@ -261,7 +263,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const env = join(PUBLIC, "../../.env"), secret = n => process.env[n] || (existsSync(env) && readFileSync(env, "utf8").match(new RegExp(`^${n}=(.+)$`, "m"))?.[1].trim()), key = process.env.SAMPLE_ONLY ? "" : secret("SIGN_SPEAK_API_KEY"); // SAMPLE_ONLY=1 runs the samples even when a key exists
   if (!key) console.log("No SIGN_SPEAK_API_KEY: samples only, live signing is off");
   const { embed, warm } = await import("./lib/embed.mjs"), { modelFrom, SETTINGS } = await import("./lib/model.mjs"), model = modelFrom(Object.fromEntries(SETTINGS.map(n => [n, secret(n)]))), port = +process.env.PORT || 7860;
-  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", openExtension: process.env.OPEN_EXTENSION === "1", liveSeconds: +process.env.LIVE_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), recap: createRecap(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
+  const app = createApp({ key, embed, accessCode: secret("ACCESS_CODE") || "", openExtension: process.env.OPEN_EXTENSION === "1", liveSeconds: +process.env.LIVE_SECONDS || 90, hearSeconds: +process.env.HEAR_SECONDS || 90, flag: createFlag(model), ask: createAsk(model), recap: createRecap(model), budget: new Budget({ total: +process.env.CREDIT_LIMIT || 60, perVisitor: +process.env.VISITOR_LIMIT || 6 }) });
   app.listen(port, process.env.HOST || "127.0.0.1", () => console.log(`SignFlow: http://localhost:${port}`)); if (process.env.WARM_SEARCH) warm().then(() => console.log("search model ready"), e => console.error("search model failed", e.message));
   for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => app.endAll().finally(() => process.exit(0)));
 }
