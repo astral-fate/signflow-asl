@@ -3,7 +3,7 @@
 What we tested, what came out, and what failed. Every number comes from `results/`. Tested from 22 to 30 December 2026.
 
 **The three things to know**
-1. The extension works from start to finish on our practice call. It was also tried by hand once on a real Google Meet call (26 Dec), and the other person heard the voice. It was tried by hand on Teams the same day and worked. It has not been tried on Zoom or YouTube.
+1. The extension works from start to finish on our practice call. It was also tried by hand once on a real Google Meet call (26 Dec), and the other person heard the voice. It was tried by hand on Teams the same day and worked. On 1 January it also signed a Zoom call and a YouTube video.
 2. AI reading of signs goes wrong, often badly. On 20 random clips by Certified Deaf Interpreters, 4 kept their full meaning, 8 partly, and 8 were wrong (E28). That is why nothing is spoken until the signer approves it.
 3. **No Deaf person has tested SignFlow.** Signers in the tests were recorded interpreters or avatars.
 
@@ -98,7 +98,7 @@ E11: rules and a small model highlighted **8 of 16** past mistakes. The signer s
 ## Not tested
 - A Deaf signer, or anyone signing live to a camera.
 - Whether the avatar's ASL is clear or correct.
-- Real calls on Zoom or YouTube, and noisy or overlapping speech. Google Meet and Teams were tried by hand, with no timings taken.
+- The live signer in a real call, answering in ASL on Zoom, listening on Teams, and noisy or overlapping speech. Google Meet and Teams were tried by hand, with no timings taken.
 - Many people using it at once. Sign-Speak allows 2 live sessions by default.
 - The Docker image, on a real host.
 
