@@ -4,9 +4,9 @@
 
 **You speak. It signs. You sign. It speaks. A Chrome and Edge extension for American Sign Language (ASL), on the page you already have open.**
 
-<a href="https://www.youtube.com/watch?v=z4WhWJi9hlc"><img src="docs/media/demo_poster.jpg" alt="SignFlow signing a NASA video on YouTube, with the signer in the corner and the panel beside it" width="820"></a>
+<a href="https://www.youtube.com/watch?v=I6qzEkRwDZE"><img src="docs/media/demo_poster.jpg" alt="SignFlow signing a NASA video on YouTube, with the signer in the corner and the panel beside it" width="820"></a>
 
-[![Demo video](https://img.shields.io/badge/YouTube-Demo%20video%2C%202%20min%2058%20s-FF0000)](https://www.youtube.com/watch?v=z4WhWJi9hlc)
+[![Demo video](https://img.shields.io/badge/YouTube-Demo%20video%2C%202%20min%2058%20s-FF0000)](https://www.youtube.com/watch?v=I6qzEkRwDZE)
 [![Live demo](https://img.shields.io/badge/Live%20demo-Website-0F766E)](https://signflow-delta.vercel.app)
 [![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
 [![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
@@ -165,9 +165,9 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 
 ## Demo video
 
-[![Watch the SignFlow demo on YouTube](docs/media/demo_poster.jpg)](https://www.youtube.com/watch?v=z4WhWJi9hlc)
+[![Watch the SignFlow demo on YouTube](docs/media/demo_poster.jpg)](https://www.youtube.com/watch?v=I6qzEkRwDZE)
 
-**[Watch on YouTube](https://www.youtube.com/watch?v=z4WhWJi9hlc)**, 2 min 58 s. It shows web pages, a YouTube video, a form, a PDF, real Google Meet, Zoom and Teams calls, the call report and AI assistants. The features are screen recordings with long waits cut, except the AI assistant part, which replays a saved real run. The signers SignFlow shows are avatars. The YouTube scene uses a NASA video; NASA does not endorse SignFlow.
+**[Watch on YouTube](https://www.youtube.com/watch?v=I6qzEkRwDZE)**, 2 min 58 s. It shows web pages, a YouTube video, a form, a PDF, real Google Meet, Zoom and Teams calls, the call report and AI assistants. The features are screen recordings with long waits cut, except the AI assistant part, which replays a saved real run. The signers SignFlow shows are avatars. The YouTube scene uses a NASA video; NASA does not endorse SignFlow.
 
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.
