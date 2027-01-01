@@ -195,3 +195,10 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **Every clip gave text**, on the first try, by the live route. The middle wait after signing stopped was 4.5 s. Cost: 3.0 credits.
 - **Marked words:** 11 of the 16 readings that lost something had at least one, but often not on the wrong word. By our own count, five readings had a wrong name or term, and 4 of the 5 were marked.
 - **What it does not show:** the interpreters did not use SignFlow, and this is not a test by Deaf users. They translated written sentences with no context. Some differences may come from the translation into ASL. No fluent signer has checked the scores.
+
+### Live signer (E29), 1 January 2027
+`experiments/e29_live_signer/`, results in `results/e29_live_signer/`. Version 0.8.0, real Sign-Speak, Chrome, one NASA video on YouTube. The signer is an avatar.
+
+- **First words in under 5 s, signing at about 8 s** after pressing Start. The older way took 18.9 s and 38.1 s on the same video.
+- An early try lost one sentence when one live call replaced another. The change now happens between two sentences. The next run lost none, and split one in two.
+- **What it does not show:** a real call with this version, or whether the ASL is right. In non-stop talk the signer falls behind.
