@@ -62,7 +62,7 @@ test("buildWidgetHtml renders accessible standalone HTML with Fact Cards", () =>
   const html = buildWidgetHtml({ title: "Test Syllabus", sections });
   assert.ok(html.includes("<!doctype html>"));
   assert.ok(html.includes("Test Syllabus"));
-  assert.ok(html.includes("Check polarity:"));
+  assert.ok(html.includes("Not:"));
 });
 
 test("MCP server handles initialize, tools/list, and tools/call", async () => {

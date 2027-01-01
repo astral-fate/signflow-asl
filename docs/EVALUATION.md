@@ -44,7 +44,7 @@ Earlier runs failed while we were building. They are kept in the same file.
 `npm run test:browser` (E17, `results/e17_browser/summary.json`): **8 of 8 pass** in Chrome. Home, meeting and document pages on desktop and phone sizes, plus live meeting and live document flows with a stand-in for Sign-Speak. 0 console errors, 0 requests to other sites, 0 keys found in what the browser received.
 
 ## 3. Do the rules work?
-`npm test`: **110 of 110 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
+`npm test`: **113 of 113 pass**. They cover every server route, the access code, spending limits, bad input, all 6 MCP tools, by web and on a computer, the packed extension, and that the numbers on our pages match the result files. These tests show the code does what we meant. They do not show that translations are right.
 
 ## 4. Live check of the web tools
 E18, one run with the real API, 0.18 credits by our own meter.
@@ -195,6 +195,9 @@ Run 1 also showed that a heading ran into the next sentence. We fixed that befor
 - **Every clip gave text**, on the first try, by the live route. The middle wait after signing stopped was 4.5 s. Cost: 3.0 credits.
 - **Marked words:** 11 of the 16 readings that lost something had at least one, but often not on the wrong word. By our own count, five readings had a wrong name or term, and 4 of the 5 were marked.
 - **What it does not show:** the interpreters did not use SignFlow, and this is not a test by Deaf users. They translated written sentences with no context. Some differences may come from the translation into ASL. No fluent signer has checked the scores.
+
+### An ASL lesson from an AI assistant (E30), 1 January 2027
+`experiments/e30_mcp_lesson/`, results in `results/e30_mcp_lesson/`. We asked Claude Code, in one plain request, for a lesson page with one practice question and no clips. It did it in one try, in 22 seconds, and the answer it marked was right. Then, with real Sign-Speak, we gave it a one-page PDF and asked for two questions. In 54 seconds it made three ASL clips, two questions with the right answers marked, and one page that works offline, for 0.59 credits (`real/`). The signer is an avatar. These are two short runs. They do not test the signing, or how good longer lessons are. It also told us that a page without clips still claimed to have ASL, so we fixed that.
 
 ### Live signer (E29), 1 January 2027
 `experiments/e29_live_signer/`, results in `results/e29_live_signer/`. Version 0.8.0, real Sign-Speak, Chrome, one NASA video on YouTube. The signer is an avatar.

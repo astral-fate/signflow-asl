@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midterm Exam: When and Where</title>
+<style>
+body{font:1.125rem/1.6 system-ui,sans-serif;color:#0f172a;background:#fff;max-width:62rem;margin:0 auto;padding:1.5rem 1rem 4rem}h1{line-height:1.2}
+.about{border-left:.3rem solid #0f766e;padding:.2rem 1rem;color:#334155}section{border-top:2px solid #cbd5e1;padding:1.5rem 0}
+.grid{display:grid;grid-template-columns:minmax(14rem,24rem) 1fr;gap:1.5rem;align-items:start}@media(max-width:44rem){.grid{grid-template-columns:1fr}}
+video{width:100%;border-radius:.6rem;background:#0f172a}.none{border:2px dashed #64748b;border-radius:.6rem;padding:2rem 1rem;text-align:center;color:#334155}.text{font-size:1.3rem;margin:0 0 1rem}
+h3{font-size:1rem;margin:0 0 .5rem}ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}li{border:2px solid #0f766e;border-radius:.5rem;padding:.2rem .7rem}li.negations{border-color:#b91c1c;background:#fef2f2}
+fieldset{border:0;padding:0;margin:0}legend{font-size:1.3rem;font-weight:600;padding:0;margin-bottom:.6rem}label{display:block;border:2px solid #64748b;border-radius:.6rem;padding:.6rem .9rem;margin:.5rem 0;cursor:pointer}input{width:1.2rem;height:1.2rem;vertical-align:-.2rem;margin-right:.5rem}.q{margin:1.5rem 0 2.5rem}output{display:block;min-height:1.8rem;font-weight:600}.yes{color:#0f766e}.no{color:#b91c1c}
+:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+</style></head><body><header><h1>Midterm Exam: When and Where</h1>
+<p class="about">The ASL here is signed by a Sign-Speak avatar and can contain mistakes. A fluent signer should check it before it is published. It does not replace a qualified interpreter.</p></header>
+<main><section aria-labelledby="h-1"><h2 id="h-1">Section 1</h2><div class="grid">
+<div><p class="none">No ASL video for this section yet.</p></div>
+<div><p class="text">The midterm exam is on Tuesday at 3:30 p.m. in Hall 204.</p><h3>Key facts</h3><ul><li class="days"><b>Day:</b> Tuesday</li><li class="times"><b>Time:</b> 3:30 p.m.</li><li class="numbers"><b>Number:</b> 204</li></ul></div></div></section><section aria-labelledby="practice"><h2 id="practice">Practice</h2><div class="grid q" data-section="1"><div><p class="none">No ASL video for this question yet.</p></div>
+<fieldset><legend>1. When is the midterm exam?</legend><label><input type="radio" name="q1" data-right> Tuesday at 3:30 p.m.</label><label><input type="radio" name="q1"> Thursday at 3:30 p.m.</label><label><input type="radio" name="q1"> Tuesday at 2:30 p.m.</label><output aria-live="polite"></output></fieldset></div></section><script>document.querySelectorAll(".q").forEach(q=>q.addEventListener("change",e=>{const ok=e.target.hasAttribute("data-right"),o=q.querySelector("output"),s=q.dataset.section;o.className=ok?"yes":"no";o.textContent=ok?"\u2713 Right":"Not yet. Try again.";if(!ok&&s){const a=document.createElement("a");a.href="#h-"+s;a.textContent="Watch section "+s+" again";o.append(" ",a)}}));</script></main></body></html>

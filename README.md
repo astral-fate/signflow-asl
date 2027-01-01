@@ -4,9 +4,9 @@
 
 **You speak. It signs. You sign. It speaks. A Chrome and Edge extension for American Sign Language (ASL), on the page you already have open.**
 
-<a href="https://www.youtube.com/watch?v=rx8-14o-voA"><img src="docs/media/demo_poster.jpg" alt="SignFlow signing a NASA video on YouTube, with the signer in the corner and the panel beside it" width="820"></a>
+<a href="https://www.youtube.com/watch?v=z4WhWJi9hlc"><img src="docs/media/demo_poster.jpg" alt="SignFlow signing a NASA video on YouTube, with the signer in the corner and the panel beside it" width="820"></a>
 
-[![Demo video](https://img.shields.io/badge/YouTube-Demo%20video%2C%202%20min%2044%20s-FF0000)](https://www.youtube.com/watch?v=rx8-14o-voA)
+[![Demo video](https://img.shields.io/badge/YouTube-Demo%20video%2C%202%20min%2058%20s-FF0000)](https://www.youtube.com/watch?v=z4WhWJi9hlc)
 [![Live demo](https://img.shields.io/badge/Live%20demo-Website-0F766E)](https://signflow-delta.vercel.app)
 [![Results](https://img.shields.io/badge/Results-Good%20and%20bad-1D4ED8)](docs/EVALUATION.md)
 [![Sources](https://img.shields.io/badge/Sources%20%C2%B7%20rights%20%C2%B7%20AI%20use-docs%2FSOURCES.md-1E3A5F)](docs/SOURCES.md)
@@ -100,7 +100,9 @@ The demos work without a key and cost nothing. For live signing, copy `.env.exam
 [docs/TEST_END_TO_END.md](docs/TEST_END_TO_END.md) goes through every feature step by step.
 
 ## For AI assistants (MCP)
-Ask your assistant: *"Does our ASL video still match this page?"*
+Ask your assistant: *"Turn this reading into an ASL lesson with three practice questions."*
+
+You get one page to share: the text, its key facts, the questions and, with the version on your computer, the ASL clips. A wrong answer sends the student back to the section that explains it. In Claude Code, `make_asl_lesson` is a ready-made request. A teacher should check the questions, and a fluent signer the signing.
 
 **By web address,** with nothing to install. Start the app, then:
 ```bash
@@ -116,7 +118,7 @@ claude mcp add --transport http signflow http://localhost:7860/mcp
 | Check an ASL video against a page | Free with the video's English; about 0.5 a minute to read a video file |
 | Read an ASL video (computer only) | About 0.5 a minute |
 | Make an ASL clip | About 1.6 a minute |
-| Make one page with text and clips | Free |
+| Make one lesson page with text, clips and practice questions | Free |
 | Report on a meeting, on the meeting page or in the extension (Excel, JSON) | Free. Key points use a small AI model call |
 
 **Other apps.** Claude Code, Codex and Antigravity have each done the same jobs with these tools ([E25](docs/EVALUATION.md)).
@@ -163,9 +165,9 @@ The pages are static files and the API is one function. [docs/DEPLOY.md](docs/DE
 
 ## Demo video
 
-[![Watch the SignFlow demo on YouTube](docs/media/demo_poster.jpg)](https://www.youtube.com/watch?v=rx8-14o-voA)
+[![Watch the SignFlow demo on YouTube](docs/media/demo_poster.jpg)](https://www.youtube.com/watch?v=z4WhWJi9hlc)
 
-**[Watch on YouTube](https://www.youtube.com/watch?v=rx8-14o-voA)**, 2 min 44 s. It shows web pages, a YouTube video, a form, a PDF, real Google Meet, Zoom and Teams calls, the call report and AI assistants. The features are screen recordings with long waits cut, except the AI assistant part, which replays a saved real run. The signers SignFlow shows are avatars. The YouTube scene uses a NASA video; NASA does not endorse SignFlow.
+**[Watch on YouTube](https://www.youtube.com/watch?v=z4WhWJi9hlc)**, 2 min 58 s. It shows web pages, a YouTube video, a form, a PDF, real Google Meet, Zoom and Teams calls, the call report and AI assistants. The features are screen recordings with long waits cut, except the AI assistant part, which replays a saved real run. The signers SignFlow shows are avatars. The YouTube scene uses a NASA video; NASA does not endorse SignFlow.
 
 ## Scope and limitations
 - **No Deaf person has tested SignFlow.** Test signing came from recorded interpreters, including five Certified Deaf Interpreters, and from avatars.

@@ -1,0 +1,14 @@
+// E30: can an AI assistant make a lesson page with practice questions from a plain request? Free: text and questions only, no ASL clips.
+//   node experiments/e30_mcp_lesson/run.mjs      needs the `claude` command; starts its own sample server
+import { spawn } from "node:child_process"; import { appendFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+const OUT = "results/e30_mcp_lesson/", dir = mkdtempSync(join(tmpdir(), "signflow-e30-")); mkdirSync(OUT, { recursive: true });
+const ASK = "Use SignFlow to turn this into an ASL lesson page with one practice question, without making clips: The midterm exam is on Tuesday at 3:30 p.m. in Hall 204.";
+const web = spawn(process.execPath, ["app/server.mjs"], { env: { ...process.env, SAMPLE_ONLY: "1", PORT: "7875" } }); await new Promise(r => web.stdout.on("data", d => String(d).includes("http://") && r()));
+writeFileSync(join(dir, "mcp.json"), JSON.stringify({ mcpServers: { signflow: { type: "http", url: "http://localhost:7875/mcp" } } }));
+const raw = await new Promise(done => { const p = spawn("claude", ["-p", "--mcp-config", "mcp.json", "--strict-mcp-config", "--allowedTools", "mcp__signflow__*", "--output-format", "stream-json", "--verbose"], { cwd: dir, shell: process.platform === "win32" }); let s = ""; p.stdout.on("data", d => s += d); p.on("close", () => done(s)); p.stdin.end(ASK); }); web.kill();
+const rows = raw.split("\n").filter(Boolean).map(l => JSON.parse(l)), end = rows.find(r => r.type === "result"), blocks = rows.flatMap(r => Array.isArray(r.message?.content) ? r.message.content : []);
+const calls = blocks.filter(b => b.type === "tool_use" && b.name.startsWith("mcp__signflow__")).map(b => { const o = blocks.find(x => x.tool_use_id === b.id), t = Array.isArray(o?.content) ? o.content.map(c => c.text).join("") : o?.content; let result; try { result = JSON.parse(t); } catch { result = t; } return { tool: b.name.slice(15), input: b.input, error: Boolean(o?.is_error), result }; });
+const page = calls.findLast(c => c.tool === "export_asl_widget" && !c.error), q = page?.input.questions?.[0];
+const rec = { at: new Date().toISOString(), client: "Claude Code", request: ASK, calls: calls.map(c => ({ ...c, result: c.result?.html ? { ...c.result, html: undefined } : c.result })), answer: end?.result?.replaceAll(dir, "<folder>"), seconds: Math.round((end?.duration_ms || 0) / 100) / 10, ok: page?.input.questions?.length === 1 && Boolean(q && "The midterm exam is on Tuesday at 3:30 p.m. in Hall 204.".includes(q.answer)) };
+appendFileSync(OUT + "trials.jsonl", JSON.stringify(rec) + "\n"); if (page?.result?.html) writeFileSync(OUT + "lesson.html", page.result.html);
+console.log(rec.ok ? "pass" : "FAIL", rec.seconds + " s", calls.map(c => c.tool + (c.error ? "(error)" : "")).join(" > "), JSON.stringify(page?.input.questions), "\n" + rec.answer);

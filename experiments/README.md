@@ -31,6 +31,7 @@ Each folder has a matching one in `results/`. Reruns skip finished work. Unless 
 | **E27 Forms** | Can the extension help fill in a form? | Passes in Chrome and Edge with a stand-in, and once in Chrome with the real API | Extension |
 | **E28 Deaf interpreters** | Does the reader keep the meaning of signing by Certified Deaf Interpreters? | 20 random clips: 4 kept, 8 partly, 8 wrong. 3.0 credits | Extension |
 | **E29 Live signer** | Can the signer start while the person is still talking? | Yes. Words in under 5 s and signing at about 8 s, was 18.9 and 38.1 s. One video, real API | Extension |
+| **E30 ASL lesson** | Can an assistant make a lesson page from a plain request? | Yes, once each way. Without clips: 22 s, no credits. With real signing: a one-page PDF became 3 ASL clips, 2 right questions and one page in 54 s, 0.59 credits. Signer: avatar, not checked by a signer | AI assistants |
 
 E11 has two versions in its results file. Version 2 is the current one; rows without a version are the first prompt.
 

@@ -127,16 +127,25 @@ export async function auditDocument({ page, before, moments, embed }) {
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const CHIP = [["dates", "Date"], ["days", "Day"], ["times", "Time"], ["numbers", "Number"], ["negations", "Check polarity"]];
+const CHIP = [["dates", "Date"], ["days", "Day"], ["times", "Time"], ["numbers", "Number"], ["negations", "Not"]];
 
 /**
  * One self-contained page: English text, a card of key facts, and the ASL video for each section.
  * A section's videoUrl must be a data: URI or a path; anything else is left out.
  */
-export function buildWidgetHtml({ title = "Accessible ASL Document Bundle", sections = [] }) {
+const clipUrl = u => /^(data:video\/mp4;base64,[A-Za-z0-9+/=]+|\/[\w./-]+)$/.test(u || "") ? u : null;
+// Practice questions: the answer is marked in the page, so it works offline. It is for practice, not for a graded test.
+const QUIZ = `document.querySelectorAll(".q").forEach(q=>q.addEventListener("change",e=>{const ok=e.target.hasAttribute("data-right"),o=q.querySelector("output"),s=q.dataset.section;o.className=ok?"yes":"no";o.textContent=ok?"\\u2713 Right":"Not yet. Try again.";if(!ok&&s){const a=document.createElement("a");a.href="#h-"+s;a.textContent="Go back to section "+s;o.append(" ",a)}}));`;
+function quizHtml(questions) {
+  if (!questions.length) return "";
+  return `<section aria-labelledby="practice"><h2 id="practice">Practice</h2>${questions.map((q, i) => { const n = i + 1, url = clipUrl(q.videoUrl);
+    return `<div class="grid q"${q.section ? ` data-section="${+q.section}"` : ""}><div>${url ? `<video controls muted playsinline preload="metadata" src="${url}#t=0.1" aria-label="Question ${n} signed in ASL by an avatar"></video>` : `<p class="none">No ASL video for this question yet.</p>`}</div>
+<fieldset><legend>${n}. ${esc(q.question)}</legend>${q.options.map(o => `<label><input type="radio" name="q${n}"${o === q.answer ? " data-right" : ""}> ${esc(o)}</label>`).join("")}<output aria-live="polite"></output></fieldset></div>`; }).join("\n")}</section><script>${QUIZ}</script>`;
+}
+export function buildWidgetHtml({ title = "Accessible ASL Document Bundle", sections = [], questions = [] }) {
   const cards = sections.map((sec, i) => {
     const n = i + 1, f = extractFacts(sec.text), chips = CHIP.flatMap(([k, label]) => f[k].map(v => `<li class="${k}"><b>${label}:</b> ${esc(v)}</li>`)).join("");
-    const url = /^(data:video\/mp4;base64,[A-Za-z0-9+/=]+|\/[\w./-]+)$/.test(sec.videoUrl || "") ? sec.videoUrl : null;
+    const url = clipUrl(sec.videoUrl);
     return `<section aria-labelledby="h-${n}"><h2 id="h-${n}">Section ${n}</h2><div class="grid">
 <div>${url ? `<video controls muted playsinline preload="metadata" src="${url}#t=0.1" aria-label="Section ${n} signed in ASL by an avatar"></video>` : `<p class="none">No ASL video for this section yet.</p>`}</div>
 <div><p class="text">${esc(sec.text)}</p>${chips ? `<h3>Key facts</h3><ul>${chips}</ul>` : ""}</div></div></section>`;
@@ -149,10 +158,10 @@ body{font:1.125rem/1.6 system-ui,sans-serif;color:#0f172a;background:#fff;max-wi
 .grid{display:grid;grid-template-columns:minmax(14rem,24rem) 1fr;gap:1.5rem;align-items:start}@media(max-width:44rem){.grid{grid-template-columns:1fr}}
 video{width:100%;border-radius:.6rem;background:#0f172a}.none{border:2px dashed #64748b;border-radius:.6rem;padding:2rem 1rem;text-align:center;color:#334155}.text{font-size:1.3rem;margin:0 0 1rem}
 h3{font-size:1rem;margin:0 0 .5rem}ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}li{border:2px solid #0f766e;border-radius:.5rem;padding:.2rem .7rem}li.negations{border-color:#b91c1c;background:#fef2f2}
-:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+${questions.length ? "fieldset{border:0;padding:0;margin:0}legend{font-size:1.3rem;font-weight:600;padding:0;margin-bottom:.6rem}label{display:block;border:2px solid #64748b;border-radius:.6rem;padding:.6rem .9rem;margin:.5rem 0;cursor:pointer}input{width:1.2rem;height:1.2rem;vertical-align:-.2rem;margin-right:.5rem}.q{margin:1.5rem 0 2.5rem}output{display:block;min-height:1.8rem;font-weight:600}.yes{color:#0f766e}.no{color:#b91c1c}\n" : ""}:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
 </style></head><body><header><h1>${esc(title)}</h1>
-<p class="about">The ASL here is signed by a Sign-Speak avatar and can contain mistakes. A fluent signer should check it before it is published. It does not replace a qualified interpreter.</p></header>
-<main>${cards}</main></body></html>`;
+<p class="about">${[...sections, ...questions].some(x => clipUrl(x.videoUrl)) ? "The ASL here is signed by a Sign-Speak avatar and can contain mistakes. A fluent signer should check it before it is published. It does not replace a qualified interpreter." : "This page has no ASL yet. Add a clip to each section before you share it."}</p></header>
+<main>${cards}${quizHtml(questions)}</main></body></html>`;
 }
 
 /**
